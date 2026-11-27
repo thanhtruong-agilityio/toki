@@ -266,6 +266,7 @@ describe("lookups (R23)", () => {
         isMuted: false,
         isStarred: false,
         memberIds: Array.from({ length: 8 }, (_, i) => id(100 + i)),
+        lastMessageAt: null,
       });
     });
     expect(store.getMemberCount(id(30))).toBe(8);

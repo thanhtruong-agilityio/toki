@@ -28,6 +28,7 @@ import {
 } from "./modules/members/index.js";
 import {
   createSystemLineHandler,
+  listLastMessageTimes,
   messageRoutes,
   type MessageDepsInput,
 } from "./modules/messages/index.js";
@@ -181,7 +182,9 @@ export function buildApp({
           ...channelDeps,
         }),
       );
-      await scope.register(directRoutes({ db, clock, getAccountsByIds }));
+      await scope.register(
+        directRoutes({ db, clock, getAccountsByIds, listLastMessageTimes }),
+      );
       await scope.register(
         messageRoutes({
           db,
@@ -192,7 +195,9 @@ export function buildApp({
           ...messageDeps,
         }),
       );
-      await scope.register(bootstrapRoutes({ db, ...bootstrapDeps }));
+      await scope.register(
+        bootstrapRoutes({ db, listLastMessageTimes, ...bootstrapDeps }),
+      );
       await registerRoutes?.(scope);
     });
   } else {

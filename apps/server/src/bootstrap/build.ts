@@ -7,12 +7,16 @@ import {
 } from "@toki/shared";
 import type { Db, Tx } from "../db/client.js";
 import { AppError } from "../errors.js";
-import { listConversationSummaries } from "../modules/conversations/index.js";
+import {
+  listConversationSummaries,
+  type ListLastMessageTimes,
+} from "../modules/conversations/index.js";
 import {
   getAccountById,
   getAccountsByIds,
   listPeople,
 } from "../modules/members/index.js";
+import { listLastMessageTimes } from "../modules/messages/index.js";
 import { getWorkspace } from "../modules/workspace/index.js";
 import { readEventNumber } from "./event-number.js";
 import { inReadSnapshot } from "./read-tx.js";
@@ -26,6 +30,7 @@ export type BootstrapDeps = {
   getAccountsByIds?: typeof getAccountsByIds;
   getWorkspace?: typeof getWorkspace;
   readEventNumber?: (tx: Tx, workspaceId: string) => Promise<number>;
+  listLastMessageTimes?: ListLastMessageTimes;
 };
 
 const internal = (message: string) => new Error(message);
@@ -48,6 +53,7 @@ export async function buildBootstrap(
   const readAccountsByIds = deps.getAccountsByIds ?? getAccountsByIds;
   const readWorkspace = deps.getWorkspace ?? getWorkspace;
   const readNumber = deps.readEventNumber ?? readEventNumber;
+  const readLastTimes = deps.listLastMessageTimes ?? listLastMessageTimes;
 
   return inReadSnapshot(db, async (tx) => {
     const me = await readAccount(tx, account.id);
@@ -80,6 +86,7 @@ export async function buildBootstrap(
       tx,
       facts.workspaceId,
       me.id,
+      { listLastMessageTimes: readLastTimes },
     );
     const eventNumber = await readNumber(tx, facts.workspaceId);
 
@@ -117,6 +124,7 @@ export async function buildBootstrap(
         isMuted: s.isMuted,
         isStarred: s.isStarred,
         memberIds: required(s.memberIds, "direct message members"),
+        lastMessageAt: s.lastMessageAt?.toISOString() ?? null,
       };
     });
     return {
