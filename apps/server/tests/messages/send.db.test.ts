@@ -65,7 +65,7 @@ describe("validation (R4)", () => {
   it.each([
     ["10,000 letters", "a".repeat(MESSAGE_TEXT_MAX)],
     ["10,000 emoji", "😀".repeat(MESSAGE_TEXT_MAX)],
-    ["only a zero-width space", "​"],
+    ["only a zero-width space", "\u200b"],
   ])("R4: stores %s as sent", async (_name, text) => {
     const id = uuidv7();
     expect((await post(h, ana, channel, { id, text })).statusCode).toBe(201);
@@ -77,7 +77,7 @@ describe("validation (R4)", () => {
     ["10,001 letters", { text: "a".repeat(MESSAGE_TEXT_MAX + 1) }],
     ["10,001 emoji", { text: "😀".repeat(MESSAGE_TEXT_MAX + 1) }],
     ["no text", { text: "" }],
-    ["only U+00A0 and tabs", { text: "  \t" }],
+    ["only U+00A0 and tabs", { text: "\u00a0\u00a0\t" }],
     ["U+0000", { text: "a\u0000" }],
     ["a lone surrogate", { text: "a\ud800" }],
     ["a version-4 id", { id: "7d1c3b2a-5e6f-4a8b-9c0d-1e2f3a4b5c6d" }],

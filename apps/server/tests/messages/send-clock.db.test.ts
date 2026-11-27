@@ -7,7 +7,7 @@ import {
   type Person,
 } from "../conversations/channel-helpers.js";
 import { insertMessage } from "../test-rows.js";
-import { makeChannel, post, stored } from "./helpers.js";
+import { makeChannel, makeDirect, post, stored } from "./helpers.js";
 import { holdCounter, whileHeld } from "./races.js";
 
 // The time and the order of a new message (TOKI-037 R9).
@@ -155,9 +155,21 @@ describe("the statements of the time rule (R9)", () => {
       await run(() => post(h, ana, id, body)),
       await run(() => post(h, outsider, id)),
     ];
+    const hidden = await makeChannel(h, [ben], {
+      name: `clock-hidden-${(n += 1)}`,
+      is_private: true,
+    });
+    cases.push(await run(() => post(h, ana, hidden)));
+    const gone = await person(h, "clock-gone");
+    const direct = await makeDirect(h, [ana, gone]);
+    await h.sql`update users set status = 'deactivated' where id = ${gone.id}`;
+    cases.push(await run(() => post(h, ana, direct)));
+    cases.push(await run(() => post(h, gone, direct)));
     await h.sql`update conversations set archived_at = now() where id = ${id}`;
     cases.push(await run(() => post(h, ana, id)));
-    expect(cases.map((c) => c.res.statusCode)).toEqual([200, 403, 409]);
+    expect(cases.map((c) => c.res.statusCode)).toEqual([
+      200, 403, 404, 409, 401, 409,
+    ]);
     for (const { log } of cases) {
       expect(log.filter((q) => counter.test(q) || newest.test(q))).toEqual([]);
     }

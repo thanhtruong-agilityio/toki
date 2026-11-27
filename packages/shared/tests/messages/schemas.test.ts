@@ -13,9 +13,11 @@ import {
   SYSTEM_LINE_TYPES,
   type MentionDelta,
   type MessageEntry,
+  type MessageHistoryQuery,
+  type MessageHistoryResponse,
   type SendMessageBody,
   type SystemLineType,
-} from "../../src/index.js";
+} from "@toki/shared";
 
 const v7 = "01930b7e-7a53-7c2e-9f1a-0123456789ab";
 const v4 = "7d1c3b2a-5e6f-4a8b-9c0d-1e2f3a4b5c6d";
@@ -53,6 +55,8 @@ describe("the shared values of the message API (TOKI-037 R22)", () => {
     }>();
     expectTypeOf<MentionDelta>().toHaveProperty("channelAdded");
     expectTypeOf<MessageEntry>().toHaveProperty("createdAt");
+    expectTypeOf<MessageHistoryQuery>().toHaveProperty("limit");
+    expectTypeOf<MessageHistoryResponse>().toHaveProperty("hasOlder");
   });
 });
 
@@ -61,7 +65,7 @@ const accepted: [string, string][] = [
   ["10,000 letters", "a".repeat(10_000)],
   ["10,000 emoji", "😀".repeat(10_000)],
   ["10,000 two-byte letters", "é".repeat(10_000)],
-  ["only a zero-width space", "​"],
+  ["only a zero-width space", "\u200b"],
   ["spaces and a line break around a word", "  a\n "],
 ];
 const refused: [string, string][] = [
@@ -69,7 +73,7 @@ const refused: [string, string][] = [
   ["10,001 emoji", "😀".repeat(10_001)],
   ["nothing", ""],
   ["only spaces, a tab and a line break", " \t\n"],
-  ["only U+00A0 and tabs", "  \t"],
+  ["only U+00A0 and tabs", "\u00a0\u00a0\t"],
   ["U+0000", "a\u0000"],
   ["a lone high surrogate", "\ud800"],
   ["a lone low surrogate", "a\udc00b"],

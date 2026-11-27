@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import path from "node:path";
 import { uuidv7 } from "uuidv7";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { readHistory } from "../../src/modules/messages/history.js";
 import { backfillGeneralJoinLines } from "../../src/modules/messages/index.js";
 import { createMigratedDb } from "../migrated-db.js";
 import {
@@ -121,13 +122,14 @@ describe("backfillGeneralJoinLines (R26)", () => {
       created_at: new Date(Date.UTC(2026, 0, 2, 20)),
     });
     await backfillGeneralJoinLines(t.db, { workspaceId: w.ws });
-    const kinds = await t.sql<{ kind: string }[]>`
-      select kind from messages where conversation_id = ${w.general} order by created_at, id`;
-    expect(kinds.map((r) => r.kind)).toEqual([
-      "system",
-      "user",
-      "system",
-      "system",
+    const page = await readHistory(t.db, w.general, { limit: 50 }, {});
+    expect(
+      page.messages.map((m) => [m.kind, m.system?.userIds[0] ?? m.authorId]),
+    ).toEqual([
+      ["system", w.people[1]],
+      ["user", w.people[0]],
+      ["system", w.people[2]],
+      ["system", w.people[3]],
     ]);
   });
 
