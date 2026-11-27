@@ -17,6 +17,7 @@ function leakedTables(
 // The names the messages module exports, extended by every later ticket in its
 // own change (TOKI-036 R24), and never a table.
 export const EXPORTED_NAMES = [
+  "backfillGeneralJoinLines",
   "buildMessageEntries",
   "buildMessageEntry",
   "createSystemLineHandler",

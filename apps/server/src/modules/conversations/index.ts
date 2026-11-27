@@ -10,6 +10,7 @@ export {
   addMemberToGeneral,
   createGeneralChannel,
   getGeneralConversationId,
+  listGeneralMemberJoins,
 } from "./general.js";
 export { listConversationSummaries } from "./summaries.js";
 export type { ConversationSummary, ListLastMessageTimes } from "./summaries.js";

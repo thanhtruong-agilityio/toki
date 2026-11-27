@@ -1,4 +1,4 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { uuidv7 } from "uuidv7";
 import type { DbClient } from "../../db/client.js";
 import type { RecordChange } from "./changes.js";
@@ -54,6 +54,44 @@ export async function getGeneralConversationId(
     throw new Error(`workspace ${workspaceId} has no #general channel`);
   }
   return general.id;
+}
+
+// The member rows of the workspace's #general, oldest first, each with the time
+// the person joined and the creator of the channel (TOKI-037 R26). Empty when
+// the workspace has no #general.
+export async function listGeneralMemberJoins(
+  tx: DbClient,
+  workspaceId: string,
+): Promise<
+  {
+    conversationId: string;
+    userId: string;
+    joinedAt: Date;
+    createdBy: string;
+  }[]
+> {
+  return tx
+    .select({
+      conversationId: conversations.id,
+      userId: conversationMembers.userId,
+      joinedAt: conversationMembers.createdAt,
+      createdBy: conversations.createdBy,
+    })
+    .from(conversationMembers)
+    .innerJoin(
+      conversations,
+      eq(conversations.id, conversationMembers.conversationId),
+    )
+    .where(
+      and(
+        eq(conversations.workspaceId, workspaceId),
+        eq(conversations.isGeneral, true),
+      ),
+    )
+    .orderBy(
+      asc(conversationMembers.createdAt),
+      asc(conversationMembers.userId),
+    );
 }
 
 // True when the row was added, false when the person already was a member (the
