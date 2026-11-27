@@ -1,4 +1,5 @@
 import {
+  MessageHistoryQuerySchema,
   SendMessageBodySchema,
   UUID_PATTERN,
   canPostInConversation,
@@ -10,6 +11,8 @@ import { z, ZodError } from "zod";
 import type { Tx } from "../../db/client.js";
 import { AppError } from "../../errors.js";
 import { getConversationFacts } from "../conversations/index.js";
+import { checkRead } from "./access.js";
+import { readHistory } from "./history.js";
 import { sendMessage, type SendDeps } from "./send.js";
 
 // Options that later tickets give and use (R18); this ticket calls none of
@@ -115,6 +118,22 @@ export function messageRoutes(input: MessageDepsInput): FastifyPluginAsync {
         );
         reply.code(status);
         return { message };
+      }),
+    );
+    scope.get(
+      "/conversations/:id/messages",
+      guarded(async (request) => {
+        const account = request.account!;
+        const id = conversationIdOf(request);
+        const query = MessageHistoryQuerySchema.parse(request.query);
+        // Every read of history passes the facts and the permission function.
+        await checkRead(
+          deps,
+          deps.db,
+          { id: account.id, role: account.role },
+          id,
+        );
+        return readHistory(deps.db, id, query, deps.readers);
       }),
     );
   };
