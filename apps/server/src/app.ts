@@ -15,7 +15,9 @@ import { registerHealth } from "./health.js";
 import { registerAuthHooks, registerAuthRoutes } from "./modules/auth/index.js";
 import {
   channelRoutes,
+  createRecordChange,
   directRoutes,
+  type ChangeHandler,
   type ChannelDepsInput,
 } from "./modules/conversations/index.js";
 import { createMailLayer, type MailLayer } from "./modules/mail/index.js";
@@ -24,6 +26,7 @@ import {
   registerMembersRoutes,
   type JoinHooks,
 } from "./modules/members/index.js";
+import { createSystemLineHandler } from "./modules/messages/index.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -56,6 +59,9 @@ export type BuildAppOptions = {
       "getAccountsByIds" | "recordChange" | "getConversationFacts"
     >
   >;
+  // Handlers of a change that run after the system-line handler. Only a test
+  // passes them, to record a change or to fail after it (TOKI-037).
+  changeHandlers?: readonly ChangeHandler[];
   // Replaces a read of the bootstrap route. Only a test passes it (TOKI-031).
   bootstrapDeps?: BootstrapDeps;
   // Test seams of the accept route of the Join page. Only a test passes it (TOKI-097).
@@ -70,6 +76,7 @@ export function buildApp({
   db,
   clock = systemClock,
   channelDeps,
+  changeHandlers = [],
   bootstrapDeps,
   joinHooks,
 }: BuildAppOptions) {
@@ -139,6 +146,12 @@ export function buildApp({
     if (!config.auth) throw new Error("buildApp needs `config.auth` with `db`");
     const auth = config.auth;
     registerAuthHooks(app, { db, clock, config: auth });
+    // What a change causes (TOKI-037 R18): the system line first; the event
+    // handler comes last when it exists.
+    const recordChange = createRecordChange([
+      createSystemLineHandler({ getAccountsByIds }),
+      ...changeHandlers,
+    ]);
     registerApi(app, async (scope) => {
       registerAuthRoutes(scope, { db, mail: app.mail, config: auth });
       registerMembersRoutes(scope, {
@@ -150,7 +163,13 @@ export function buildApp({
         joinHooks,
       });
       await scope.register(
-        channelRoutes({ db, clock, getAccountsByIds, ...channelDeps }),
+        channelRoutes({
+          db,
+          clock,
+          getAccountsByIds,
+          recordChange,
+          ...channelDeps,
+        }),
       );
       await scope.register(directRoutes({ db, clock, getAccountsByIds }));
       await scope.register(bootstrapRoutes({ db, ...bootstrapDeps }));

@@ -31,16 +31,9 @@ const rules: Rule[] = [
     planted: ["modules/messages/send.ts", "await recordEvent(tx, input);"],
   },
   {
-    // The first ticket that writes a message (TOKI-037) removes this rule.
-    name: "no code of the server writes a row of messages",
-    applies: () => true,
-    pattern: /\.insert\(\s*messages\b|insert\s+into\s+"?messages\b/i,
-    planted: ["bootstrap/x.ts", "await tx.insert(messages).values(row);"],
-  },
-  {
-    // TOKI-037 and TOKI-038 add routes and remove this rule.
-    name: "the two new modules register no route",
-    applies: inNewModule,
+    // TOKI-038 adds the gateway and removes this rule.
+    name: "the realtime module registers no route",
+    applies: inRealtime,
     pattern: /\.(get|post|put|patch|delete)\(\s*["'`]\/|\.route\(/,
     planted: ["modules/realtime/routes.ts", 'app.get("/api/v1/events", h);'],
   },
