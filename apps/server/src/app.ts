@@ -161,6 +161,7 @@ export function buildApp({
         appOrigin: auth.appOrigin,
         development: auth.development,
         joinHooks,
+        recordChange,
       });
       await scope.register(
         channelRoutes({

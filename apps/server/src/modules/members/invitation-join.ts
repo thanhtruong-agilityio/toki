@@ -10,6 +10,7 @@ import {
   type InvitationCheck,
 } from "../auth/index.js";
 import { getWorkspace } from "../workspace/index.js";
+import type { RecordChange } from "../conversations/index.js";
 import { acceptInvitation } from "./accept.js";
 import {
   closedError,
@@ -143,9 +144,15 @@ class Rollback extends Error {
 // commit (the report, the replaced session, the new session) is the route's.
 export async function acceptWithCode(
   db: Db,
-  input: { token: string; code: string; now: Date; hooks?: JoinHooks },
+  input: {
+    token: string;
+    code: string;
+    now: Date;
+    hooks?: JoinHooks;
+    recordChange?: RecordChange;
+  },
 ): Promise<AcceptResult> {
-  const { token, code, now, hooks } = input;
+  const { token, code, now, hooks, recordChange } = input;
   const found = await findInvitationByToken(db, token, now);
   if (!found) return { kind: "refused", error: "invitation_not_found" };
   const closed = closedError(found.state);
@@ -160,7 +167,7 @@ export async function acceptWithCode(
 
   try {
     return await db.transaction(async (tx): Promise<AcceptResult> => {
-      const out = await acceptInvitation(tx, { token, now });
+      const out = await acceptInvitation(tx, { token, now }, { recordChange });
       if (!out.ok) {
         // A value, not a throw: the transaction commits and keeps the invitation closed.
         if (out.error === "account_active") return { kind: "account_active" };
