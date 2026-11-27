@@ -17,3 +17,13 @@ export { channelRoutes } from "./channel-routes.js";
 export type { ChannelDepsInput } from "./deps.js";
 export { directRoutes } from "./direct-routes.js";
 export type { DirectDeps } from "./deps.js";
+export type { GetAccountsByIds } from "./deps.js";
+export { createRecordChange } from "./changes.js";
+export type {
+  Change,
+  ChangeHandler,
+  ConversationChange,
+  HandlerResult,
+  MemberStatusChange,
+  RecordChange,
+} from "./changes.js";
