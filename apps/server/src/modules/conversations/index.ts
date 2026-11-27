@@ -19,6 +19,7 @@ export { directRoutes } from "./direct-routes.js";
 export type { DirectDeps } from "./deps.js";
 export type { GetAccountsByIds } from "./deps.js";
 export { createRecordChange } from "./changes.js";
+export { lockConversation } from "./lock.js";
 export type {
   Change,
   ChangeHandler,

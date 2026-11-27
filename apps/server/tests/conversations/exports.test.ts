@@ -31,6 +31,7 @@ export const EXPORTED_NAMES = [
   "directRoutes",
   "listConversationSummaries",
   "createRecordChange",
+  "lockConversation",
 ];
 
 describe("the public surface of the conversations module (R18)", () => {

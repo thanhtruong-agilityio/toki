@@ -20,6 +20,8 @@ export const EXPORTED_NAMES = [
   "buildMessageEntries",
   "buildMessageEntry",
   "createSystemLineHandler",
+  "listLastMessageTimes",
+  "messageRoutes",
 ];
 
 describe("the public surface of the messages module (TOKI-036 R24)", () => {

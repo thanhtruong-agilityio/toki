@@ -52,6 +52,7 @@ export async function createHarness(
     // Handlers after the system-line handler, and the seams of the message
     // routes (TOKI-037).
     changeHandlers?: BuildAppOptions["changeHandlers"];
+    messageDeps?: BuildAppOptions["messageDeps"];
     // Test seams of the accept route (TOKI-097); the fields are set by the test as it goes.
     joinHooks?: BuildAppOptions["joinHooks"];
     // The size of the app's own pool, so a test can show that a request holds one connection.
@@ -110,6 +111,7 @@ export async function createHarness(
     channelDeps: options.channelDeps,
     bootstrapDeps: options.bootstrapDeps,
     changeHandlers: options.changeHandlers,
+    messageDeps: options.messageDeps,
     joinHooks: options.joinHooks,
     registerRoutes: (scope) => {
       scope.get("/protected", async (request) => ({

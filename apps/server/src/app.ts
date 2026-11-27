@@ -26,7 +26,12 @@ import {
   registerMembersRoutes,
   type JoinHooks,
 } from "./modules/members/index.js";
-import { createSystemLineHandler } from "./modules/messages/index.js";
+import {
+  createSystemLineHandler,
+  messageRoutes,
+  type MessageDepsInput,
+} from "./modules/messages/index.js";
+import { lockEventCounter } from "./modules/realtime/index.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -62,6 +67,9 @@ export type BuildAppOptions = {
   // Handlers of a change that run after the system-line handler. Only a test
   // passes them, to record a change or to fail after it (TOKI-037).
   changeHandlers?: readonly ChangeHandler[];
+  // Gives or replaces a dependency of the message routes. Only a test passes it
+  // (TOKI-037).
+  messageDeps?: Partial<MessageDepsInput>;
   // Replaces a read of the bootstrap route. Only a test passes it (TOKI-031).
   bootstrapDeps?: BootstrapDeps;
   // Test seams of the accept route of the Join page. Only a test passes it (TOKI-097).
@@ -77,6 +85,7 @@ export function buildApp({
   clock = systemClock,
   channelDeps,
   changeHandlers = [],
+  messageDeps,
   bootstrapDeps,
   joinHooks,
 }: BuildAppOptions) {
@@ -173,6 +182,16 @@ export function buildApp({
         }),
       );
       await scope.register(directRoutes({ db, clock, getAccountsByIds }));
+      await scope.register(
+        messageRoutes({
+          db,
+          clock,
+          getAccountsByIds,
+          recordChange,
+          lockEventCounter,
+          ...messageDeps,
+        }),
+      );
       await scope.register(bootstrapRoutes({ db, ...bootstrapDeps }));
       await registerRoutes?.(scope);
     });
