@@ -23,7 +23,7 @@ The criteria are judged on one commit of `main`, `C = fda229a`; the evidence fil
 
 ## Verdict
 Not accepted
-By: BA, pending Thanh Truong (drafted by Claude from the checks of 2026-11-25; the BA has confirmed the criteria, not this verdict)
+By: BA, Thanh Truong, 2026-11-30 (drafted by Claude from the checks of 2026-11-25)
 
 Reason: the three criteria are met on `fda229a`, but `acceptance-ready.sh` accepts an `Accepted` verdict only when every ticket of the header passes `qa-ready.sh` (spec R9, concern 6), and five of the eight tickets still carry failed or Blocked QA rows. The verdict follows the rule; it does not say that `pnpm dev`, CI or the lint rule failed. The BA decides whether to reopen a ticket, amend its spec, or accept the outcome by an explicit exception.
 
