@@ -623,6 +623,7 @@ These differ from the tasks above and replace them where they disagree.
 - Task 6: one more pane test, "the texts of the header follow the language"; the name test compares with "Acme".
 - Task 7: the browser test also runs R9 for Classic at 360 px. The left alignment of R2 is measured from the icon's position, because this Chromium computes `justify-content: flex-start` as `flow-start` even on a plain element.
 - Task 4: the ref of the search field is `useRef<HTMLInputElement>`, focused directly (the type the field asks for).
+- Task 8: line 50 of the icon set spec keeps "After Table B, 43 remain", which is the result of the count of the prototype, and gains a sentence saying `filter` was added as the 44th. Lines 8 and 156 of that spec also say 44.
 
 ## Design
 

@@ -41,6 +41,19 @@
     {
       "at": "2026-11-30T02:33:43Z",
       "stage": "build"
+    },
+    {
+      "at": "2026-11-30T02:34:48Z",
+      "stage": "check"
+    },
+    {
+      "at": "2026-11-30T02:37:15Z",
+      "auto": false,
+      "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T02:37:15Z",
+      "stage": "build"
     }
   ],
   "key": "TOKI-149",
@@ -48,7 +61,7 @@
   "metrics": {},
   "mode": "auto-check",
   "plan_approved": true,
-  "plan_hash": "3351ae0da06145cd82d94539fefd8b92cfbf7b81c47f7fc7144ef737177ce1b0",
+  "plan_hash": "bb131ff6ea6724f718099fd8c50902dbac2c9acce5560ed8191f148872f89cc9",
   "spec_commit": "058427bc4cb0aec335cddd84d9f84bcfcc41a2c2",
   "spec_paths": [
     "docs/specs/2026-11-27-classic-column-header-design.md"
@@ -57,6 +70,6 @@
   "tier": "L",
   "verifier": {
     "result": "FAIL",
-    "round": 1
+    "round": 2
   }
 }
