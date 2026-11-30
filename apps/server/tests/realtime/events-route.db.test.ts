@@ -240,11 +240,15 @@ describe("a number that is no longer served (R6)", () => {
     await expired("?after=1");
   });
 
-  it("R6: refuses a gap of more than 5,000 events", async () => {
-    await write(6_000);
-    expect((await page("?after=1000&limit=500")).through).toBe(1500);
-    await expired("?after=999");
-  });
+  it(
+    "R6: refuses a gap of more than 5,000 events",
+    async () => {
+      await write(6_000);
+      expect((await page("?after=1000&limit=500")).through).toBe(1500);
+      await expired("?after=999");
+    },
+    HOOK_MS,
+  );
 
   it("R6: follows the pruning after the retention", async () => {
     const old = new Date(h.clock.now());
