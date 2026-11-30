@@ -17,9 +17,6 @@ const SRC_URL = new URL(
 // Checks of the pure functions of the preview page and of its files read as
 // text (TOKI-016 R3, R4, R18, R19). Node environment.
 
-// Deferred until TOKI-010 (fonts) is on main: its fonts.css does not exist yet.
-const PENDING_TOKI_010 = "waits for TOKI-010 (fonts.css is not on main)";
-
 const webDir = fileURLToPath(new URL("../..", SRC_URL));
 const srcDir = join(webDir, "src");
 const previewDir = join(srcDir, "preview");
@@ -238,9 +235,17 @@ describe("style order (R3)", () => {
     );
   });
 
-  test.todo(
-    `preview.html links /src/fonts/fonts.css with rel="stylesheet" (${PENDING_TOKI_010})`,
-  );
+  test('preview.html links the fonts sheet with rel="stylesheet"', () => {
+    const html = read(join(webDir, "preview.html"));
+    const links = html.match(
+      /<link\s[^>]*href="\/assets\/fonts\/fonts\.css"[^>]*>/g,
+    );
+    expect(links).toHaveLength(1);
+    expect(links![0]).toContain('rel="stylesheet"');
+    expect(read(join(webDir, "assets/fonts/fonts.css"))).toContain(
+      "@font-face",
+    );
+  });
 
   test("only src/main.tsx may import fonts.css", () => {
     for (const path of filesUnder(srcDir)) {
