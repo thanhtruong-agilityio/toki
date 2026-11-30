@@ -35,7 +35,6 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.useRealTimers();
-  vi.unstubAllGlobals();
 });
 
 const ADMIN = { id: "u-001", role: "admin" };

@@ -177,7 +177,6 @@ describe("the layout route in English (R30, R31)", () => {
       screen.getByRole("navigation").querySelector("a.ni")!,
     );
     expect(spy).toHaveBeenCalledWith({ to: "/" });
-    vi.unstubAllGlobals();
   });
 });
 

@@ -1,10 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { isOnline, setConnectionCheck } from "../../src/patterns/online";
 
-afterEach(() => {
-  setConnectionCheck(null);
-  vi.unstubAllGlobals();
-});
+afterEach(() => setConnectionCheck(null));
 
 describe("the connection check (R17)", () => {
   it("uses the check that was set", () => {

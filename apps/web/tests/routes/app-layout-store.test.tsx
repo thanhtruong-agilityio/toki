@@ -156,7 +156,6 @@ beforeEach(() => {
   h = useFakeStore(body());
   signedIn();
 });
-afterEach(() => vi.unstubAllGlobals());
 
 const clist = () => document.querySelector("div.clist")!;
 const names = () =>
