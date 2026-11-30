@@ -13,7 +13,7 @@ Source: `packages/shared/src/datetime/zone.ts`, `packages/i18n/src/format.ts` an
 
 ## Proposed outcome
 
-- The date and time tests of `@toki/shared`, and the number format tests of `@toki/i18n`, run on Hermes on iOS and on Android, and their results are recorded.
+- The date and time tests of `@toki/shared`, and the number format tests of `@toki/i18n`, run on Hermes on Android, and their results are recorded. The iOS run is added when iOS verification starts (the product owner's decision of 2026-11-30).
 - Every requirement of the date and time rules gives the same result on Hermes as under Node, or the gap is closed so that it does.
 - Engineers know, before they build screens, whether the app needs an `Intl` polyfill, and if so which one and what it costs in app size.
 
