@@ -365,6 +365,9 @@
     .nav-items {
     flex: 1 1 auto;
     min-height: 0;
+    /* To both edges of the rail, with the rows where they were (TOKI-147 R13). */
+    margin: 0 -8px;
+    padding: 0 8px;
   }
   :is([data-look="calm"], [data-look="focus"], [data-look="classic"]) .ws {
     padding: 0;

@@ -202,7 +202,12 @@ const tables: Row[] = [
     `${FRAME} .nav`,
     "grid-area:nav; display:flex; flex-direction:column; gap:4px; padding:10px 8px 0; background:var(--bg); border-right:1px solid var(--line); align-items:stretch; min-height:0; overflow:hidden",
   ),
-  D(`${FRAME} .nav-items`, "flex:1 1 auto; min-height:0"),
+  // TOKI-147 R13: the scroller of the rows reaches both edges of the rail, so that a label a little
+  // wider than its row ("Hoạt động") is not cut off.
+  D(
+    `${FRAME} .nav-items`,
+    "flex:1 1 auto; min-height:0; margin:0 -8px; padding:0 8px",
+  ),
   D(`${FRAME} .ws`, "padding:0; justify-content:center; margin-bottom:6px"),
   D(`${FRAME} .wst`, "display:none"),
   D(
