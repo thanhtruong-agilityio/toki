@@ -2,7 +2,7 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { markSignedIn } from "@toki/client-core";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AdminForbiddenContext } from "../../src/admin/AdminForbiddenContext";
 import { AdminPage } from "../../src/admin/AdminPage";
 import { directory } from "../support/adminHarness";
@@ -40,10 +40,6 @@ vi.mock("../../src/admin/notices", () => ({
 beforeEach(() => {
   installFakeIntersectionObserver();
   markSignedIn({ ...user, id: "u-001", role: "admin" });
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
 });
 
 function setup(options: FakeAdminServerOptions = {}) {

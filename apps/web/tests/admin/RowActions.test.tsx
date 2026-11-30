@@ -29,7 +29,6 @@ vi.mock("@toki/shared", async (importOriginal) => {
 afterEach(() => {
   override.deactivate = null;
   override.invitations = null;
-  vi.unstubAllGlobals();
 });
 
 const rowOf = async (name: string) => {

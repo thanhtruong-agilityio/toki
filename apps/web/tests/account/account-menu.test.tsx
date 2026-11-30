@@ -471,7 +471,6 @@ describe("the signal of another tab (R12)", () => {
     expect(conversations.getState().status).toBe("idle");
     expect(fetchSpy).not.toHaveBeenCalled();
     expect(posted).toEqual([]);
-    vi.unstubAllGlobals();
   });
 
   test("a message that arrives while the sign-out call is running ends the tab once, with no toast", async () => {
@@ -499,6 +498,5 @@ describe("the signal of another tab (R12)", () => {
     cleanup();
     act(() => emit({ type: "signedOut" }));
     expect(getSessionState().status).toBe("signedIn");
-    vi.unstubAllGlobals();
   });
 });
