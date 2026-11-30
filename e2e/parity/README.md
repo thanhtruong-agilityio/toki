@@ -28,6 +28,12 @@ The first line counts the rows: `match`, `differs` (new), `known`, `no longer a 
 - a screen: `admin/calm/wide` with the ratio of different pixels, the limit, the box
   `[left, top, right, bottom]` around the different pixels, and three images (the reference, the
   app, the difference).
+  The image of the difference is the image of the app with a magenta frame around each place that
+  differs from the prototype. Different pixels that are 6 pixels or less apart are one place, so a
+  line of text is one frame. A frame on an empty place means that the prototype draws something
+  there that the app does not. A frame around something the app draws means that the two draw it
+  differently (the colour, the size or the place), or that only the app draws it: look at the image
+  of the prototype next to it.
 
 **A difference does not fail the run.** Read the report; a part that is wrong becomes a ticket to
 fix that part, named by the row. The run fails only where no result can be given: a missing
@@ -45,9 +51,10 @@ outside the container.
    export const files: ScreenDecl = {
      id: "files", // the name of the rows and of the images
      section: "files", // a key of the prototype's HASH: home, activity, later, files, mail,
-     // calendar, meet, tasks, people, admin, prefs
+     // calendar, meet, tasks, people, admin, prefs; or `guest`, its guest sign-in card
      prototypeSteps: [{ click: '[data-action="tab"][data-id="files"]' }], // to the state, on the prototype
      appRoute: "/files",
+     appRoot: ".app", // the element of the app that is captured; default `.app`, the app shell
      appSteps: [{ click: "text=Files" }], // to the same state, in the app
      ready: ".members-table", // a selector of the app that is visible once the screen has its content;
      // without it the check waits for the network to be idle
@@ -66,9 +73,51 @@ outside the container.
 3. Run `pnpm test:e2e:parity` and read the report.
 4. In the pull request, say which images you added or replaced and why, and what the report shows.
 
+### The screens of the shell, on the prototype's data
+
+The screens of the shell (the conversation page, the Details panel, the dialogs, Preferences) are
+shown on `e2e/support/prototype-world.ts`: the workspace of the prototype's sample data (Hugepig
+Studio, 8 people, the conversations that Lan is in), with `stubWorld(page)` for the calls that the
+screens make. A declaration uses it as its `setup`; `e2e/parity/screens/app-screens.ts` is the
+example. A dialog of the app is drawn outside `.app`, so a declaration of a dialog captures the whole
+window: `appRoot: "html"`. A screen that the prototype and the app do not draw in the same way at a
+width (on a narrow screen the prototype shows the list of conversations and the app the open
+conversation) is not declared at that width: `widths`.
+
+### A page outside the app shell
+
+The check takes the picture of `.app` on the side of the app, and `.app` is drawn only by the shell of
+the signed-in app. A page outside the shell, such as the sign-in page, names the element that it
+draws into: `appRoot: "#root"`. The side of the prototype is not changed: it is always `#app`.
+`e2e/parity/screens/signin.ts` is the example. Its prototype side is the guest sign-in card of the
+prototype (`section: "guest"`, the hash `#guest`), the email step and then the code step
+(`prototypeSteps`); on the app side it stubs the calls of `/api/v1/auth/` and goes through the same
+steps (`appSteps`). A step that clicks a field of the next step waits for it, so the picture is of
+that step and not of the one before.
+
 A difference that the reviewer accepts goes in `known-differences.ts`: the row name, the reason, and
 the ticket that will fix it (or `accepted`). The report then lists it as `known`, and lists an
 entry that no longer matches a real difference as "no longer a difference: remove the entry".
+
+## Keep the results
+
+The report and the images of a run are written to `e2e/assets/parity`, which git ignores. To keep a
+run in the repository, run `pnpm ui:save` by hand. It runs the check, then copies the report and all
+the images into `docs/ui-parity/<UTC date>-<commit>/` with a `meta.json` (commit, branch, date,
+whether the tree had uncommitted changes, the counts), and makes `docs/ui-parity/index.md` again
+from the folders, newest first. Then you commit the folder in a pull request.
+
+- `--no-run` keeps the report that is already there instead of running the check. It records
+  `ran: false` in `meta.json` and prints the age of the report, but not its date.
+- `--no-images` keeps the report and `meta.json` without the images.
+- `--update` replaces a kept run of the same date and commit; without it the command refuses.
+- `pnpm ui:save --prune <n>` prints the `git rm -r` command for each run older than the newest `n`
+  and deletes nothing.
+
+`pnpm ui:save` deletes the last report of `e2e/assets/parity` before it runs the check, so that a
+failed run leaves no report to keep by mistake. A run that gives no result keeps nothing. A tree with
+uncommitted changes is kept, with `-dirty` at the end of the folder name and a warning. Git stores
+identical files once, so a run of an unchanged app adds almost nothing to the history.
 
 ## What it does not prove
 
