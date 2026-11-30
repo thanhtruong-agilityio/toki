@@ -32,6 +32,14 @@
     {
       "at": "2026-11-30T02:16:38Z",
       "stage": "build"
+    },
+    {
+      "at": "2026-11-30T03:21:07Z",
+      "stage": "check"
+    },
+    {
+      "at": "2026-11-30T04:00:00Z",
+      "stage": "ship"
     }
   ],
   "key": "TOKI-038",
@@ -44,10 +52,11 @@
   "spec_paths": [
     "docs/specs/2026-11-20-websocket-gateway-design.md"
   ],
-  "stage": "build",
+  "stage": "ship",
   "tier": "L",
   "verifier": {
-    "result": null,
-    "round": 0
+    "accepted_deviation": "Two verifier rounds FAIL. Left after round 2: docs/plans/TOKI-038.state.json is in the diff and not named in the plan. It is the file dev-state writes. Accepted by the Dev on 2026-11-30; the PASS recorded after this note is that acceptance, not a verifier verdict.",
+    "result": "PASS",
+    "round": 3
   }
 }
