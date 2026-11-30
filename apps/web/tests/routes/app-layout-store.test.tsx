@@ -160,7 +160,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 const clist = () => document.querySelector("div.clist")!;
 const names = () =>
-  [...document.querySelectorAll(".cr .nm")].map((n) => n.textContent);
+  [...document.querySelectorAll(".clist .cr .nm")].map((n) => n.textContent);
 
 describe("the dialogs of TOKI-034 (R30)", () => {
   test("the layout mounts ConversationStarters: the Browse control opens Browse channels and the New message control opens the picker", async () => {
@@ -193,7 +193,7 @@ describe("what the layout draws (R24)", () => {
       document.querySelectorAll(".cfilter button, .cfilter [role]").length,
     ).toBeGreaterThan(0);
     expect(clist()).toHaveAttribute("aria-busy", "true");
-    expect(document.querySelector(".cr:not(.browse)")).toBeNull();
+    expect(document.querySelector(".clist .cr:not(.browse)")).toBeNull();
     expect(screen.queryByText("No conversations match")).toBeNull();
     // (c) no workspace while the store holds nothing
     expect(document.querySelector(".ws")).toBeNull();
@@ -207,7 +207,7 @@ describe("what the layout draws (R24)", () => {
     await mount();
     expect(h.store.getState().status).toBe("failed");
     expect(clist()).not.toHaveAttribute("aria-busy");
-    expect(document.querySelector(".cr:not(.browse)")).toBeNull();
+    expect(document.querySelector(".clist .cr:not(.browse)")).toBeNull();
     expect(screen.queryByText("No conversations match")).toBeNull();
   });
 
@@ -259,7 +259,9 @@ describe("what the layout draws (R24)", () => {
 
 describe("the Home item (R23, R24 f)", () => {
   const home = () =>
-    screen.getByRole("navigation").querySelector<HTMLElement>("a.ni")!;
+    screen
+      .getByRole("navigation", { name: "Main" })
+      .querySelector<HTMLElement>("a.ni")!;
 
   test("wide: Home at another section goes to #general with one push", async () => {
     const { router, history } = await mount("/activity");

@@ -80,7 +80,9 @@ describe("the layout route in English (R30, R31)", () => {
     const router = await mount("en");
     const shell = screen.getByTestId("shell");
     expect(shell).toHaveAttribute("data-section", "home");
-    expect(screen.getByRole("navigation")).toHaveAccessibleName("Main");
+    expect(
+      screen.getByRole("navigation", { name: "Main" }),
+    ).toHaveAccessibleName("Main");
     // `/` draws no page of its own: on this wide window it replaces itself with #general (R23).
     expect(screen.getByRole("main")).toBeInTheDocument();
     expect(screen.queryByTestId("app-root")).toBeNull();
@@ -91,7 +93,7 @@ describe("the layout route in English (R30, R31)", () => {
     await mount("en");
     // The sidebar's item and the bottom bar's tab: one link each (jsdom
     // applies no CSS, so both are in the tree).
-    const nav = screen.getByRole("navigation");
+    const nav = screen.getByRole("navigation", { name: "Main" });
     const links = [...nav.querySelectorAll<HTMLElement>("a.ni")];
     expect(links.map((a) => a.textContent)).toEqual(["Home", "Preferences"]);
     expect(links[0]).toHaveAttribute("aria-current", "page");
@@ -118,7 +120,7 @@ describe("the layout route in English (R30, R31)", () => {
     const router = await mount("en", "/c/gen");
     const spy = vi.spyOn(router, "navigate");
     await userEvent.click(
-      screen.getByRole("navigation").querySelector("a.ni")!,
+      screen.getByRole("navigation", { name: "Main" }).querySelector("a.ni")!,
     );
     expect(spy).toHaveBeenCalledWith({ to: "/" });
     vi.unstubAllGlobals();
@@ -128,10 +130,10 @@ describe("the layout route in English (R30, R31)", () => {
 describe("the layout route in Vietnamese (R31)", () => {
   test("names the landmark and the item in Vietnamese", async () => {
     await mount("vi");
-    expect(screen.getByRole("navigation")).toHaveAccessibleName(
-      "Điều hướng chính",
-    );
-    const nav = screen.getByRole("navigation");
+    expect(
+      screen.getByRole("navigation", { name: "Điều hướng chính" }),
+    ).toHaveAccessibleName("Điều hướng chính");
+    const nav = screen.getByRole("navigation", { name: "Điều hướng chính" });
     expect(nav.querySelector("a.ni")).toHaveTextContent("Trang chủ");
     expect(nav.querySelector("a.nt")).toHaveTextContent("Trang chủ");
   });
@@ -199,7 +201,9 @@ describe("the role of the shell comes from the session (TOKI-025 R2)", () => {
     markSignedIn({ ...user, role: "admin" });
     await mount("en");
     const links = [
-      ...screen.getByRole("navigation").querySelectorAll<HTMLElement>("a.ni"),
+      ...screen
+        .getByRole("navigation", { name: "Main" })
+        .querySelectorAll<HTMLElement>("a.ni"),
     ];
     expect(links.map((a) => a.textContent)).toEqual([
       "Home",
