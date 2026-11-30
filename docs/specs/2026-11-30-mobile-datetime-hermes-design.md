@@ -18,7 +18,8 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
   - Running the Vitest files themselves on Hermes (concern 1). The test harness: MOB-07. Mobile CI: MOB-06.
   - i18n on native (MOB-17) and any screen a member sees.
   - Any change to `packages/shared`, `packages/i18n` or the web app, unless a case shows a bug that Node also has (concern 3).
-  - `Intl.Collator` in `packages/client-core/src/conversations/names.ts`: it is recorded as one extra case, but a gap there is left to MOB-21 (concern 6).
+  - `Intl.Collator` in `packages/client-core/src/conversations/names.ts`: it is recorded as three record-only cases (R6), but a gap there is left to MOB-21 (concern 6).
+- Change to the skeleton (TOKI-146): that spec makes `src/app/index.tsx` the only screen (its R6) and sets `"main"` to `expo-router/entry` (its Layout). This ticket deliberately adds a second, development-only route (R10, R12) and, only when a polyfill is needed, changes `"main"` to `./index.ts` (R15). The TOKI-146 spec and QA record describe the app as that ticket built it and are not re-run; `docs/mobile-intl-check.md` names this exception.
 
 ## Requirements
 - R1. A case file `apps/mobile/src/dev/intl-cases.ts` lists the cases as data, each with an id that starts with `toki-intl-case`, the function of `@toki/shared` or `@toki/i18n` it calls, and its arguments.
@@ -27,7 +28,7 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
 - R4. The cases use at least these instants in each good zone: the clock set forward and set back in 2026 in `Europe/London`, `America/New_York` and `Australia/Lord_Howe` (one minute before, at, and one minute after each change); 31 Dec 2026 23:59 and 1 Jan 2027 00:00 in the zone; 29 Feb 2028; `0`; a negative instant; and `MAX_INSTANT`.
 - R5. The cases of `formatNumber` use `0`, `999`, `1000`, `1234567`, `-42` and `3.5`, in `en` and in `vi`.
 - R6. Three cases, one per pair, call `Intl.Collator("vi", { sensitivity: "accent" }).compare` on `"a"`/`"á"`, `"đ"`/`"d"` and `"Ánh"`/`"anh"`, so the result of `client-core` sorting is known. These are record-only cases: their results are shown and logged, but a difference from Node is not a failure (R10, R11, R14, R15, R16).
-- R7. `pnpm --filter @toki/mobile intl:expected` runs the cases under Node 22 and writes `apps/mobile/src/dev/intl-expected.json`, one entry per case id with its result as JSON.
+- R7. `pnpm --filter @toki/mobile intl:expected` runs the cases under Node 22 and writes `apps/mobile/src/dev/intl-expected.json`, one entry per case id with its result as JSON, plus a top-level key `"marker": "toki-intl-expected-file"` that no other file holds.
 - R8. `pnpm --filter @toki/mobile intl:expected --check` exits 0 when the committed file equals what the cases give under Node, 1 when it differs (and names each case id), and 2 on a wrong call.
 - R9. The script runs the cases with `TZ=UTC` and with `TZ=Pacific/Auckland` and exits 1 when the two runs differ, so no case reads the machine's zone (date-time-rules spec, R17).
 - R10. A screen `apps/mobile/src/dev/intl-check-screen.tsx`, opened by the route `apps/mobile/src/app/dev/intl-check.tsx`, runs every case on Hermes and shows the number of cases, the number that match the expected file, and the id, expected value and actual value of each case that does not. The record-only cases of R6 are listed apart, under their own heading, and are not counted as failing.
@@ -40,6 +41,7 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
 - R17. When a polyfill is added, `docs/mobile-intl-check.md` records its packages and versions, and the size of the iOS and Android bundles from `npx expo export` before and after, in kilobytes.
 - R18. No file of `packages/shared`, `packages/i18n`, `packages/client-core` or `apps/web` changes, and `packages/shared/package.json` and `packages/i18n/package.json` gain no dependency.
 - R19. `pnpm typecheck`, `pnpm lint` and `pnpm format:check` exit 0 at the root.
+- R20. The "Commands" section of `CLAUDE.md` lists `pnpm --filter @toki/mobile intl:expected [--check]`, with what it writes and its exit codes (0 the file matches or was written, 1 it differs or the two zone runs differ, 2 a wrong call), because no rule file covers `apps/mobile` yet.
 
 ## Design
 ### Why compare with Node rather than run the tests
@@ -73,10 +75,11 @@ In the development build on the Android emulator (concern 1); the iOS simulator 
 - R1 to R6 are checked by reading the case file against this spec.
 - R7 to R9 are checked by running the script, then changing one expected value by hand and seeing `--check` exit 1 and name the case, then a call with an unknown option exiting 2.
 - R10 to R13 are checked by the Android run on the Mac, recorded in `docs/mobile-intl-check.md`.
-- R12 is checked by `npx expo export --platform ios` and `--platform android` (release by default) and a search of each bundle for the marker `toki-intl-case`, which every case id starts with, and for the text of one expected value; neither is found. The route path itself may stay in the bundle.
+- R12 is checked by `npx expo export --platform ios` and `--platform android` (release by default) and a search of each bundle for the marker `toki-intl-case`, which every case id starts with, and for the marker `toki-intl-expected-file` of the expected file (R7); neither is found. The route path itself may stay in the bundle.
 - R14 to R17 are checked by reading the record and `apps/mobile/package.json`.
 - R18 is checked with `git diff --stat main`.
 - R19 is checked by running the three commands.
+- R20 is checked by reading `CLAUDE.md` and running the command line it gives, with and without `--check`.
 - No data of a member is used; the cases are fixed values.
 
 ## Data safety
