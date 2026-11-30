@@ -14,7 +14,7 @@ import { iconPaths } from "../../src/icons/paths";
 // The folder this file sat in before the tests moved to tests/: its relative paths still start here.
 const SRC_DIR = `${import.meta.dirname}/../../src/icons`;
 
-// The 44 icons of the spec (Table A) and the 7 of TOKI-147 R14, in order.
+// The 46 icons of the spec (Table A) and the 7 of TOKI-147 R14 (Table C), in order.
 const KEPT = [
   "at",
   "bell",
@@ -41,6 +41,7 @@ const KEPT = [
   "home",
   "house",
   "image",
+  "inbox",
   "italic",
   "left",
   "link",
@@ -65,12 +66,13 @@ const KEPT = [
   "trash",
   "user",
   "users",
+  "video",
   "wifi-off",
   "x",
 ];
 
 // The names of the prototype that are left out (Scope, Table B), less calendar and tasks
-// (TOKI-147 R14).
+// (TOKI-147 R14) and inbox and video (TOKI-150).
 const LEFT_OUT = [
   "chart",
   "dot",
@@ -84,7 +86,6 @@ const LEFT_OUT = [
   "captions",
   "drag",
   "hand",
-  "inbox",
   "info",
   "layout",
   "leave",
@@ -100,7 +101,6 @@ const LEFT_OUT = [
   "screen",
   "sparkles",
   "user-plus",
-  "video",
   "zap",
 ];
 
@@ -121,16 +121,16 @@ const named = (name: string) => {
 };
 
 describe("names and exports (R1, R2, R9, R10, R16)", () => {
-  it("lists the 51 and the 30 names", () => {
-    expect(KEPT).toHaveLength(51);
-    expect(LEFT_OUT).toHaveLength(30);
+  it("lists the 53 and the 28 names", () => {
+    expect(KEPT).toHaveLength(53);
+    expect(LEFT_OUT).toHaveLength(28);
   });
 
-  it("iconNames equals the 51 names in order", () => {
+  it("iconNames equals the 53 names in order", () => {
     expect([...iconNames]).toEqual(KEPT);
   });
 
-  it("exports exactly the 51 components, Icon and iconNames", () => {
+  it("exports exactly the 53 components, Icon and iconNames", () => {
     const expected = [...KEPT.map(pascal), "Icon", "iconNames"].sort();
     expect(Object.keys(icons).sort()).toEqual(expected);
   });
