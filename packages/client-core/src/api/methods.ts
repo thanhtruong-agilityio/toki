@@ -2,6 +2,7 @@ import {
   AddMembersResponseSchema,
   BootstrapResponse,
   BrowseChannelsResponseSchema,
+  catchUpAnswerSchema,
   ChangeChannelResponseSchema,
   ChannelMembersResponseSchema,
   CreateChannelResponseSchema,
@@ -186,6 +187,24 @@ export function buildMethods(send: Send) {
         });
         return { conversation: data.conversation, created: status === 201 };
       },
+    },
+
+    // The events a client missed (TOKI-039 R17).
+    events: {
+      after: async (
+        after: number,
+        options: { limit?: number } = {},
+        signal?: AbortSignal,
+      ) =>
+        (
+          await send({
+            method: "GET",
+            path: "/events",
+            query: { after, limit: options.limit },
+            schema: catchUpAnswerSchema,
+            signal,
+          })
+        ).data,
     },
 
     conversations: {
