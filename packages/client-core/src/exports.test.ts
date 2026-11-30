@@ -9,6 +9,7 @@ describe("the exports of client-core (R1)", () => {
     "classifyApiError",
     "createConversationStore",
     "foldSearchText",
+    "createConnection",
   ])("exports %s", (name) => {
     expect(typeof (mod as Record<string, unknown>)[name]).toBe("function");
   });

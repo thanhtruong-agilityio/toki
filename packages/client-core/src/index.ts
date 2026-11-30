@@ -61,3 +61,11 @@ export type {
   SettingsValues,
   Unread,
 } from "./conversations/types";
+export { createConnection } from "./realtime/connection";
+export type {
+  Connection,
+  ConnectionOptions,
+  ConnectionState,
+  ConnectionStatus,
+  SocketLike,
+} from "./realtime/types";
