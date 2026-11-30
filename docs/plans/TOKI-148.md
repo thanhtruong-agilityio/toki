@@ -21,7 +21,7 @@
 
 ## External standard (R13)
 
-At most eight rules, from five pages, each link checked to open (HTTP 200) on 2026-11-30: development builds (`docs.expo.dev/develop/development-builds/introduction/`), Continuous Native Generation (`docs.expo.dev/workflow/continuous-native-generation/`), `npx expo install` (`docs.expo.dev/more/expo-cli/#install`), Expo Router core concepts (`docs.expo.dev/router/basics/core-concepts/`), React Native performance overview (`reactnative.dev/docs/performance`).
+Six rules (at most eight), from five pages, each link checked to open (HTTP 200) on 2026-11-30: development builds (`docs.expo.dev/develop/development-builds/introduction/`), Continuous Native Generation (`docs.expo.dev/workflow/continuous-native-generation/`), `npx expo install` (`docs.expo.dev/more/expo-cli/#install`), Expo Router core concepts (`docs.expo.dev/router/basics/core-concepts/`), React Native performance overview (`reactnative.dev/docs/performance`).
 
 ## AC to step to check
 
@@ -33,18 +33,18 @@ At most eight rules, from five pages, each link checked to open (HTTP 200) on 20
 | R13 | 1 | count the bullets of "External standard" (at most 8) |
 | R15, R16 | 2, 3 | `git diff --stat main`: only `.claude/rules/mobile.md`, `CLAUDE.md` and this plan; the `CLAUDE.md` diff is one sentence |
 | R17 | 3 | `pnpm format:check` |
-| R18 | 4 | by hand in a new session: read a file under `apps/mobile`, then one under `apps/web` |
+| R18 | 4 | two fresh `claude -p` sessions (Read tool only): one reads a file under `apps/mobile`, the other one under `apps/web`; each lists the rule files loaded |
 
 ## Tasks
 
 ### Task 1: the rule file (R1 to R14)
-- [ ] `.claude/rules/mobile.md` with `paths: ["apps/mobile/**"]`.
+- [x] `.claude/rules/mobile.md` with `paths: ["apps/mobile/**"]`.
 
 ### Task 2: `CLAUDE.md` (R15)
-- [ ] Add "`mobile` (the phone app)" to the sentence that lists the area rule files.
+- [x] Add "`mobile` (the phone app)" to the sentence that lists the area rule files.
 
 ### Task 3: checks (R4, R14 to R17)
-- [ ] The `grep` of every path and script, the link check, `git diff --stat main`, `pnpm format:check`.
+- [x] The `grep` of every path and script, the link check, `git diff --stat main`, `pnpm format:check`.
 
 ### Task 4: the session check (R18)
-- [ ] On the engineer's Mac, where the repository's Claude setup loads: a session that reads `apps/mobile/app.config.ts` lists `mobile.md` among its loaded rules; one that reads only a file under `apps/web` does not.
+- [x] On the engineer's Mac, in a worktree of the branch, two fresh `claude -p` sessions with the Read tool only: the one that read `apps/mobile/app.config.ts` listed `mobile.md` among its loaded rules; the one that read only `apps/web/package.json` did not (it listed `ticket.md` and `web.md`).

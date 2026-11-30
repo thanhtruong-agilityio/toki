@@ -30,8 +30,8 @@ Each statement is followed by its source. Rules of this project come first; rule
 - Commands, from the repository root:
   - `pnpm --filter @toki/mobile start` starts Metro for the development build.
   - `pnpm --filter @toki/mobile ios` builds and launches the development build on an iOS simulator (needs a Mac with Xcode); it runs `expo prebuild` first when `apps/mobile/ios` is missing.
-  - `pnpm --filter @toki/mobile android` builds and launches the development build on an Android emulator (needs the Android SDK); it runs `expo prebuild` first when `apps/mobile/android` is missing.
-  Source: `apps/mobile/package.json`.
+  - `pnpm --filter @toki/mobile android` builds and launches the development build on an Android emulator (needs the Android SDK: Android Studio, or its command-line tools); it runs `expo prebuild` first when `apps/mobile/android` is missing.
+  Source: `apps/mobile/package.json` (the scripts); `CLAUDE.md`, Commands (what each needs, and the prebuild); `docs/plans/TOKI-146.md`, Task 4 (the Android command-line tools).
 
 ## External standard
 
@@ -44,8 +44,6 @@ Each statement is followed by its source. Rules of this project come first; rule
 - Every route is a file or folder under `src/app`, and `src/app/_layout.tsx` is the root layout.
   Source: [Expo Router, Core concepts](https://docs.expo.dev/router/basics/core-concepts/).
 - Keep components, hooks and utilities outside `src/app`; Expo Router treats any file there as a route.
-  Source: same page.
+  Source: [Expo Router, Core concepts](https://docs.expo.dev/router/basics/core-concepts/).
 - Measure performance in a release build, not in development mode, where the JavaScript thread is much slower.
   Source: [React Native, Performance Overview](https://reactnative.dev/docs/performance).
-- Remove `console.*` calls from the release bundle.
-  Source: same page.
