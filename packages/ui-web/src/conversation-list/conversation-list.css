@@ -242,6 +242,72 @@
   }
 }
 
+/* The Classic header (TOKI-149): drawn only in Classic from 720 px, with the values of the
+   prototype. The first rule hides it everywhere else, and the old heading row goes only when
+   the header is there. */
+.ch.clhead,
+.srch.clsrch {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  [data-look="classic"] .ch.clhead {
+    display: flex;
+    padding: 14px 12px 8px 16px;
+  }
+  [data-look="classic"] .clhead .wsname {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--side-ink);
+  }
+  [data-look="classic"] .wsname span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  [data-look="classic"] .clhead .okdot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex: none;
+    box-sizing: border-box;
+  }
+  [data-look="classic"] .clhead .okdot.off {
+    background: var(--side-bg);
+    border: 2px solid var(--side-muted);
+  }
+  [data-look="classic"] .clhead .grow {
+    flex: 1;
+    min-width: 0;
+  }
+  [data-look="classic"] .clhead .ib {
+    color: var(--side-muted);
+  }
+  [data-look="classic"] .clhead .ib:hover {
+    background: var(--side-hover);
+    color: var(--side-ink);
+  }
+  [data-look="classic"] .srch.clsrch {
+    display: flex;
+    justify-content: flex-start;
+    width: auto;
+    height: 34px;
+    margin: 0 12px 8px;
+    padding: 0 10px;
+    background: var(--side-hover);
+    border-color: var(--side-line);
+    color: var(--side-muted);
+  }
+  [data-look="classic"] .clsrch ~ .ch {
+    display: none;
+  }
+}
+
 @media (max-width: 719px) {
   .ch {
     padding-left: max(16px, env(safe-area-inset-left, 0px));

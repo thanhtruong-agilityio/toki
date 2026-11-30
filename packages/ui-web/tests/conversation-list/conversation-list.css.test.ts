@@ -126,6 +126,39 @@ const table: Row[] = [
   ),
   D('[data-look="classic"] .cr.browse', "order:1"),
   D('[data-look="classic"] .cgroup[data-group="direct"]', "order:2"),
+  // The Classic header (TOKI-149 R2, R8, R9, R14).
+  C(".ch.clhead, .srch.clsrch", "display:none"),
+  D(
+    '[data-look="classic"] .ch.clhead',
+    "display:flex; padding:14px 12px 8px 16px",
+  ),
+  D(
+    '[data-look="classic"] .clhead .wsname',
+    "display:flex; align-items:center; gap:4px; min-width:0; font-weight:700; font-size:16px; color:var(--side-ink)",
+  ),
+  D(
+    '[data-look="classic"] .wsname span',
+    "overflow:hidden; text-overflow:ellipsis; white-space:nowrap",
+  ),
+  D(
+    '[data-look="classic"] .clhead .okdot',
+    "width:9px; height:9px; border-radius:50%; background:var(--accent); flex:none; box-sizing:border-box",
+  ),
+  D(
+    '[data-look="classic"] .clhead .okdot.off',
+    "background:var(--side-bg); border:2px solid var(--side-muted)",
+  ),
+  D('[data-look="classic"] .clhead .grow', "flex:1; min-width:0"),
+  D('[data-look="classic"] .clhead .ib', "color:var(--side-muted)"),
+  D(
+    '[data-look="classic"] .clhead .ib:hover',
+    "background:var(--side-hover); color:var(--side-ink)",
+  ),
+  D(
+    '[data-look="classic"] .srch.clsrch',
+    "display:flex; justify-content:flex-start; width:auto; height:34px; margin:0 12px 8px; padding:0 10px; background:var(--side-hover); border-color:var(--side-line); color:var(--side-muted)",
+  ),
+  D('[data-look="classic"] .clsrch ~ .ch', "display:none"),
   G(
     ".ch",
     "padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-top:max(14px,env(safe-area-inset-top,0px))",
@@ -181,11 +214,17 @@ describe("conversation-list.css (R12, Table A)", () => {
 });
 
 describe("the '+' is never hidden (R13)", () => {
-  test("it is faded only on a hovering pointer and never display:none or visibility:hidden", () => {
-    for (const r of rules) {
-      expect(r.declarations.display, r.selector).not.toBe("none");
+  test("only the Classic header hides anything, and the '+' is faded on a hovering pointer alone", () => {
+    expect(
+      rules
+        .filter((r) => r.declarations.display === "none")
+        .map((r) => r.selector),
+    ).toEqual([
+      ".ch.clhead, .srch.clsrch",
+      '[data-look="classic"] .clsrch ~ .ch',
+    ]);
+    for (const r of rules)
       expect(r.declarations.visibility, r.selector).toBeUndefined();
-    }
     const fade = rules.filter((r) => r.declarations.opacity !== undefined);
     expect(fade.map((r) => r.media)).toEqual([HOVER, HOVER]);
   });
@@ -202,6 +241,27 @@ describe("the '+' is never hidden (R13)", () => {
         ),
         r.selector,
       ).toBe(true);
+  });
+});
+
+describe("the Classic header leaves the other looks alone (TOKI-149 R9)", () => {
+  test("every rule of the header names Classic in the wide block, but for the one that hides it", () => {
+    const header = rules.filter((r) =>
+      /clhead|clsrch|wsname|okdot/.test(r.selector),
+    );
+    const [hide, ...shown] = header;
+    expect([hide!.media, hide!.selector]).toEqual([
+      null,
+      ".ch.clhead, .srch.clsrch",
+    ]);
+    expect(shown).toHaveLength(10);
+    for (const r of shown) {
+      expect(r.media?.replace(/\s/g, ""), r.selector).toBe(WIDE);
+      for (const part of r.selector.split(","))
+        expect(part.trim().startsWith('[data-look="classic"] '), part).toBe(
+          true,
+        );
+    }
   });
 });
 
