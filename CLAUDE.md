@@ -33,7 +33,7 @@ toki/
 - Tickets are done per `docs/definition-of-done.md`.
 - Never paste client secrets or customer data into any AI tool. AI output is a proposal until it has been run.
 - Push to your own ticket branch and open its pull request without asking.
-- Never merge a pull request and never force-push; merging is done by a person on GitHub.
+- Never force-push. Claude may merge a pull request.
 - Delete a branch without asking (local or remote, `git branch -D` included; only `main`, `master`, `develop` and `release/*` stay denied in `.claude/settings.json`). Ask before every deploy.
 - Start work with `/cl-core:ticket <ticket>`. The exception is an unattended run the user started (many intents, specs or review fixes in parallel): do not stop at confirmation gates there; record each choice you made and each question you could not answer in the pull request, and report them at the end.
 
@@ -147,7 +147,7 @@ A reference document (an inventory, a guide) is one file, `docs/<topic>.md`, for
 
 ## Claude configuration
 
-`.claude/settings.json` enables the `cl-core`, `cl-dev`, `cl-ba-qa` and `cl-lead` plugins from the `cl` marketplace, and sets the advisor model. It denies `gh pr merge`, force-push, and the deletion of `main`, `master`, `develop` and `release/*` (local or remote); do not work around a denied command.
+`.claude/settings.json` enables the `cl-core`, `cl-dev`, `cl-ba-qa` and `cl-lead` plugins from the `cl` marketplace, and sets the advisor model. It denies force-push and the deletion of `main`, `master`, `develop` and `release/*` (local or remote); do not work around a denied command.
 
 Rules are in `.claude/rules/`. `ticket.md` loads in every session: how a requirement becomes a ticket, the process, and the review of a pull request. The others load by area: `server`, `web`, `packages`, `typescript`, `specs`, `workflows` and `tooling` (scripts, tools, hooks).
 
