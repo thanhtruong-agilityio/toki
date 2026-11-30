@@ -1,0 +1,263 @@
+# Evidence for docs/qa/TOKI-015.md
+Version: 2c3330ef. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=2c3330ef QA_CACHE=<folder> bash docs/qa/TOKI-015.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1A found 12 of 12 type-errors 0 unknown-type-error 1 mutated found 11
+T1B shell-export 0 appearance-export 1 files-at-src/shell 0 files-at-src/layout 13
+T1C 1 1 0
+T1D 1 0 mutated failed 1
+T2A files-at-src/shell 0 files-at-src/layout 13 sources 12 imports 0 mutated 1
+T2B 8 8 1 mutated 6 8 1
+T3A 12 12 mutated 8 12
+T3B 1 1 1 1 1 1 1 mutated 0 1 1 1 1 1 1
+T3C valid-file-errors 0 panel-without-panelLabel-errors 1
+T4A 16 16 mutated 15 16
+T4B 1 1 1 1 1 mutated 1 1 0 1 0
+T5A 5 1 1 1 1 1 1 mutated 5 1 1 0 0 1 1
+T5B 7 7 mutated 6 7
+T5C 1 1
+T5D 1 1 1 1 2 mutated 0 1 1 1 2
+T5E 8 8
+T5F valid-file-errors 0 unknown-icon-name-errors 1
+T6A 4 1 1 1 1 1 1 0 mutated 5 0 1 1 1 1 1 0
+T6B 1 1 1 1 1 2 1 mutated 0 1 1 1 1 2 1
+T6C 0 0 0 2
+T6D 2 2
+T7A 4 4 2 2 mutated 3 4 2 2
+T8A 1 1 1 1 1 mutated 1 0 1 0 1
+T8B 1 1 1 1 1 1 mutated 1 1 0 0 1 1
+T8C 1 1 1 1 1 1 mutated 1 0 1 1 1 1
+T8D 1 1 1 1 1 1 mutated 1 1 1 1 0 0
+T8E 4 4 mutated 4 0
+T9A 0 0 1 mutated 0 1 1
+T10A spec-path 0 found-path 1 rows 1 ids-outside 0 paths-outside 0 mutated 2
+T11A 1 1 1 1 2 1 mutated 1 0 1 1 1 1
+T11B 1 0 1 0 mutated 1 1 1 0
+T11C 8 8
+T12A 1 1 1 1 1 1 mutated 1 1 0 1 1 1
+T13A 1 1 1 1 1 1 1 1 1 mutated 1 1 1 1 1 1 0 1 1
+T13B valid-file-errors 0 no-aria-label-errors 1
+T14A 10 10 mutated 9 10
+T14B 1 1 1 mutated 0 1 1
+T15A 14 14 mutated 13
+T15B 18 18 mutated 18 12
+T16A 420 420 0 1 1 1 mutated 1 2
+T16B conditions 4 unlisted 0 container-queries 0 important 0 mutated 1 1
+T17A names 32 declarations 421 literals 0 unknown-vars 0 unknown-properties 0 mutated 1 1
+T17B 0 0 selectors-naming-data-eff 1 mutated 1
+T17C 5 0 0 mutated 1 2
+T17D 3 3 mutated 2
+T18A 10 10 mutated 10 6
+T18B 8 8 mutated 8 6
+T18C 24 24
+T18D 24 24
+T18E 4 4
+T18F 8 8
+T18G 4 4
+T18M manual row (Blocked): the QA compares the shell with the prototype by eye (Calm and Focus, six widths, home and a panel open) and pastes the result
+T19A 30 30 mutated 30 12
+T19B 6 6
+T19C 12 12
+T20A 45 45 mutated 45 36
+T20B 9 9
+T20C 21 21
+T21A 42 42
+T21B 164 164 mutated 164 84
+T21C 8 8
+T21D 2 2
+T22A 44 44
+T22B 480 0 12 12 mutated 480 320 12 4
+T22C 6 6
+T23A 32 32 mutated 32 28
+T23B 32 32 mutated 32 28
+T23C 16 16
+T23D 14 14 mutated 14 12
+T23E 20 20
+T24A 1 1 4 4 other-files 0 mutated 5 4
+T25A 1 1
+T25B 8 7
+T25C 4 4
+T26A 27 27 0 0 0 0 mutated 1 1
+T26B order-and-before-code 1 1 other-importers 0 mutated 0 1
+T27A 3 3 0 0 0 0 mutated 1 1
+T27B right-after-base-css-and-before-code 1 1 mutated 0
+T27C tag 1 parts 1 1 1 mutated 1 1 0
+T27D 4 4 mutated 4 2
+T28A 1 1 mutated 1 0
+T28B 1 1 1 1 1 0 1 mutated 1 0 1 0 1 0 1
+T28C 4 1 1 2 1 1 mutated 4 0 0 2 1 1
+T28D call 1 1 mutated 0
+T29A 1 1 1 1 1 mutated 1 0 1 1 1
+T29B 2 2 mutated 2 0
+T29C 2 2
+T29D 1 1 1 1 1 mutated 1 0 1 0 1
+T29M manual row (Blocked): the QA runs the screen reader and keyboard pass on the fixture and pastes the result
+T30A 1 1 1 1 1 1 1 1 1 mutated 0 1 1 1 1 1 1 1 1
+T30B dependencies 0 generated-or-app-files 0 config-references 0 mutated 1
+T30C 1 1 5 5 1 mutated 1 1 3 5 0
+T30D 1 1 1 1 1 mutated 1 1 1 1 0
+T31A keys 14 14 same-keys 1 mainLabel-in-both 1 mutated 13
+T31B check-exit 0 no-problem-line 1 mutated-exit-is-nonzero 1
+T31C 1 1 1 1 mutated 0 1 1 1
+T31E useTranslation-import 1 t-calls 3 mutated 0
+T32A build-exit 0 html-files-in-dist 1 dist-files-naming-the-fixture 0 dev-server-status 200
+T32B build-exit 0 mutated-build-exit 1 names-the-file 1
+T32C files-at-src/shell-fixture 0 files-at-scripts/shell-fixture 2
+T32D link-to-fonts-css 0 fonts-css-file 0
+T32E import-order-and-before-code 1 1 look-from-address 1 storage-references 0 mutated 1
+T32F 11 11
+T32G 1 40 3 1 1 8 1 1 4
+T33A requirements 10 widths-line 1 tolerance-1px 1 mutated 9
+T33B app-shell-passed 148 failed 0
+T33C unchanged-failed 0 changed-table-value-failed-is-above-0 1
+T34A 1 1 1 1 1 1 1 mutated 1 1 1 1 0 1 1
+T34B 7 7 4 4 mutated 6 7 4 4
+T34C valid-file-errors 0 SidePanel-ref-errors 1 BottomTabs-ref-errors 1
+T35A typecheck-exit 0 mutated-exit-is-nonzero 1
+T35B lint:boundaries-exit 1
+T35C lint-exit 0 mutated-exit-is-nonzero 1
+T35D format-check-exit 0 mutated-exit-is-nonzero 1
+T35E ui-web-tests-exit 0 passed 846 failed 0 mutated failed-is-above-0 1
+T35F build-exit 0 check-no-dev-pages-ok 1
+T35G sources 13 banned-api-references 0 mutated 1
+T35H size-exit 0 bytes-under-200000 1 mutated-exit 1
+T35I test:e2e-exit 0 passed 269 failed 0
+T36A 1 1 1 1 mutated 0 0 1 1
+T36B useSession-in-AppShellRoute 0 mutated 1
+T36C 1 1 1 mutated 1 0 1
+T36D 5 0 6 1 6 0 7 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1A found 12 of 12 type-errors 0 unknown-type-error 1 mutated found 11
+T1B shell-export 0 appearance-export 1 files-at-src/shell 0 files-at-src/layout 13
+T1C 1 1 0
+T1D 1 0 mutated failed 1
+T2A files-at-src/shell 0 files-at-src/layout 13 sources 12 imports 0 mutated 1
+T2B 8 8 1 mutated 6 8 1
+T3A 12 12 mutated 8 12
+T3B 1 1 1 1 1 1 1 mutated 0 1 1 1 1 1 1
+T3C valid-file-errors 0 panel-without-panelLabel-errors 1
+T4A 16 16 mutated 15 16
+T4B 1 1 1 1 1 mutated 1 1 0 1 0
+T5A 5 1 1 1 1 1 1 mutated 5 1 1 0 0 1 1
+T5B 7 7 mutated 6 7
+T5C 1 1
+T5D 1 1 1 1 2 mutated 0 1 1 1 2
+T5E 8 8
+T5F valid-file-errors 0 unknown-icon-name-errors 1
+T6A 4 1 1 1 1 1 1 0 mutated 5 0 1 1 1 1 1 0
+T6B 1 1 1 1 1 2 1 mutated 0 1 1 1 1 2 1
+T6C 0 0 0 2
+T6D 2 2
+T7A 4 4 2 2 mutated 3 4 2 2
+T8A 1 1 1 1 1 mutated 1 0 1 0 1
+T8B 1 1 1 1 1 1 mutated 1 1 0 0 1 1
+T8C 1 1 1 1 1 1 mutated 1 0 1 1 1 1
+T8D 1 1 1 1 1 1 mutated 1 1 1 1 0 0
+T8E 4 4 mutated 4 0
+T9A 0 0 1 mutated 0 1 1
+T10A spec-path 0 found-path 1 rows 1 ids-outside 0 paths-outside 0 mutated 2
+T11A 1 1 1 1 2 1 mutated 1 0 1 1 1 1
+T11B 1 0 1 0 mutated 1 1 1 0
+T11C 8 8
+T12A 1 1 1 1 1 1 mutated 1 1 0 1 1 1
+T13A 1 1 1 1 1 1 1 1 1 mutated 1 1 1 1 1 1 0 1 1
+T13B valid-file-errors 0 no-aria-label-errors 1
+T14A 10 10 mutated 9 10
+T14B 1 1 1 mutated 0 1 1
+T15A 14 14 mutated 13
+T15B 18 18 mutated 18 12
+T16A 420 420 0 1 1 1 mutated 1 2
+T16B conditions 4 unlisted 0 container-queries 0 important 0 mutated 1 1
+T17A names 32 declarations 421 literals 0 unknown-vars 0 unknown-properties 0 mutated 1 1
+T17B 0 0 selectors-naming-data-eff 1 mutated 1
+T17C 5 0 0 mutated 1 2
+T17D 3 3 mutated 2
+T18A 10 10 mutated 10 6
+T18B 8 8 mutated 8 6
+T18C 24 24
+T18D 24 24
+T18E 4 4
+T18F 8 8
+T18G 4 4
+T18M manual row (Blocked): the QA compares the shell with the prototype by eye (Calm and Focus, six widths, home and a panel open) and pastes the result
+T19A 30 30 mutated 30 12
+T19B 6 6
+T19C 12 12
+T20A 45 45 mutated 45 36
+T20B 9 9
+T20C 21 21
+T21A 42 42
+T21B 164 164 mutated 164 84
+T21C 8 8
+T21D 2 2
+T22A 44 44
+T22B 480 0 12 12 mutated 480 320 12 4
+T22C 6 6
+T23A 32 32 mutated 32 28
+T23B 32 32 mutated 32 28
+T23C 16 16
+T23D 14 14 mutated 14 12
+T23E 20 20
+T24A 1 1 4 4 other-files 0 mutated 5 4
+T25A 1 1
+T25B 8 7
+T25C 4 4
+T26A 27 27 0 0 0 0 mutated 1 1
+T26B order-and-before-code 1 1 other-importers 0 mutated 0 1
+T27A 3 3 0 0 0 0 mutated 1 1
+T27B right-after-base-css-and-before-code 1 1 mutated 0
+T27C tag 1 parts 1 1 1 mutated 1 1 0
+T27D 4 4 mutated 4 2
+T28A 1 1 mutated 1 0
+T28B 1 1 1 1 1 0 1 mutated 1 0 1 0 1 0 1
+T28C 4 1 1 2 1 1 mutated 4 0 0 2 1 1
+T28D call 1 1 mutated 0
+T29A 1 1 1 1 1 mutated 1 0 1 1 1
+T29B 2 2 mutated 2 0
+T29C 2 2
+T29D 1 1 1 1 1 mutated 1 0 1 0 1
+T29M manual row (Blocked): the QA runs the screen reader and keyboard pass on the fixture and pastes the result
+T30A 1 1 1 1 1 1 1 1 1 mutated 0 1 1 1 1 1 1 1 1
+T30B dependencies 0 generated-or-app-files 0 config-references 0 mutated 1
+T30C 1 1 5 5 1 mutated 1 1 3 5 0
+T30D 1 1 1 1 1 mutated 1 1 1 1 0
+T31A keys 14 14 same-keys 1 mainLabel-in-both 1 mutated 13
+T31B check-exit 0 no-problem-line 1 mutated-exit-is-nonzero 1
+T31C 1 1 1 1 mutated 0 1 1 1
+T31E useTranslation-import 1 t-calls 3 mutated 0
+T32A build-exit 0 html-files-in-dist 1 dist-files-naming-the-fixture 0 dev-server-status 200
+T32B build-exit 0 mutated-build-exit 1 names-the-file 1
+T32C files-at-src/shell-fixture 0 files-at-scripts/shell-fixture 2
+T32D link-to-fonts-css 0 fonts-css-file 0
+T32E import-order-and-before-code 1 1 look-from-address 1 storage-references 0 mutated 1
+T32F 11 11
+T32G 1 40 3 1 1 8 1 1 4
+T33A requirements 10 widths-line 1 tolerance-1px 1 mutated 9
+T33B app-shell-passed 148 failed 0
+T33C unchanged-failed 0 changed-table-value-failed-is-above-0 1
+T34A 1 1 1 1 1 1 1 mutated 1 1 1 1 0 1 1
+T34B 7 7 4 4 mutated 6 7 4 4
+T34C valid-file-errors 0 SidePanel-ref-errors 1 BottomTabs-ref-errors 1
+T35A typecheck-exit 0 mutated-exit-is-nonzero 1
+T35B lint:boundaries-exit 1
+T35C lint-exit 0 mutated-exit-is-nonzero 1
+T35D format-check-exit 0 mutated-exit-is-nonzero 1
+T35E ui-web-tests-exit 0 passed 846 failed 0 mutated failed-is-above-0 1
+T35F build-exit 0 check-no-dev-pages-ok 1
+T35G sources 13 banned-api-references 0 mutated 1
+T35H size-exit 0 bytes-under-200000 1 mutated-exit 1
+T35I test:e2e-exit 0 passed 269 failed 0
+T36A 1 1 1 1 mutated 0 0 1 1
+T36B useSession-in-AppShellRoute 0 mutated 1
+T36C 1 1 1 mutated 1 0 1
+T36D 5 0 6 1 6 0 7 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 2c3330ef..github/main -- apps/web packages/ui-web: 148
+git diff --shortstat 2c3330ef github/main -- apps/web packages/ui-web: 349 files changed, 42386 insertions(+), 275 deletions(-)
