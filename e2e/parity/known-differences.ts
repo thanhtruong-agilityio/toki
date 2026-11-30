@@ -82,12 +82,12 @@ const PICKER_SPEC =
 
 // The sidebar is drawn on the screens of the shell: the conversation page and the Details panel.
 const SIDEBAR_REASON =
-  "The sidebar: the app draws the sections that have a route, which are Home and Admin, and not " +
-  `the sections of later phases (${SHELL_SPEC}, "Not in phase 1"); the top search is the command ` +
-  "palette (TOKI-071), the list has its own name search (" +
-  `${LIST_SPEC}, R9); the '+' of the Direct messages heading and no pencil icon (the same spec, ` +
-  "scope, D-154, D-155); the unread badges (TOKI-054) and the presence (TOKI-055) are not built; " +
-  `no Owner role (${SHELL_SPEC}, D-152).`;
+  "The sidebar: the rail is that of the prototype (TOKI-147), without the number of unread " +
+  "messages on Home (TOKI-054) and with the app's own colour of the person on the avatar; the " +
+  `list has its own name search (${LIST_SPEC}, R9) and no card that asks for notifications ` +
+  "(TOKI-074); the '+' of the Direct messages heading and no pencil icon (the same spec, scope, " +
+  "D-154, D-155); the unread badges (TOKI-054) and the presence (TOKI-055) are not built; no " +
+  `Owner role (${SHELL_SPEC}, D-152).`;
 const CHANNEL_REASON =
   "The conversation page: the header is built, the rest is not: the message list (TOKI-041), the " +
   "composer (TOKI-043), the reactions (TOKI-046), the Pinned tab (TOKI-048) and the " +

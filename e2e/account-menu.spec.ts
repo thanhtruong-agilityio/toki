@@ -99,6 +99,22 @@ const WIDTHS = [
 
 const look = (page: Page, name: (typeof LOOKS)[number]) => setLook(page, name);
 
+// The menu of TOKI-147 R6: Focus time and Pause notifications, all disabled, Settings and Sign out.
+const ENTRIES = [
+  "25 minutes",
+  "50 minutes",
+  "1 hour",
+  "2 hours",
+  "Until…",
+  "30 minutes",
+  "1 hour",
+  "2 hours",
+  "Until tomorrow",
+  "Custom…",
+  "Settings",
+  "Sign out",
+];
+
 for (const name of LOOKS) {
   test.describe(`the account menu, ${name}`, () => {
     test("Sign out ends on /login with no next and no workspace, and Back shows none", async ({
@@ -110,13 +126,11 @@ for (const name of LOOKS) {
       await page.setViewportSize({ width: 1100, height: 800 });
       await page.goto("/");
       await page.getByTestId("shell").waitFor();
-      await page.getByRole("button", { name: "Your account menu" }).click();
-      const items = page.getByRole("menuitem");
-      await expect(items).toHaveText(["Preferences", "Sign out"]);
       // A second history entry, so that Back has an address of the workspace to go to.
-      await items.nth(0).click();
-      await expect(page).toHaveURL(/\/prefs$/);
+      await page.goto("/prefs");
+      await page.getByTestId("shell").waitFor();
       await page.getByRole("button", { name: "Your account menu" }).click();
+      await expect(page.getByRole("menuitem")).toHaveText(ENTRIES);
       await page.getByRole("menuitem", { name: "Sign out" }).click();
       await expect(page).toHaveURL(/\/login$/);
       expect(new URL(page.url()).search).toBe("");
@@ -152,7 +166,8 @@ for (const name of LOOKS) {
       ).toEqual(["DELETE /auth/session"]);
     });
 
-    test("the rail's Preferences button opens the page and the menu keeps its entry", async ({
+    // TOKI-147 R10: Settings takes the place of Preferences.
+    test("the rail and the menu have no way to Preferences; the menu opens Settings", async ({
       page,
       context,
     }) => {
@@ -161,19 +176,21 @@ for (const name of LOOKS) {
       await page.setViewportSize({ width: 1100, height: 800 });
       await page.goto("/");
       await page.getByTestId("shell").waitFor();
-      await page
-        .getByRole("navigation")
-        .getByRole("link", { name: "Preferences" })
-        .click();
-      await expect(page).toHaveURL(/\/prefs$/);
+      await expect(
+        page.getByRole("navigation", { name: "Main" }).getByText("Preferences"),
+      ).toHaveCount(0);
       await page.getByRole("button", { name: "Your account menu" }).click();
       await expect(
         page.getByRole("menuitem", { name: "Preferences" }),
+      ).toHaveCount(0);
+      await page.getByRole("menuitem", { name: "Settings" }).click();
+      await expect(
+        page.getByRole("dialog", { name: "Settings" }),
       ).toBeVisible();
     });
 
     for (const width of [720, 1100]) {
-      test(`the menu opens at ${width}px with Preferences and Sign out`, async ({
+      test(`the menu opens at ${width}px with its twelve entries`, async ({
         page,
         context,
       }) => {
@@ -183,10 +200,7 @@ for (const name of LOOKS) {
         await page.goto("/");
         await page.getByTestId("shell").waitFor();
         await page.getByRole("button", { name: "Your account menu" }).click();
-        await expect(page.getByRole("menuitem")).toHaveText([
-          "Preferences",
-          "Sign out",
-        ]);
+        await expect(page.getByRole("menuitem")).toHaveText(ENTRIES);
         await page.keyboard.press("Escape");
         await expect(page.getByRole("menu")).toHaveCount(0);
       });

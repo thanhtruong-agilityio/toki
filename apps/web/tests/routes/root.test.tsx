@@ -141,16 +141,12 @@ describe("a session that ends while the app is showing (R24 to R27)", () => {
       throw new Error("a real fetch in jsdom");
     });
     vi.stubGlobal("fetch", fetchSpy);
-    try {
-      const t = await loadApp();
-      t.session.markSignedIn(user);
-      await t.mount();
-      expect(await screen.findByTestId("shell")).toBeInTheDocument();
-      await t.settle();
-      expect(fetchSpy).not.toHaveBeenCalled();
-    } finally {
-      vi.unstubAllGlobals();
-    }
+    const t = await loadApp();
+    t.session.markSignedIn(user);
+    await t.mount();
+    expect(await screen.findByTestId("shell")).toBeInTheDocument();
+    await t.settle();
+    expect(fetchSpy).not.toHaveBeenCalled();
   });
 
   test("the session is not read again when the state is already known", async () => {

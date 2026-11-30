@@ -87,3 +87,26 @@ describe("the sidebar text is readable (TOKI-144 R5)", () => {
     }
   }
 });
+
+// TOKI-150 R7: a quick link that is not built draws its icon and label at half strength. It is
+// exempt from the limit, as the text of a control that cannot be used is under WCAG 1.4.3; a
+// hidden text and a toast say what the dim shows.
+function blend(front: string, back: string, alpha: number): string {
+  const under = channels(back);
+  const mixed = channels(front).map((v, i) =>
+    Math.round(v * alpha + under[i]! * (1 - alpha)),
+  );
+  return `rgb(${mixed.join(", ")})`;
+}
+
+describe("the exception: a quick link that is not built (TOKI-150 R7)", () => {
+  it.each(schemes)(
+    "%s: --side-muted at half strength on --side-bg is under the limit",
+    (scheme) => {
+      const side = getSideColours(scheme);
+      expect(
+        ratio(blend(side.muted, side.sideBg, 0.5), side.sideBg),
+      ).toBeLessThan(LIMIT);
+    },
+  );
+});

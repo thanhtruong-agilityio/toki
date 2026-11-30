@@ -1,0 +1,855 @@
+# Evidence for docs/acceptance/design-system.md
+Commit C: 77d1f47 (head of main on 2026-11-30 when the runs were made). Run on 2026-11-30 by Claude for the BA, Thanh Truong, after the BA confirmed the criteria. Each line is the output of: C=77d1f47 bash docs/acceptance/design-system.checks.sh <P1|P1M|U1|U1M|C1|C1M|D1|D1M|R KEY ID...> run from a clean detached worktree of this branch (ce9136a for every group but R TOKI-009 and R TOKI-010, which ran at 55f09ea, the same branch after main was merged into it, because the records of TOKI-009 and TOKI-010 were not on the branch before). The product code of every check is the code of C, in a temporary worktree of C made by the script. The R lines re-run rows of the QA records at C: a QA row is cited as evidence only if its line here equals its Expected in docs/qa. The CLEAN line after each group shows the repository status as before, no process left and the temporary folder removed. In a few lines of R TOKI-009 the QA script prints the name of its own temporary folder; it is shown here as <tmp>, which is the only change made to the lines.
+
+Reading the lines: P1 is passed, failed, skipped tests of e2e/component-preview.spec.ts (a skipped test is not a pass); P1M is the same after the title of apps/web/preview.html is changed (one test must fail). U1, C1 and D1 are, for the Undo, confirmation and date-rule patterns, the tests that passed, failed and were skipped, then the probe of the pattern (passed, failed); the M line of each is the same run after the code of the pattern is changed, and prints "<N> failed" for the tests and for the probe: N tests, or the probe, failed, as they must (C1M prints the patterns tests only).
+
+## Run 1 (this is the evidence of the rows)
+## group U1
+U1 tests 43 0 0 probe 1 0
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group U1M
+U1M tests 15 failed probe 1 failed
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group C1
+C1 patterns 53 0 0 ConfirmDialog 31 0 0 probe 3 0
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group C1M
+C1M patterns 1 failed probe 1 failed
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group D1
+D1 tests 62 0 0 probe 2 0
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group D1M
+D1M tests 1 failed probe 1 failed
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group P1
+P1 121 0 4
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group P1M
+P1M 120 1 4
+CLEAN worktrees changed status same processes 0 temporary-folder removed
+## group R TOKI-009
+R TOKI-009 T1 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T2 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T2B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T3 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T3B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T4 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T4B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T5 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T6 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T6B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T7 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T7B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T7C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T7D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T8 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T8B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T8C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T8D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T9 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T9B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T9C 1 1 1
+R TOKI-009 T9D 1 1
+R TOKI-009 T10 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T11 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T11B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T11C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T11D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T12 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T12B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T12C 2 2
+R TOKI-009 T13 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T13B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T13C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T14 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T14B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T14C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15E the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T16 the browser could not be driven: the harness did not run (Blocked)
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-mutated.json: No such file or directory
+R TOKI-009 T16B    
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-mutated.json: No such file or directory
+R TOKI-009 T16C    
+R TOKI-009 T16D 1 1 1 1
+R TOKI-009 T17 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T17B 1 0 1
+R TOKI-009 T17C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T17D 0 1 1
+R TOKI-009 T18 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T19 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T19B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T19C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T19D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T20 0 154 0
+R TOKI-009 T20B 0
+R TOKI-009 T20C 1 1 1 1 1 1
+CLEAN worktrees changed status same processes 0 temporary-folder removed
+## group R TOKI-010
+R TOKI-010 T1 0 0 0
+R TOKI-010   font files tracked under apps/web: 7, in folders: apps/web/assets/fonts
+R TOKI-010 T1B 7
+R TOKI-010 T2 0 1
+R TOKI-010   apps/web/src/fonts/fonts.css is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7
+R TOKI-010 T2B 0 1
+R TOKI-010   apps/web/src/fonts/fonts.css is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7
+R TOKI-010 T2C 0 0 1
+R TOKI-010   apps/web/src/fonts/fonts.css is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7 0
+R TOKI-010 T3 7 7 1
+R TOKI-010 T3B 7 7 1
+R TOKI-010 T3C 7 7 1
+R TOKI-010 T4 7 241 0 1
+R TOKI-010 T4B 7 0 1
+R TOKI-010 T5 7 0 1
+R TOKI-010 T6 7 0 1
+R TOKI-010 T6B 7 1 1
+R TOKI-010   the seven files together: 199956 bytes (limit 307200); the largest file is within 51200: 1
+R TOKI-010 T7 0 0 0 1
+R TOKI-010   apps/web/src/fonts/fonts.css is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 1 1 1
+R TOKI-010 T7B 0 0 1
+R TOKI-010   main.tsx imports: ../assets/fonts/fonts.css
+R TOKI-010 T8 1 1
+R TOKI-010 T8B 1 1
+R TOKI-010 T8C 1 1 1
+R TOKI-010 T9 7 7 1 1
+R TOKI-010 T9B 7 7 0 1
+R TOKI-010 T9C 10 0 1
+R TOKI-010 T10 1 1
+R TOKI-010 T10B 1 1
+R TOKI-010 T11 160 0 1
+R TOKI-010 T11B 10 0 1 0
+R TOKI-010 T12 0 0 0 1
+R TOKI-010   the address after the load: /login; characters of text on the page: 34; answer of /api/v1/auth/session: 401
+R TOKI-010 T12B 4 1 4 3
+R TOKI-010 T12C 0 1
+R TOKI-010 T13 84 84 1 1 1
+R TOKI-010 T13B 84 84 1 1 1
+R TOKI-010 T13C 84 84 1 1 1
+R TOKI-010 T13D Blocked: manual row, the QA draws the sample page in Safari and pastes the result (Steps in the record)
+R TOKI-010 T13E Blocked: manual row, the QA compares the Bricolage Grotesque title with the prototype by eye and pastes the result (Steps in the record)
+R TOKI-010 T14 0 0 1
+R TOKI-010   apps/web/src/fonts/sources.json is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7
+R TOKI-010 T14B 0 0 1
+R TOKI-010   apps/web/src/fonts/sources.json is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7
+R TOKI-010 T14C 7 0 1
+R TOKI-010   the record read is the tracked sources.json found at: apps/web/assets/fonts/sources.json
+R TOKI-010 T15 0 0 0
+R TOKI-010   apps/web/src/fonts/licenses/ is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered folder is apps/web/assets/fonts/licenses/; same measure there: 3 3 3
+R TOKI-010 T15B 0 0 0
+R TOKI-010   apps/web/src/fonts/sources.json is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7 7
+R TOKI-010 T16 0
+R TOKI-010 T16B 1 1 1 0
+R TOKI-010 T16C 1 1 1 0
+R TOKI-010 T16D 1 1 1 0
+R TOKI-010 T16E 1 1 1 0
+R TOKI-010 T16F 1 1 1 0
+R TOKI-010 T16G Blocked: no uncut woff2 font is available offline in the temporary worktree to stand for the uncut upstream font
+R TOKI-010 T16H 0 1
+R TOKI-010 T16I 0 1
+R TOKI-010 T16J 1 1
+R TOKI-010 T17 0
+R TOKI-010 T17B 0
+R TOKI-010 T17C 1 1
+R TOKI-010   initial JavaScript 192870 bytes gzip, the limit of TOKI-006 R10 is 200000 bytes
+R TOKI-010 T18 5
+R TOKI-010   files changed by the pull request: 5; outside apps/web and not the lock file: docs/plans/TOKI-121.md docs/qa/TOKI-009.checks.sh docs/qa/TOKI-009.evidence.txt docs/qa/TOKI-009.md docs/traceability.md
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group R TOKI-016
+R TOKI-016 T1 1 1 1 0 0
+R TOKI-016 T2 1 0 0
+R TOKI-016 T3 0 1 1 0 0 10 1 0 0
+R TOKI-016 T4 0 0
+R TOKI-016 T5 0 1 1 1 1 0
+R TOKI-016 T6 0 1 1 1
+R TOKI-016 T7 0
+R TOKI-016 T8 0
+R TOKI-016 T9 1 1 1 1 3 0 0
+R TOKI-016 T10 149 0 1 0 0
+R TOKI-016 T11 1 0
+R TOKI-016 T12 1 0 0
+R TOKI-016 T13 1 0 0
+R TOKI-016 T14 1 0 0
+R TOKI-016 T15 4 0 1 0 0
+R TOKI-016 T16 1 0 0
+R TOKI-016 T17 0 0 0 0
+R TOKI-016 T18 2 0 0
+R TOKI-016 T19 0 0 0 1
+R TOKI-016 T20 2 0 0 0 2
+R TOKI-016 T21 3 0 0 2 0 0
+R TOKI-016 T22 0 1 1 1
+R TOKI-016 T23 2 0 0
+R TOKI-016 T24 2 0 0 0
+R TOKI-016 T25 2 0 0
+R TOKI-016 T26 1 0 0 0 1
+R TOKI-016 T27 0 0 0 0 1
+R TOKI-016 T28 1 0 0 0 1
+R TOKI-016 T29 1 0 0
+R TOKI-016 T30 1 1 0 0
+R TOKI-016 T31 1 0 0
+R TOKI-016 T32 1 0 0
+R TOKI-016 T33 1 0 0
+R TOKI-016 T34 3 0 0 1 0 0
+R TOKI-016 T35 2 0 0 1 1
+R TOKI-016 T36 2 0 0 1 1
+R TOKI-016 T37 4 0 0
+R TOKI-016 T38 1 0 0
+R TOKI-016 T39 12 0 0 0 12
+R TOKI-016 T40 1 0 0
+R TOKI-016 T41 1 0 0
+R TOKI-016 T42 2 0 0 3 0 0 1 1
+R TOKI-016 T43 0 0 1
+R TOKI-016 T44 10 0 26 0 27 1 2 0 0 0 1
+R TOKI-016 T45 77d1f472f089496983f92b68d5d2d28cc0146920 is not a merge commit, so the pull request cannot be read from it (Blocked)
+R TOKI-016 T46 5 4 2 10 0 3 3 0 0
+R TOKI-016 T47 2 0 0
+R TOKI-016 T48 0 0 1
+R TOKI-016 T49 (Blocked) manual row: the QA compares the components, icons, fonts and tokens with the prototype in Calm and Focus at 360 by 560, 720 and 1100 px (six views) and pastes the result
+R TOKI-016 T50 (Blocked) manual row: the QA opens each of the 13 overlay examples at 360 by 560, 719, 720, 1099 and 1100 px in Calm and Focus (ten rows) and pastes the result
+R TOKI-016 T51 (Blocked) manual row: the QA compares indigo, clay and violet in each look at 1100 px and comfortable and compact on the default avatar in each look (ten rows) and pastes the result
+R TOKI-016 T52 (Blocked) manual row: the QA opens the page in Safari and in Firefox, Calm at 1100 px, and pastes the result
+R TOKI-016 T53 77d1f472f089496983f92b68d5d2d28cc0146920 is not a merge commit of a pull request (Blocked)
+R TOKI-016 T54 0 0 0 0
+R TOKI-016 T55 0 1
+R TOKI-016 T56 the whole of `pnpm test` also runs the server database project, which needs a PostgreSQL test database that this machine does not provide (Blocked); database-free Vitest exit 0, passed/failed/skipped 5087 0 1; node --test exit 0
+R TOKI-016 T57 0 0 4 0
+R TOKI-016 T58 11 0
+R TOKI-016 T59 26 0 0
+R TOKI-016 T60 30 0 0
+R TOKI-016 T61 0 0 0 0 1
+CLEAN worktrees changed status same processes 0 temporary-folder removed
+## group R TOKI-093
+R TOKI-093 T1 4
+R TOKI-093 T2 0 0 0 0 0 0 0
+R TOKI-093 T3 (Blocked) the throwaway test of the temporary worktree wrote no result 1
+R TOKI-093 T4 8 0
+R TOKI-093 T5 (Blocked) the throwaway test of the temporary worktree wrote no result 4
+R TOKI-093 T6 1 0
+R TOKI-093 T7 0 0 0
+R TOKI-093 T8 0 0 0 0 0
+R TOKI-093 T9 5 5
+R TOKI-093 T10 0 1 131
+R TOKI-093 T11 0 131 1855 0
+R TOKI-093 T12 (Blocked) pnpm test exits 1: 108 server database test files cannot start because no PostgreSQL test database is set (TEST_DATABASE_URL), and the QA spec R5 lists no PostgreSQL; 320 other test files passed
+R TOKI-093 T13 0 1
+R TOKI-093 T14 0 1
+R TOKI-093 T15 1 0
+R TOKI-093 T16 0 1
+R TOKI-093 T17 0
+R TOKI-093 T18 2 0 3
+R TOKI-093 T19 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T20 5 0 1
+R TOKI-093 T21 38 0 0 1 0
+R TOKI-093 T22 4 0 1
+R TOKI-093 T23 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T24 (Blocked) the throwaway test of the temporary worktree wrote no result 0 1
+R TOKI-093 T25 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T26 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T27 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T28 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T29 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T30 0 1 1
+R TOKI-093 T31 0 1
+R TOKI-093 T32 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T33 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T34 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T35 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T36 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T37 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T38 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T39 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T40 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T41 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T42 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T43 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T44 3 3 3 0 1 1
+R TOKI-093 T45 0 1
+R TOKI-093 T46 4 4 0 0
+R TOKI-093 T47 4 4 0 0
+R TOKI-093 T48 (Blocked) manual: the look of the dialog at 360 px in Calm and in Focus is judged by eye (run SERVE for the two addresses); Blocked until the QA pastes the result
+R TOKI-093 T49 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T50 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T51 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T52 (Blocked) the throwaway test of the temporary worktree wrote no result 1
+R TOKI-093 T53 1 0 0 (Blocked) the throwaway test of the temporary worktree wrote no result (Blocked)
+R TOKI-093 T54 1 1
+R TOKI-093 T55 120 4 0 0 2
+R TOKI-093 T56 18 20 18 18 18 18 17
+R TOKI-093 T57 20 20 20 20 -1
+R TOKI-093 T58 2 1
+R TOKI-093 T59 0 0
+R TOKI-093 T60 5 14 1 20 20 1
+R TOKI-093 T61 2 2 0 0
+R TOKI-093 T62 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T63 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T64 141 0 1
+R TOKI-093 T65 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T66 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T67 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T68 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T69 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T70 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T71 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T72 3 0 1
+R TOKI-093 T73 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T74 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T75 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T76 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T77 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T78 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T79 0 1
+R TOKI-093 T80 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T81 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T82 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T83 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T84 1 0 2
+R TOKI-093 T85 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T86 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T87 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T88 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T89 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T90 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T91 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T92 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T93 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T94 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T95 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T96 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T97 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T98 (Blocked) the throwaway test of the temporary worktree wrote no result 1
+R TOKI-093 T99 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T100 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T101 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T102 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T103 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T104 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T105 9 0 1
+R TOKI-093 T106 10 18 10 8 0
+R TOKI-093 T107 10 18 10 8
+R TOKI-093 T108 1 0 1 0
+R TOKI-093 T109 0 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group R TOKI-094
+R TOKI-094 T1 1 1 1 1 1
+R TOKI-094 T2 576 576 0 1
+R TOKI-094 T3 1 1 1 1 19 19 1 1
+R TOKI-094 T4 1 1 1 1 1
+R TOKI-094 T5 1 1 1 1
+R TOKI-094 T6 1 1 1 1
+R TOKI-094 T7 1 1 1 1 1 1 1
+R TOKI-094 T8 1 1 1 1 1
+R TOKI-094 T9 58 58 1 1 1
+R TOKI-094 T10 1 1 1 1 1 1
+R TOKI-094 T11 40 40 1
+R TOKI-094 T12 1 1 10 10 1
+R TOKI-094 T13 6 6 1
+R TOKI-094 T14 6 6 1
+R TOKI-094 T15 50 50 10 1
+R TOKI-094 T16 14 14 7 1
+R TOKI-094 T17 4 4 1 1 1
+R TOKI-094 T18 123 0 1 1
+R TOKI-094 T19 2205 2205 1 1 1 1
+R TOKI-094 T20 1 1 1 1 1
+R TOKI-094 T21 176 176 1
+R TOKI-094 T22 7 7 2 2 2 1
+R TOKI-094 T23 1 1 1 1 1
+R TOKI-094 T24 1 2 8 8 0 1
+R TOKI-094 T25 1 1 1 1 1
+R TOKI-094 T26 1 1 1 2 1
+R TOKI-094 T27 1 1 1 1
+R TOKI-094 T28 10 10 3 1
+R TOKI-094 T29 5 5 1
+R TOKI-094 T30 5 5 1
+R TOKI-094 T31 3 3 1
+R TOKI-094 T32 6 6 6 6 1 1
+R TOKI-094 T33 3 3 1 1
+R TOKI-094 T34 1 1 1 1 1
+R TOKI-094 T35 1 1 1
+R TOKI-094 T36 1 1 1 1 1 1 3 1
+R TOKI-094 T37 4 4 4 4 1
+R TOKI-094 T38 1 1 1 1 1 1 1
+R TOKI-094 T39 1 1 1 1
+R TOKI-094 T40 4 4 4 1
+R TOKI-094 T41 4 2 2 4 1
+R TOKI-094 T42 576 576 576 576 1
+R TOKI-094 T43 6 0 0 1
+R TOKI-094 T44 6 0 1 1 1 1
+R TOKI-094 T45 1 1 0 0 0 0 1
+R TOKI-094 T46 1 1 157 1
+R TOKI-094 T47 13 13 1 1
+R TOKI-094 T48 0 1
+R TOKI-094 T49 0 1
+R TOKI-094 T50 0
+R TOKI-094 T51 0 1
+R TOKI-094 T52 1 0 12 0 1
+CLEAN worktrees changed status same processes 0 temporary-folder removed
+
+## Run 2 (identical to run 1, apart from the "worktrees" word of some CLEAN lines, see the notes)
+## group U1
+U1 tests 43 0 0 probe 1 0
+CLEAN worktrees changed status same processes 0 temporary-folder removed
+## group U1M
+U1M tests 15 failed probe 1 failed
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group C1
+C1 patterns 53 0 0 ConfirmDialog 31 0 0 probe 3 0
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group C1M
+C1M patterns 1 failed probe 1 failed
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group D1
+D1 tests 62 0 0 probe 2 0
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group D1M
+D1M tests 1 failed probe 1 failed
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group P1
+P1 121 0 4
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group P1M
+P1M 120 1 4
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group R TOKI-009
+R TOKI-009 T1 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T2 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T2B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T3 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T3B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T4 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T4B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T5 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T6 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T6B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T7 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T7B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T7C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T7D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T8 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T8B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T8C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T8D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T9 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T9B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T9C 1 1 1
+R TOKI-009 T9D 1 1
+R TOKI-009 T10 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T11 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T11B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T11C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T11D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T12 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T12B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T12C 2 2
+R TOKI-009 T13 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T13B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T13C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T14 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T14B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T14C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T15E the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T16 the browser could not be driven: the harness did not run (Blocked)
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-mutated.json: No such file or directory
+R TOKI-009 T16B    
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-clean.json: No such file or directory
+R TOKI-009 jq: error: Could not open file <tmp>/pw-mutated.json: No such file or directory
+R TOKI-009 T16C    
+R TOKI-009 T16D 1 1 1 1
+R TOKI-009 T17 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T17B 1 0 1
+R TOKI-009 T17C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T17D 0 1 1
+R TOKI-009 T18 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T19 the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T19B the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T19C the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T19D the harness did not run: <tmp>/wt0/wt/packages/tokens/src/theme.ts:38 (Blocked)
+R TOKI-009 T20 0 154 0
+R TOKI-009 T20B 0
+R TOKI-009 T20C 1 1 1 1 1 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group R TOKI-010
+R TOKI-010 T1 0 0 0
+R TOKI-010   font files tracked under apps/web: 7, in folders: apps/web/assets/fonts
+R TOKI-010 T1B 7
+R TOKI-010 T2 0 1
+R TOKI-010   apps/web/src/fonts/fonts.css is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7
+R TOKI-010 T2B 0 1
+R TOKI-010   apps/web/src/fonts/fonts.css is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7
+R TOKI-010 T2C 0 0 1
+R TOKI-010   apps/web/src/fonts/fonts.css is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7 0
+R TOKI-010 T3 7 7 1
+R TOKI-010 T3B 7 7 1
+R TOKI-010 T3C 7 7 1
+R TOKI-010 T4 7 241 0 1
+R TOKI-010 T4B 7 0 1
+R TOKI-010 T5 7 0 1
+R TOKI-010 T6 7 0 1
+R TOKI-010 T6B 7 1 1
+R TOKI-010   the seven files together: 199956 bytes (limit 307200); the largest file is within 51200: 1
+R TOKI-010 T7 0 0 0 1
+R TOKI-010   apps/web/src/fonts/fonts.css is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 1 1 1
+R TOKI-010 T7B 0 0 1
+R TOKI-010   main.tsx imports: ../assets/fonts/fonts.css
+R TOKI-010 T8 1 1
+R TOKI-010 T8B 1 1
+R TOKI-010 T8C 1 1 1
+R TOKI-010 T9 7 7 1 1
+R TOKI-010 T9B 7 7 0 1
+R TOKI-010 T9C 10 0 1
+R TOKI-010 T10 1 1
+R TOKI-010 T10B 1 1
+R TOKI-010 T11 160 0 1
+R TOKI-010 T11B 10 0 1 0
+R TOKI-010 T12 0 0 0 1
+R TOKI-010   the address after the load: /login; characters of text on the page: 34; answer of /api/v1/auth/session: 401
+R TOKI-010 T12B 4 1 4 3
+R TOKI-010 T12C 0 1
+R TOKI-010 T13 84 84 1 1 1
+R TOKI-010 T13B 84 84 1 1 1
+R TOKI-010 T13C 84 84 1 1 1
+R TOKI-010 T13D Blocked: manual row, the QA draws the sample page in Safari and pastes the result (Steps in the record)
+R TOKI-010 T13E Blocked: manual row, the QA compares the Bricolage Grotesque title with the prototype by eye and pastes the result (Steps in the record)
+R TOKI-010 T14 0 0 1
+R TOKI-010   apps/web/src/fonts/sources.json is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7
+R TOKI-010 T14B 0 0 1
+R TOKI-010   apps/web/src/fonts/sources.json is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7
+R TOKI-010 T14C 7 0 1
+R TOKI-010   the record read is the tracked sources.json found at: apps/web/assets/fonts/sources.json
+R TOKI-010 T15 0 0 0
+R TOKI-010   apps/web/src/fonts/licenses/ is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered folder is apps/web/assets/fonts/licenses/; same measure there: 3 3 3
+R TOKI-010 T15B 0 0 0
+R TOKI-010   apps/web/src/fonts/sources.json is absent at 77d1f472f089496983f92b68d5d2d28cc0146920; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7 7
+R TOKI-010 T16 0
+R TOKI-010 T16B 1 1 1 0
+R TOKI-010 T16C 1 1 1 0
+R TOKI-010 T16D 1 1 1 0
+R TOKI-010 T16E 1 1 1 0
+R TOKI-010 T16F 1 1 1 0
+R TOKI-010 T16G Blocked: no uncut woff2 font is available offline in the temporary worktree to stand for the uncut upstream font
+R TOKI-010 T16H 0 1
+R TOKI-010 T16I 0 1
+R TOKI-010 T16J 1 1
+R TOKI-010 T17 0
+R TOKI-010 T17B 0
+R TOKI-010 T17C 1 1
+R TOKI-010   initial JavaScript 192870 bytes gzip, the limit of TOKI-006 R10 is 200000 bytes
+R TOKI-010 T18 5
+R TOKI-010   files changed by the pull request: 5; outside apps/web and not the lock file: docs/plans/TOKI-121.md docs/qa/TOKI-009.checks.sh docs/qa/TOKI-009.evidence.txt docs/qa/TOKI-009.md docs/traceability.md
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group R TOKI-016
+R TOKI-016 T1 1 1 1 0 0
+R TOKI-016 T2 1 0 0
+R TOKI-016 T3 0 1 1 0 0 10 1 0 0
+R TOKI-016 T4 0 0
+R TOKI-016 T5 0 1 1 1 1 0
+R TOKI-016 T6 0 1 1 1
+R TOKI-016 T7 0
+R TOKI-016 T8 0
+R TOKI-016 T9 1 1 1 1 3 0 0
+R TOKI-016 T10 149 0 1 0 0
+R TOKI-016 T11 1 0
+R TOKI-016 T12 1 0 0
+R TOKI-016 T13 1 0 0
+R TOKI-016 T14 1 0 0
+R TOKI-016 T15 4 0 1 0 0
+R TOKI-016 T16 1 0 0
+R TOKI-016 T17 0 0 0 0
+R TOKI-016 T18 2 0 0
+R TOKI-016 T19 0 0 0 1
+R TOKI-016 T20 2 0 0 0 2
+R TOKI-016 T21 3 0 0 2 0 0
+R TOKI-016 T22 0 1 1 1
+R TOKI-016 T23 2 0 0
+R TOKI-016 T24 2 0 0 0
+R TOKI-016 T25 2 0 0
+R TOKI-016 T26 1 0 0 0 1
+R TOKI-016 T27 0 0 0 0 1
+R TOKI-016 T28 1 0 0 0 1
+R TOKI-016 T29 1 0 0
+R TOKI-016 T30 1 1 0 0
+R TOKI-016 T31 1 0 0
+R TOKI-016 T32 1 0 0
+R TOKI-016 T33 1 0 0
+R TOKI-016 T34 3 0 0 1 0 0
+R TOKI-016 T35 2 0 0 1 1
+R TOKI-016 T36 2 0 0 1 1
+R TOKI-016 T37 4 0 0
+R TOKI-016 T38 1 0 0
+R TOKI-016 T39 12 0 0 0 12
+R TOKI-016 T40 1 0 0
+R TOKI-016 T41 1 0 0
+R TOKI-016 T42 2 0 0 3 0 0 1 1
+R TOKI-016 T43 0 0 1
+R TOKI-016 T44 10 0 26 0 27 1 2 0 0 0 1
+R TOKI-016 T45 77d1f472f089496983f92b68d5d2d28cc0146920 is not a merge commit, so the pull request cannot be read from it (Blocked)
+R TOKI-016 T46 5 4 2 10 0 3 3 0 0
+R TOKI-016 T47 2 0 0
+R TOKI-016 T48 0 0 1
+R TOKI-016 T49 (Blocked) manual row: the QA compares the components, icons, fonts and tokens with the prototype in Calm and Focus at 360 by 560, 720 and 1100 px (six views) and pastes the result
+R TOKI-016 T50 (Blocked) manual row: the QA opens each of the 13 overlay examples at 360 by 560, 719, 720, 1099 and 1100 px in Calm and Focus (ten rows) and pastes the result
+R TOKI-016 T51 (Blocked) manual row: the QA compares indigo, clay and violet in each look at 1100 px and comfortable and compact on the default avatar in each look (ten rows) and pastes the result
+R TOKI-016 T52 (Blocked) manual row: the QA opens the page in Safari and in Firefox, Calm at 1100 px, and pastes the result
+R TOKI-016 T53 77d1f472f089496983f92b68d5d2d28cc0146920 is not a merge commit of a pull request (Blocked)
+R TOKI-016 T54 0 0 0 0
+R TOKI-016 T55 0 1
+R TOKI-016 T56 the whole of `pnpm test` also runs the server database project, which needs a PostgreSQL test database that this machine does not provide (Blocked); database-free Vitest exit 0, passed/failed/skipped 5087 0 1; node --test exit 0
+R TOKI-016 T57 0 0 4 0
+R TOKI-016 T58 11 0
+R TOKI-016 T59 26 0 0
+R TOKI-016 T60 30 0 0
+R TOKI-016 T61 0 0 0 0 1
+CLEAN worktrees changed status same processes 0 temporary-folder removed
+## group R TOKI-093
+R TOKI-093 T1 4
+R TOKI-093 T2 0 0 0 0 0 0 0
+R TOKI-093 T3 (Blocked) the throwaway test of the temporary worktree wrote no result 1
+R TOKI-093 T4 8 0
+R TOKI-093 T5 (Blocked) the throwaway test of the temporary worktree wrote no result 4
+R TOKI-093 T6 1 0
+R TOKI-093 T7 0 0 0
+R TOKI-093 T8 0 0 0 0 0
+R TOKI-093 T9 5 5
+R TOKI-093 T10 0 1 131
+R TOKI-093 T11 0 131 1855 0
+R TOKI-093 T12 (Blocked) pnpm test exits 1: 108 server database test files cannot start because no PostgreSQL test database is set (TEST_DATABASE_URL), and the QA spec R5 lists no PostgreSQL; 320 other test files passed
+R TOKI-093 T13 0 1
+R TOKI-093 T14 0 1
+R TOKI-093 T15 1 0
+R TOKI-093 T16 0 1
+R TOKI-093 T17 0
+R TOKI-093 T18 2 0 3
+R TOKI-093 T19 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T20 5 0 1
+R TOKI-093 T21 38 0 0 1 0
+R TOKI-093 T22 4 0 1
+R TOKI-093 T23 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T24 (Blocked) the throwaway test of the temporary worktree wrote no result 0 1
+R TOKI-093 T25 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T26 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T27 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T28 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T29 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T30 0 1 1
+R TOKI-093 T31 0 1
+R TOKI-093 T32 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T33 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T34 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T35 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T36 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T37 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T38 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T39 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T40 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T41 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T42 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T43 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T44 3 3 3 0 1 1
+R TOKI-093 T45 0 1
+R TOKI-093 T46 4 4 0 0
+R TOKI-093 T47 4 4 0 0
+R TOKI-093 T48 (Blocked) manual: the look of the dialog at 360 px in Calm and in Focus is judged by eye (run SERVE for the two addresses); Blocked until the QA pastes the result
+R TOKI-093 T49 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T50 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T51 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T52 (Blocked) the throwaway test of the temporary worktree wrote no result 1
+R TOKI-093 T53 1 0 0 (Blocked) the throwaway test of the temporary worktree wrote no result (Blocked)
+R TOKI-093 T54 1 1
+R TOKI-093 T55 120 4 0 0 2
+R TOKI-093 T56 18 20 18 18 18 18 17
+R TOKI-093 T57 20 20 20 20 -1
+R TOKI-093 T58 2 1
+R TOKI-093 T59 0 0
+R TOKI-093 T60 5 14 1 20 20 1
+R TOKI-093 T61 2 2 0 0
+R TOKI-093 T62 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T63 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T64 141 0 1
+R TOKI-093 T65 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T66 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T67 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T68 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T69 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T70 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T71 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T72 3 0 1
+R TOKI-093 T73 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T74 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T75 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T76 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T77 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T78 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T79 0 1
+R TOKI-093 T80 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T81 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T82 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T83 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T84 1 0 2
+R TOKI-093 T85 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T86 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T87 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T88 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T89 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T90 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T91 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T92 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T93 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T94 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T95 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T96 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T97 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T98 (Blocked) the throwaway test of the temporary worktree wrote no result 1
+R TOKI-093 T99 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T100 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T101 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T102 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T103 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T104 (Blocked) the throwaway test of the temporary worktree wrote no result
+R TOKI-093 T105 9 0 1
+R TOKI-093 T106 10 18 10 8 0
+R TOKI-093 T107 10 18 10 8
+R TOKI-093 T108 1 0 1 0
+R TOKI-093 T109 0 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+## group R TOKI-094
+R TOKI-094 T1 1 1 1 1 1
+R TOKI-094 T2 576 576 0 1
+R TOKI-094 T3 1 1 1 1 19 19 1 1
+R TOKI-094 T4 1 1 1 1 1
+R TOKI-094 T5 1 1 1 1
+R TOKI-094 T6 1 1 1 1
+R TOKI-094 T7 1 1 1 1 1 1 1
+R TOKI-094 T8 1 1 1 1 1
+R TOKI-094 T9 58 58 1 1 1
+R TOKI-094 T10 1 1 1 1 1 1
+R TOKI-094 T11 40 40 1
+R TOKI-094 T12 1 1 10 10 1
+R TOKI-094 T13 6 6 1
+R TOKI-094 T14 6 6 1
+R TOKI-094 T15 50 50 10 1
+R TOKI-094 T16 14 14 7 1
+R TOKI-094 T17 4 4 1 1 1
+R TOKI-094 T18 123 0 1 1
+R TOKI-094 T19 2205 2205 1 1 1 1
+R TOKI-094 T20 1 1 1 1 1
+R TOKI-094 T21 176 176 1
+R TOKI-094 T22 7 7 2 2 2 1
+R TOKI-094 T23 1 1 1 1 1
+R TOKI-094 T24 1 2 8 8 0 1
+R TOKI-094 T25 1 1 1 1 1
+R TOKI-094 T26 1 1 1 2 1
+R TOKI-094 T27 1 1 1 1
+R TOKI-094 T28 10 10 3 1
+R TOKI-094 T29 5 5 1
+R TOKI-094 T30 5 5 1
+R TOKI-094 T31 3 3 1
+R TOKI-094 T32 6 6 6 6 1 1
+R TOKI-094 T33 3 3 1 1
+R TOKI-094 T34 1 1 1 1 1
+R TOKI-094 T35 1 1 1
+R TOKI-094 T36 1 1 1 1 1 1 3 1
+R TOKI-094 T37 4 4 4 4 1
+R TOKI-094 T38 1 1 1 1 1 1 1
+R TOKI-094 T39 1 1 1 1
+R TOKI-094 T40 4 4 4 1
+R TOKI-094 T41 4 2 2 4 1
+R TOKI-094 T42 576 576 576 576 1
+R TOKI-094 T43 6 0 0 1
+R TOKI-094 T44 6 0 1 1 1 1
+R TOKI-094 T45 1 1 0 0 0 0 1
+R TOKI-094 T46 1 1 157 1
+R TOKI-094 T47 13 13 1 1
+R TOKI-094 T48 0 1
+R TOKI-094 T49 0 1
+R TOKI-094 T50 0
+R TOKI-094 T51 0 1
+R TOKI-094 T52 1 0 12 0 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## P1: the tests the page does not run (read from the file at C, not a script line)
+P1 skipped 4 = the four test.fixme of e2e/component-preview.spec.ts at 77d1f47:
+test.fixme(`R5, R10: the fonts section comes between tokens and icons, with seven rows and seven loaded faces (${PENDING_TOKI_010})`
+test.fixme(`the fonts section shows its line (${PENDING_TOKI_010})`
+test.fixme(`R20: seven .woff2 responses come from the page's own address (${PENDING_TOKI_010})`
+test.fixme(`R24: the screenshots of the six views match the committed images (${PENDING_TOKI_010}: images made with the wrong fonts would be redone)`
+
+
+## Failed and Blocked rows of the twelve QA records (qa-ready.sh, read on this branch after main was merged into it)
+TOKI-009: ok - passes QA;
+TOKI-010: - T1 is Fail;- T1B is Fail;- T2 is Fail;- T2B is Fail;- T2C is Fail;- T7 is Fail;- T7B is Fail;- T12 is Fail;- T13D is Blocked, which is not passed;- T13E is Blocked, which is not passed;- T14 is Fail;- T14B is Fail;- T15 is Fail;- T15B is Fail;- T16G is Blocked, which is not passed;- T18 is Fail;
+TOKI-011: - T4M is Blocked, which is not passed;- T8 is Blocked, which is not passed;- T13B is Fail;
+TOKI-012: - T54 is Fail;- T55 is Fail;- T56 is Fail;- T57 is Blocked, which is not passed;- T69 is Fail;- T78 is Blocked, which is not passed;- T79 is Blocked, which is not passed;- T80 is Blocked, which is not passed;- T81 is Blocked, which is not passed;
+TOKI-013: - T5E is Fail;- T9M is Blocked, which is not passed;- T13M is Blocked, which is not passed;- T16M is Blocked, which is not passed;- T19M is Blocked, which is not passed;- T20M is Blocked, which is not passed;- T29B is Fail;- T34M is Blocked, which is not passed;
+TOKI-014: - T3 is Fail;- T66 is Blocked, which is not passed;- T73 is Fail;
+TOKI-015: - T1B is Fail;- T2A is Fail;- T10A is Fail;- T16A is Fail;- T18M is Blocked, which is not passed;- T25B is Fail;- T29M is Blocked, which is not passed;- T32C is Fail;- T32D is Fail;- T35B is Fail;- T36B is Fail;
+TOKI-016: - T8 is Fail;- T11 is Fail;- T19 is Fail;- T27 is Fail;- T43 is Fail;- T48 is Fail;- T49 is Blocked, which is not passed;- T50 is Blocked, which is not passed;- T51 is Blocked, which is not passed;- T52 is Blocked, which is not passed;- T53 is Fail;- T55 is Fail;- T56 is Blocked, which is not passed;- T57 is Fail;- T61 is Fail;
+TOKI-017: - T20C is Blocked, which is not passed;
+TOKI-018: - T51 is Fail;- T74 is Blocked, which is not passed;
+TOKI-093: - T7 is Fail;- T12 is Blocked, which is not passed;- T15 is Fail;- T48 is Blocked, which is not passed;
+TOKI-094: ok - passes QA;
+
+## The six script tests of the flow (run on 2026-11-30 after the record existed; none was changed)
+acceptance-ready.test.sh ok
+changed.test.sh ok
+qa-ready.test.sh ok
+review-request.test.sh ok
+spec-ready.test.sh ok
+trace.test.sh ok
+
+## Pull request 497 (read with gh and from the specs on this branch; not a script line)
+docs(spec): amend the specs behind the failed qa rows of i02 and i16 merged 2026-11-30T02:57:33Z 539bb33
+| TOKI-010 | R1, R2, R12, R14, R15, R18 | T1, T1B, T2, T2B, T2C, T7, T7B, T12, T14, T14B, T15, T15B, T18 |
+| TOKI-011 | R13 | T13B |
+| TOKI-012 | R24, R25, R28 | T54, T55, T56, T57, T69 |
+| TOKI-013 | R5 | T5E |
+| TOKI-014 | R1, R31 | T3, T73 |
+| TOKI-015 | R16, R25, R32, R35, R36 | T1B, T2A, T10A, T16A, T25B, T32C, T32D, T35B, T36B |
+| TOKI-016 | R3, R21, R22 | T11, T53, T55 and the font rows of the fix |
+| TOKI-018 | R23 | T51 |
+| TOKI-093 | R2 | T7, T15 |
+| TOKI-095 | R3, R12 | T3, T13 |
+The QA records of I02 and I16 hold rows that fail because the text of a spec differs from correct, delivered code. On 2026-11-30 the BA chose to amend those specs, to reopen TOKI-013, TOKI-016 and TOKI-095 for what is missing or looks broken, and to accept no row by exception.
+Specs of this branch with a section "Changes after delivery" (file, then the first line of the section):
+docs/specs/2026-11-12-claude-project-setup-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-095.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-app-shell-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-015.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-base-components-1-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-012.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-base-components-2-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-013.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-component-preview-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-016.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-destructive-patterns-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-093.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-icon-set-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-011.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-overlays-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-014.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-platform-package-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-018.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-self-hosted-fonts-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-010.md`. The requirements above are amended as listed here. Where Design or Testing still us
+
+## Notes
+- CLEAN lines: in P1M (run 1), R TOKI-016 (both runs), R TOKI-094 (run 1), U1 (run 2) and R TOKI-009 (run 1) the word after "worktrees" is "changed": the number of worktrees of the whole repository differed between the start and the end of that check. Other Claude sessions on this machine create and remove worktrees of the same repository (some are listed by git worktree list under .claude/worktrees); I did not trace each change. In each of those lines the status is same, the processes are 0 and the temporary folder is removed, and after the last run git worktree list shows no worktree under a temporary folder.
+- The runs of R TOKI-016, R TOKI-093 and R TOKI-094 were made from the branch at ce9136a and R TOKI-009 and R TOKI-010 from 55f09ea; the QA scripts and records are the same files in both.
+- Discarded: runs made while the script was written; one run at commit 63dcec6 that was stopped before it ended (partial lines); the first R TOKI-009 and R TOKI-010 lines ("no checks script", the branch had no records of those two tickets) and the run-2 lines that followed them.
+- Main moved after the runs: 5 commits between C and d9ac21a. Of the folders the checks read, two files changed: apps/web/src/patterns/useOnline.ts | 16 ++++++++++++++++; e2e/component-preview.spec.ts      | 10 +++++-----. The checks were not re-run on that head.

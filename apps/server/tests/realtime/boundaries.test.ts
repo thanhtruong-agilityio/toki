@@ -4,8 +4,9 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { sourceFiles } from "../source-files.js";
 
-// What the source of the server may not do (TOKI-036 R24, R25), found by a
-// search of apps/server/src. Each search is first shown to find a planted line.
+// What the source of the server may not do (TOKI-036 R24, R25; TOKI-038 R14,
+// R29), found by a search of apps/server/src. Each search is first shown to find
+// a planted line.
 
 const src = fileURLToPath(new URL("../../src", import.meta.url));
 const files = sourceFiles(src, false).map(
@@ -22,6 +23,10 @@ type Rule = {
 const inRealtime = (path: string) => path.startsWith("modules/realtime/");
 const inNewModule = (path: string) =>
   inRealtime(path) || path.startsWith("modules/messages/");
+// The files of the websocket: they write no event and read the log through
+// read.ts only.
+const inGateway = (path: string) =>
+  /^modules\/realtime\/(gateway|registry|handshake|hub)\.ts$/.test(path);
 
 const rules: Rule[] = [
   {
@@ -31,11 +36,28 @@ const rules: Rule[] = [
     planted: ["modules/messages/send.ts", "await recordEvent(tx, input);"],
   },
   {
-    // TOKI-038 adds the gateway and removes this rule.
-    name: "the realtime module registers no route",
+    name: "the realtime module imports no other module",
     applies: inRealtime,
-    pattern: /\.(get|post|put|patch|delete)\(\s*["'`]\/|\.route\(/,
-    planted: ["modules/realtime/routes.ts", 'app.get("/api/v1/events", h);'],
+    pattern: /from\s+["']\.\.\/[a-z-]+\//,
+    planted: [
+      "modules/realtime/x.ts",
+      'import { checkSession } from "../auth/index.js";',
+    ],
+  },
+  {
+    name: "the gateway's files call no writer of events",
+    applies: inGateway,
+    pattern: /\b(recordEvent|appendEvent)\b/,
+    planted: ["modules/realtime/gateway.ts", "await recordEvent(tx, input);"],
+  },
+  {
+    name: "the gateway's files read the log through read.ts only",
+    applies: inGateway,
+    pattern: /from\s+["']\.\/schema\.js["']/,
+    planted: [
+      "modules/realtime/gateway.ts",
+      'import { events } from "./schema.js";',
+    ],
   },
   {
     name: "the two new modules import no table of another module",

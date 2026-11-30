@@ -18,6 +18,23 @@ const PLAIN: [string, string, string][] = [
   ["conversationList.filter.mentions", "Mentions", "Lượt nhắc"],
   ["conversationList.browse", "Browse channels", "Duyệt kênh"],
   ["conversationList.direct.add", "New message", "Tin nhắn mới"],
+  // The header of the look Classic (TOKI-149 R5).
+  ["conversationList.header.find", "Find a conversation", "Tìm một hội thoại"],
+  ["conversationList.header.online", "Online", "Trực tuyến"],
+  ["conversationList.header.offline", "Offline", "Ngoại tuyến"],
+  // The quick links of the look Classic (TOKI-150 R4).
+  ["conversationList.quickLinks.label", "Quick links", "Liên kết nhanh"],
+  ["conversationList.quickLinks.unreads", "All unreads", "Tất cả chưa đọc"],
+  ["conversationList.quickLinks.threads", "Threads", "Luồng"],
+  ["conversationList.quickLinks.meet", "Meet", "Họp"],
+  ["conversationList.quickLinks.drafts", "Drafts", "Bản nháp"],
+  ["conversationList.quickLinks.saved", "Saved", "Đã lưu"],
+  ["conversationList.quickLinks.dirs", "Directories", "Danh bạ"],
+  [
+    "conversationList.quickLinks.notAvailable",
+    "not available yet",
+    "chưa dùng được",
+  ],
   [
     "conversationList.empty.title",
     "No conversations match",
@@ -49,6 +66,16 @@ describe("conversation list texts (TOKI-033, R27)", () => {
   it.each(PLAIN)("%s", (key, en, vi) => {
     expect(translate("en", key as MessageKey)).toBe(en);
     expect(translate("vi", key as MessageKey)).toBe(vi);
+  });
+
+  it("names the row in the message of a quick link that is not built", () => {
+    const key = "conversationList.quickLinks.notBuilt" as MessageKey;
+    expect(translate("en", key, { label: "Threads" })).toBe(
+      "Proposed for a later phase: Threads",
+    );
+    expect(translate("vi", key, { label: "Luồng" })).toBe(
+      "Dự kiến ở giai đoạn sau: Luồng",
+    );
   });
 
   it.each(COUNTED)("%s with %i", (key, count, en, vi) => {

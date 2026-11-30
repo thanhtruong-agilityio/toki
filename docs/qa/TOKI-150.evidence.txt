@@ -1,0 +1,217 @@
+QA evidence: TOKI-150, Version b57ca4a, run on 2026-11-30.
+
+Vitest: corepack pnpm exec vitest run (the six files named in the matrix) --reporter=verbose; exit 0
+Test Files  6 passed (6)
+Tests  200 passed (200)
+
+Playwright: corepack pnpm exec playwright test -c playwright.qa.config.ts e2e/classic-quick-links.spec.ts e2e/conversation-list.spec.ts --reporter=list; exit 0
+53 passed (2.5m)
+playwright.qa.config.ts is playwright.config.ts with the ports 5192 and 3012, because 5173 and 3000 were in use by other work.
+
+## T1
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R1: order and shape: after the box, before the heading row and the notice 431ms
+
+## T2
+✓   1 [chromium] › e2e/classic-quick-links.spec.ts:98:7 › the Classic quick links, light › R1: six rows between the box and the groups, in the tree (720 px) (20.1s)
+✓   3 [chromium] › e2e/classic-quick-links.spec.ts:98:7 › the Classic quick links, light › R1: six rows between the box and the groups, in the tree (1100 px) (19.7s)
+✓  13 [chromium] › e2e/classic-quick-links.spec.ts:98:7 › the Classic quick links, dark › R1: six rows between the box and the groups, in the tree (1100 px) (11.3s)
+✓  14 [chromium] › e2e/classic-quick-links.spec.ts:98:7 › the Classic quick links, dark › R1: six rows between the box and the groups, in the tree (720 px) (10.6s)
+
+## T3
+✓ |@toki/ui-web| tests/conversation-list/conversation-list.css.test.ts > conversation-list.css (R12, Table A) > holds exactly the rows typed in, in order, and no other rule 155ms
+
+## T4
+✓   2 [chromium] › e2e/classic-quick-links.spec.ts:121:5 › the Classic quick links, light › R2: the values of a row, the block and the badge (19.4s)
+✓  15 [chromium] › e2e/classic-quick-links.spec.ts:121:5 › the Classic quick links, dark › R2: the values of a row, the block and the badge (10.4s)
+
+## T5
+✓ |@toki/ui-web| tests/conversation-list/conversation-list.css.test.ts > conversation-list.css uses the design system's names (R12) > every var() names a token 2ms
+✓ |@toki/ui-web| tests/conversation-list/conversation-list.css.test.ts > conversation-list.css uses the design system's names (R12) > no colour literal 11ms
+
+## T6
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > without quickLinks nothing of the block is drawn 70ms
+
+## T7
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R4: the labels of the block and of the rows come from the props 117ms
+
+## T8
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > the six labels (R4) > in en 183ms
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > the six labels (R4) > in vi 60ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > conversationList.quickLinks.label 0ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > conversationList.quickLinks.unreads 5ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > conversationList.quickLinks.threads 2ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > conversationList.quickLinks.meet 0ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > conversationList.quickLinks.drafts 0ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > conversationList.quickLinks.saved 0ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > conversationList.quickLinks.dirs 0ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > conversationList.quickLinks.notAvailable 0ms
+✓ |@toki/i18n| tests/conversationList.test.ts > conversation list texts (TOKI-033, R27) > names the row in the message of a quick link that is not built 1ms
+
+## T9
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > the filter (R5) > a press sets Unread, a second press sets All; the chips agree and it is saved 524ms
+
+## T10
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > the filter (R5) > a chip moves the row, and from Mentions a press sets Unread 490ms
+
+## T11
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > the count (R5) > is the unread messages of the conversations that are not muted 617ms
+
+## T12
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > the count (R5) > stays the whole total under a filter and a search 337ms
+
+## T13
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R5: the badge follows the count and there is none at 0 or without a count 114ms
+
+## T14
+✓   4 [chromium] › e2e/classic-quick-links.spec.ts:150:5 › the Classic quick links, light › R5: All unreads counts, filters the rows and filters them back (18.2s)
+✓  16 [chromium] › e2e/classic-quick-links.spec.ts:150:5 › the Classic quick links, dark › R5: All unreads counts, filters the rows and filters them back (11.3s)
+
+## T15
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: threads is a dimmed button with the hidden text, no link and no count 42ms
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: meet is a dimmed button with the hidden text, no link and no count 30ms
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: drafts is a dimmed button with the hidden text, no link and no count 24ms
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: saved is a dimmed button with the hidden text, no link and no count 30ms
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: dirs is a dimmed button with the hidden text, no link and no count 20ms
+
+## T16
+✓   5 [chromium] › e2e/classic-quick-links.spec.ts:171:5 › the Classic quick links, light › R6, R7: five rows are dimmed and a press shows the message (19.4s)
+✓  18 [chromium] › e2e/classic-quick-links.spec.ts:171:5 › the Classic quick links, dark › R6, R7: five rows are dimmed and a press shows the message (10.6s)
+
+## T17
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: threads is a dimmed button with the hidden text, no link and no count 42ms
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: meet is a dimmed button with the hidden text, no link and no count 30ms
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: drafts is a dimmed button with the hidden text, no link and no count 24ms
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: saved is a dimmed button with the hidden text, no link and no count 30ms
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > R6, R7: dirs is a dimmed button with the hidden text, no link and no count 20ms
+
+## T18
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > a press on a row that is not built (R7) > Threads shows one toast with its label and changes nothing else 39ms
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > a press on a row that is not built (R7) > Meet shows one toast with its label and changes nothing else 124ms
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > a press on a row that is not built (R7) > Drafts shows one toast with its label and changes nothing else 102ms
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > a press on a row that is not built (R7) > Saved shows one toast with its label and changes nothing else 121ms
+✓ |@toki/web| tests/conversation-list/quick-links.test.tsx > a press on a row that is not built (R7) > Directories shows one toast with its label and changes nothing else 96ms
+
+## T19
+✓   5 [chromium] › e2e/classic-quick-links.spec.ts:171:5 › the Classic quick links, light › R6, R7: five rows are dimmed and a press shows the message (19.4s)
+✓  18 [chromium] › e2e/classic-quick-links.spec.ts:171:5 › the Classic quick links, dark › R6, R7: five rows are dimmed and a press shows the message (10.6s)
+
+## T20
+✓ |@toki/tokens| tests/side-contrast.test.ts > the exception: a quick link that is not built (TOKI-150 R7) > light: --side-muted at half strength on --side-bg is under the limit 1ms
+✓ |@toki/tokens| tests/side-contrast.test.ts > the exception: a quick link that is not built (TOKI-150 R7) > dark: --side-muted at half strength on --side-bg is under the limit 0ms
+
+## T21
+✓   7 [chromium] › e2e/classic-quick-links.spec.ts:202:5 › the Classic quick links, light › R8: Tab goes box, six rows, search field; the ring is whole; Enter and Space work (21.8s)
+✓  19 [chromium] › e2e/classic-quick-links.spec.ts:202:5 › the Classic quick links, dark › R8: Tab goes box, six rows, search field; the ring is whole; Enter and Space work (11.7s)
+
+## T22
+✓   7 [chromium] › e2e/classic-quick-links.spec.ts:202:5 › the Classic quick links, light › R8: Tab goes box, six rows, search field; the ring is whole; Enter and Space work (21.8s)
+✓  19 [chromium] › e2e/classic-quick-links.spec.ts:202:5 › the Classic quick links, dark › R8: Tab goes box, six rows, search field; the ring is whole; Enter and Space work (11.7s)
+
+## T23
+✓ |@toki/ui-web| tests/conversation-list/conversation-list.css.test.ts > the quick links leave the other looks alone (TOKI-150 R9) > every rule of the block names Classic in the wide block, but for the one that hides it 0ms
+
+## T24
+✓   8 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in calm light at 1100 px (19.1s)
+✓   9 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in focus light at 1100 px (8.7s)
+✓  12 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in focus light at 719 px (6.1s)
+✓  10 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in classic light at 719 px (9.4s)
+✓  11 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in calm light at 719 px (6.8s)
+✓  20 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in calm dark at 1100 px (7.0s)
+✓  21 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in focus dark at 1100 px (6.8s)
+✓  22 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in classic dark at 719 px (6.3s)
+✓  23 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in calm dark at 719 px (5.6s)
+✓  24 [chromium] › e2e/classic-quick-links.spec.ts:246:5 › R9: no quick links in focus dark at 719 px (4.3s)
+
+## T25
+✓   6 [chromium] › e2e/classic-quick-links.spec.ts:188:5 › the Classic quick links, light › R9: the six buttons are in the Tab order at 720 px (21.3s)
+✓  17 [chromium] › e2e/classic-quick-links.spec.ts:188:5 › the Classic quick links, dark › R9: the six buttons are in the Tab order at 720 px (9.9s)
+
+## T26
+✓  26 [chromium] › e2e/conversation-list.spec.ts:61:3 › opening the app (R23) › a wide window ends at #general, and Back from a second conversation returns to the first (6.6s)
+✓  27 [chromium] › e2e/conversation-list.spec.ts:77:3 › opening the app (R23) › a narrow window stays at `/` and shows the list (6.4s)
+✓  28 [chromium] › e2e/conversation-list.spec.ts:87:3 › opening the app (R23) › a window that goes from narrow to wide while at `/` redirects then (6.6s)
+✓  29 [chromium] › e2e/conversation-list.spec.ts:97:3 › opening a row (R20) › at 360 px a press shows the conversation and Back shows the list with its scroll kept (8.3s)
+✓  30 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in calm › R11 empty state, R14 and the search field at 719 px (8.3s)
+✓  32 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in calm › R11 empty state, R14 and the search field at 720 px (8.3s)
+✓  31 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in calm › R11 empty state, R14 and the search field at 360 px (10.3s)
+✓  33 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in calm › R11 empty state, R14 and the search field at 1100 px (7.6s)
+✓  34 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in calm › R11 empty state, R14 and the search field at 1400 px (7.4s)
+✓  36 [chromium] › e2e/conversation-list.spec.ts:252:5 › the list in calm › R35: 'ngoc' finds 'Ngọc' (6.6s)
+✓  35 [chromium] › e2e/conversation-list.spec.ts:242:5 › the list in calm › a filter that matches nothing clears with its button (8.2s)
+✓  37 [chromium] › e2e/conversation-list.spec.ts:260:5 › the list in calm › a collapsed group with unread rows shows their total on its heading (5.4s)
+✓  38 [chromium] › e2e/conversation-list.spec.ts:277:5 › the list in calm › a refresh leaves the rows on screen (7.0s)
+✓  39 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in focus › R11 empty state, R14 and the search field at 360 px (6.6s)
+✓  40 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in focus › R11 empty state, R14 and the search field at 719 px (6.4s)
+✓  41 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in focus › R11 empty state, R14 and the search field at 720 px (5.9s)
+✓  42 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in focus › R11 empty state, R14 and the search field at 1100 px (7.6s)
+✓  44 [chromium] › e2e/conversation-list.spec.ts:242:5 › the list in focus › a filter that matches nothing clears with its button (6.2s)
+✓  43 [chromium] › e2e/conversation-list.spec.ts:125:7 › the list in focus › R11 empty state, R14 and the search field at 1400 px (6.8s)
+✓  45 [chromium] › e2e/conversation-list.spec.ts:252:5 › the list in focus › R35: 'ngoc' finds 'Ngọc' (4.3s)
+✓  46 [chromium] › e2e/conversation-list.spec.ts:260:5 › the list in focus › a collapsed group with unread rows shows their total on its heading (5.6s)
+✓  47 [chromium] › e2e/conversation-list.spec.ts:277:5 › the list in focus › a refresh leaves the rows on screen (7.5s)
+✓  48 [chromium] › e2e/conversation-list.spec.ts:318:5 › the '+' with a mouse (R13) › is hidden until the heading is hovered or focused (calm) (8.2s)
+✓  49 [chromium] › e2e/conversation-list.spec.ts:318:5 › the '+' with a mouse (R13) › is hidden until the heading is hovered or focused (focus) (8.2s)
+✓  50 [chromium] › e2e/conversation-list.spec.ts:343:5 › the '+' with touch (R13) › is visible with no pointer over it at 1100 px (4.2s)
+✓  51 [chromium] › e2e/conversation-list.spec.ts:343:5 › the '+' with touch (R13) › is visible with no pointer over it at 360 px (4.1s)
+✓  52 [chromium] › e2e/conversation-list.spec.ts:359:5 › 500 conversations (measurement, not asserted) › measured at 1100 px (4.3s)
+✓  53 [chromium] › e2e/conversation-list.spec.ts:359:5 › 500 conversations (measurement, not asserted) › measured at 360 px (4.2s)
+
+git diff b57ca4a^ b57ca4a -- e2e/conversation-list.spec.ts
+diff --git a/e2e/conversation-list.spec.ts b/e2e/conversation-list.spec.ts
+index 4222307..361f7ba 100644
+--- a/e2e/conversation-list.spec.ts
++++ b/e2e/conversation-list.spec.ts
+@@ -132,7 +132,7 @@ for (const look of LOOKS) {
+         await expect(search).toBeVisible();
+ 
+         const rowHeight = await page
+-          .locator(".cr")
++          .locator(".clist .cr")
+           .first()
+           .evaluate((el) => el.getBoundingClientRect().height);
+         if (narrow) {
+@@ -382,7 +382,7 @@ test.describe("500 conversations (measurement, not asserted)", () => {
+           timings.push(Math.round(performance.now() - t0));
+         }
+         return {
+-          rows: document.querySelectorAll(".cr").length,
++          rows: document.querySelectorAll(".clist .cr").length,
+           nodes: document.querySelectorAll("*").length,
+           keystrokeMs: timings,
+         };
+
+## T27
+Read against the corrected Expected: the list spec adds R3 and R33 lines and three Table A rows for .qlinks; the column header spec changes R1 and R8; the sidebar frame spec changes R6 (the chips stay, beside the quick links) and concern 3 (the quick links do not replace the chips).
+git diff --word-diff=plain b57ca4a^ b57ca4a -- <the three specs>: the added and removed words of each changed line
+= docs/specs/2026-11-17-conversation-list-design.md
+  - R3. `ConversationList` renders a fragment (the ` ... {+only when `quickLinks` is given, a `nav.qlinks` of six buttons (TOKI-150);+}
+  - R12. `conversation-list.css` holds exactly the s ... [-rows of the Classic header hide two-] {+list hides three+} {+Classic+} [-itself-] [-and-] [-(TOKI-149).-] {+(TOKI-149), and the quick links outside Classic and under 720 px (TOKI-150).+}
+  - R13. The '+' of R5 is reachable and visible as D ... [-(the two rules of the list-] {+(no rule+} [-hide are those of the Classic header, R12),-] {+hides, R12, applies to it),+}
+  - R33. The list creates nothing: no control of the ... [-button.-] {+button, and the six buttons of the Classic quick links (TOKI-150), named 'All unreads', and 'Threads', 'Meet', 'Drafts', 'Saved' and 'Directories' each followed by 'not available yet'.+}
+  | `.qlinks` | `display:none` | TOKI-150 R9: hidd ... {+| `.qlinks` | `display:none` | TOKI-150 R9: hidden outside Classic and under 720 px |+}
+  | `[data-look="classic"] .qlinks` | `display:blo ... {+| `[data-look="classic"] .qlinks` | `display:block; padding:0 8px 6px` | TOKI-150 R2; the prototype's `.qlinks` |+}
+  | `[data-look="classic"] .qlinks .cr.dim > :not( ... {+| `[data-look="classic"] .qlinks .cr.dim > :not(.sr)` | `opacity:.5` | TOKI-150 R7; the strength of the prototype's `.dim`, on the content so that the focus ring stays whole |+}
+  | `conversationList.quickLinks.label` | Quick li ... {+| `conversationList.quickLinks.label` | Quick links | Liên kết nhanh | proposal (TOKI-150) |+}
+  | `conversationList.quickLinks.unreads` | All un ... {+| `conversationList.quickLinks.unreads` | All unreads | Tất cả chưa đọc | proposal (TOKI-150) |+}
+  | `conversationList.quickLinks.threads` | Thread ... {+| `conversationList.quickLinks.threads` | Threads | Luồng | proposal (TOKI-150) |+}
+  | `conversationList.quickLinks.meet` | Meet | Họ ... {+| `conversationList.quickLinks.meet` | Meet | Họp | prototype, both (TOKI-150) |+}
+  | `conversationList.quickLinks.drafts` | Drafts ... {+| `conversationList.quickLinks.drafts` | Drafts | Bản nháp | proposal (TOKI-150) |+}
+  | `conversationList.quickLinks.saved` | Saved | ... {+| `conversationList.quickLinks.saved` | Saved | Đã lưu | proposal (TOKI-150) |+}
+  | `conversationList.quickLinks.dirs` | Directori ... {+| `conversationList.quickLinks.dirs` | Directories | Danh bạ | proposal (TOKI-150) |+}
+  | `conversationList.quickLinks.notAvailable` | n ... {+| `conversationList.quickLinks.notAvailable` | not available yet | chưa dùng được | proposal (TOKI-150) |+}
+  | `conversationList.quickLinks.notBuilt` | Propo ... {+| `conversationList.quickLinks.notBuilt` | Proposed for a later phase: {label} | Dự kiến ở giai đoạn sau: {label} | proposal (TOKI-150) |+}
+= docs/specs/2026-11-27-classic-column-header-design.md
+  - R1. The header block. With `[data-look="classic" ... {+Under the box come the quick links (TOKI-150), then the name search field and the chips.+}
+  - R8. What Classic drops and keeps. In Classic the ... [-3).-] {+3), under the quick links (TOKI-150).+}
+= docs/specs/2026-11-27-classic-sidebar-frame-design.md
+  - R5. Readable on the dark ground. The text colour ... {+A quick link that is not built is the exception: its icon and label are at half strength (TOKI-150 R7).+}
+  - R6. The filter stays. The chips All, Unread and ... [-until the ticket that adds-] {+beside+} [-replaces them.-] {+(TOKI-150).+}
+  - Where is the filter in Classic when the chips ar ... [-until-] {+beside+} [-links replace them.-] {+links.+}
+  3. What happens to the filter chips in Classic, si ... {+Changed on 2026-11-27 (TOKI-150): the quick links do not replace the chips.+}
+
+## T28
+✓ |@toki/web| tests/conversation-list/ConversationListPane.test.tsx > the controls that need an opener (R25, R33) > a Member and an Admin get the same set of controls, and none creates a channel 77ms
+
+## T29
+✓ |@toki/ui-web| tests/conversation-list/QuickLinks.test.tsx > the quick links (TOKI-150) > D2: the name is the label alone and the count is the description 81ms
+

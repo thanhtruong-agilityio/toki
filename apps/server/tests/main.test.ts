@@ -2,6 +2,7 @@ import { ErrorResponseSchema } from "@toki/shared";
 import { spawn } from "node:child_process";
 import { createServer, connect } from "node:net";
 import { describe, expect, it } from "vitest";
+import WebSocket from "ws";
 
 // Starts the real main.ts with Node directly, not through pnpm, so every
 // stdout line is the server's own (R6). Fake values only.
@@ -101,6 +102,15 @@ describe("the started process", () => {
     ErrorResponseSchema.parse(
       JSON.parse(raw.slice(raw.indexOf("\r\n\r\n") + 4)),
     );
+
+    // TOKI-038 R26 and R29: the started entry serves the websocket. A request
+    // with no session is closed before any database is asked.
+    const socket = new WebSocket(`ws://127.0.0.1:${port}/ws`);
+    const closed = await new Promise<number>((resolve, reject) => {
+      socket.once("close", (code) => resolve(code));
+      socket.once("error", reject);
+    });
+    expect(closed).toBe(4401);
 
     // R15
     proc.child.kill("SIGTERM");

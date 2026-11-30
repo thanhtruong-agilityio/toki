@@ -36,23 +36,33 @@ describe("what is written (R24)", () => {
     return out;
   }
 
-  // First in the file: no statement before it made the counter row.
-  it("R24: a send adds a message and at most the counter row of the workspace, with 0", async () => {
+  const lastNumber = async () => {
+    const [counter] = await h.sql`select last_number from event_counters`;
+    return Number(counter!.last_number);
+  };
+
+  // First in the file: no statement before it made the counter row. The first
+  // message of a DM reveals it to its two people and tells the message
+  // (TOKI-038 R20).
+  it("R24: a send adds a message, its events and the counter row of the workspace", async () => {
     const id = await makeDirect(h, [ana, ben]);
     const before = await counts();
     expect(before.event_counters).toBe(0);
+    expect(before.events).toBe(0);
     expect((await post(h, ana, id)).statusCode).toBe(201);
-    expect(await counts()).toEqual({ ...before, event_counters: 1 });
-    const [counter] = await h.sql`select last_number from event_counters`;
-    expect(Number(counter!.last_number)).toBe(0);
+    expect(await counts()).toEqual({
+      ...before,
+      event_counters: 1,
+      events: 3,
+    });
+    expect(await lastNumber()).toBe(3);
   });
 
-  it("R24: a counter that exists keeps its number", async () => {
+  it("R24: a send in a channel takes one number", async () => {
     const id = await makeChannel(h, [ana], { name: "safety-counter" });
-    await h.sql`update event_counters set last_number = 1`;
+    const before = await lastNumber();
     expect((await post(h, ana, id)).statusCode).toBe(201);
-    const [counter] = await h.sql`select last_number from event_counters`;
-    expect(Number(counter!.last_number)).toBe(1);
+    expect(await lastNumber()).toBe(before + 1);
   });
 
   it("R24: the backfill writes rows of messages only", async () => {

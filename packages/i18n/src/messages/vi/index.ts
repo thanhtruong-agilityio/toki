@@ -15,6 +15,7 @@ import { membership } from "./membership";
 import { nav } from "./nav";
 import { picker } from "./picker";
 import { sessionEnded } from "./sessionEnded";
+import { settings } from "./settings";
 import { signIn } from "./signIn";
 
 export const vi: Catalog = {
@@ -33,5 +34,6 @@ export const vi: Catalog = {
   nav,
   picker,
   sessionEnded,
+  settings,
   signIn,
 };

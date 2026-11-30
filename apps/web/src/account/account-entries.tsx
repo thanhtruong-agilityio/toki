@@ -10,14 +10,15 @@ import {
 } from "react";
 
 // The registry of the entries of the account menu (R3). Each ticket registers
-// its own entry from a component that is mounted while the entry applies, so
-// the menu never shows an entry whose ticket is not built.
+// its own entry from a component that is mounted while the entry applies. A
+// feature that is not built yet may be registered with every item disabled, as
+// Focus time and Pause notifications are (TOKI-147 R6).
 
 export const accountEntryIds = [
   "setStatus",
-  "pause",
   "focus",
-  "preferences",
+  "pause",
+  "settings",
   "signOut",
 ] as const;
 export type AccountEntryId = (typeof accountEntryIds)[number];

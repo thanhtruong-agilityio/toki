@@ -94,16 +94,20 @@ describe("message_created (R10)", () => {
     });
   });
 
-  it("R10: writes nothing after the call", async () => {
+  // After the call the handlers that follow run: the event handler writes the
+  // events (TOKI-038 R20), and the send itself writes nothing.
+  it("R10: writes nothing but its events after the call", async () => {
     const channel = await makeChannel(h, [ana]);
     expect((await post(h, ana, channel)).statusCode).toBe(201);
     const after = h.statements.slice(recordedAt);
     const commit = after.findIndex((q) => /^commit$/i.test(q));
     expect(commit).toBeGreaterThanOrEqual(0);
+    const writes = after
+      .slice(0, commit)
+      .filter((q) => /^\s*(insert|update|delete)/i.test(q));
+    expect(writes.length).toBeGreaterThan(0);
     expect(
-      after
-        .slice(0, commit)
-        .filter((q) => /^\s*(insert|update|delete)/i.test(q)),
+      writes.filter((q) => !/^insert into "(event_counters|events)"/i.test(q)),
     ).toEqual([]);
   });
 

@@ -1,7 +1,24 @@
 export const account = {
   menu: { label: "Menu tài khoản" },
   signingOut: "Đang đăng xuất…",
-  entry: { signOut: "Đăng xuất" },
+  entry: { settings: "Cài đặt", signOut: "Đăng xuất" },
+  presenceActive: "Đang hoạt động",
+  focus: {
+    heading: "Thời gian tập trung",
+    m25: "25 phút",
+    m50: "50 phút",
+    h1: "1 giờ",
+    h2: "2 giờ",
+    until: "Đến…",
+  },
+  pause: {
+    heading: "Tạm dừng thông báo",
+    m30: "30 phút",
+    h1: "1 giờ",
+    h2: "2 giờ",
+    tomorrow: "Đến ngày mai",
+    custom: "Tùy chỉnh…",
+  },
   devices: {
     title: "Thiết bị đã đăng nhập",
     thisDevice: "Thiết bị này",

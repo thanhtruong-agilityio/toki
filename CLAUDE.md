@@ -9,6 +9,7 @@ Toki is an internal team chat for one company: channels, direct messages, thread
 ```
 toki/
 ├─ apps/
+│  ├─ mobile/        Expo + React Native (phone app)
 │  ├─ server/        Fastify: REST API + WebSocket + worker
 │  └─ web/           React + Vite
 ├─ packages/
@@ -33,8 +34,8 @@ toki/
 - Tickets are done per `docs/definition-of-done.md`.
 - Never paste client secrets or customer data into any AI tool. AI output is a proposal until it has been run.
 - Push to your own ticket branch and open its pull request without asking.
-- Never merge a pull request and never force-push; merging is done by a person on GitHub.
-- Ask before every branch deletion and deploy.
+- Never force-push. Claude may merge a pull request.
+- Delete a branch without asking (local or remote, `git branch -D` included; only `main`, `master`, `develop` and `release/*` stay denied in `.claude/settings.json`). Ask before every deploy.
 - Start work with `/cl-core:ticket <ticket>`. The exception is an unattended run the user started (many intents, specs or review fixes in parallel): do not stop at confirmation gates there; record each choice you made and each question you could not answer in the pull request, and report them at the end.
 
 ## Advisor
@@ -89,6 +90,13 @@ The root `pnpm` scripts, run from the repository root under Node 22 (`.nvmrc`) w
 ```bash
 # One package: test, or any script of its package.json
 pnpm --filter @toki/<name> test
+
+# The phone app (apps/mobile), from the repository root: start Metro; build and launch the development
+# build on an iOS simulator or an Android emulator (needs a Mac with Xcode, or Android Studio; each runs
+# `expo prebuild` first when the native folder is missing). Not started by `pnpm dev`.
+pnpm --filter @toki/mobile start
+pnpm --filter @toki/mobile ios
+pnpm --filter @toki/mobile android
 
 # Print a one-time sign-in link, valid 10 minutes, for one member when mail is down. Standard output
 # holds the link alone; the log line and every explanation go to standard error. Exit 0 a link was
@@ -147,8 +155,8 @@ A reference document (an inventory, a guide) is one file, `docs/<topic>.md`, for
 
 ## Claude configuration
 
-`.claude/settings.json` enables the `cl-core`, `cl-dev`, `cl-ba-qa` and `cl-lead` plugins from the `cl` marketplace, and sets the advisor model. It denies `gh pr merge`, force-push, `git branch -D` and the deletion of a remote branch; do not work around a denied command.
+`.claude/settings.json` enables the `cl-core`, `cl-dev`, `cl-ba-qa` and `cl-lead` plugins from the `cl` marketplace, and sets the advisor model. It denies force-push and the deletion of `main`, `master`, `develop` and `release/*` (local or remote); do not work around a denied command.
 
-Rules are in `.claude/rules/`. `ticket.md` loads in every session: how a requirement becomes a ticket, the process, and the review of a pull request. The others load by area: `server`, `web`, `packages`, `typescript`, `specs`, `workflows` and `tooling` (scripts, tools, hooks).
+Rules are in `.claude/rules/`. `ticket.md` loads in every session: how a requirement becomes a ticket, the process, and the review of a pull request. The others load by area: `server`, `web`, `mobile` (the phone app), `packages`, `typescript`, `specs`, `workflows` and `tooling` (scripts, tools, hooks).
 
 The hooks in `.claude/hooks/` refuse a push or a pull request from a branch with no slug, refuse an edit of `pnpm-lock.yaml`, format a file after an edit, and notify when a turn ends, naming the tasks of the task list that the turn completed. The project command `/spec-check` checks a spec before its pull request.

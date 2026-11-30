@@ -189,6 +189,17 @@ export async function openDirect(
             createdAt: now,
           })),
         );
+        // A group is announced to its people at once (TOKI-038 R20); a DM
+        // appears with its first message. The last statement that writes.
+        if (plan.kind === "group_dm") {
+          await deps.recordChange?.(tx, {
+            type: "direct_conversation_opened",
+            actorId: caller.id,
+            conversationId: inserted[0]!.id,
+            userIds: plan.memberIds,
+            at: now,
+          });
+        }
         return {
           status: 201,
           conversation: entryOf(

@@ -36,7 +36,8 @@ export function AccountMenu({
   );
   return (
     <>
-      <Menu {...menuProps} align="start" aria-label={t("account.menu.label")}>
+      {/* Beside the rail, its foot level with the avatar (TOKI-147 R6). */}
+      <Menu {...menuProps} beside aria-label={t("account.menu.label")}>
         {entries.flatMap((entry, index) =>
           "items" in entry
             ? [

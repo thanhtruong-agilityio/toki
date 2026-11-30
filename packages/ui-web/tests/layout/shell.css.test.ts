@@ -148,6 +148,14 @@ const tables: Row[] = [
   ),
   C(".ni .cnt", "margin-left:auto"),
   C(".ni .lb", "white-space:nowrap"),
+  // TOKI-147 R2: a section with no screen is dimmed and does not answer the pointer.
+  C('.ni[aria-disabled="true"]', "opacity:.55; cursor:default"),
+  C(
+    '.ni[aria-disabled="true"]:hover',
+    "background:transparent; color:var(--ink-2)",
+  ),
+  // TOKI-147 R4 R11: the buttons at the foot of the rail, not displayed under 720 px.
+  C(".nav-foot", "display:none"),
   C(".nav-tabs", "display:none"),
   C(".usercard", "grid-area:user; padding:8px 12px 12px"),
   C(
@@ -194,7 +202,12 @@ const tables: Row[] = [
     `${FRAME} .nav`,
     "grid-area:nav; display:flex; flex-direction:column; gap:4px; padding:10px 8px 0; background:var(--bg); border-right:1px solid var(--line); align-items:stretch; min-height:0; overflow:hidden",
   ),
-  D(`${FRAME} .nav-items`, "flex:1 1 auto; min-height:0"),
+  // TOKI-147 R13: the scroller of the rows reaches both edges of the rail, so that a label a little
+  // wider than its row ("Hoạt động") is not cut off.
+  D(
+    `${FRAME} .nav-items`,
+    "flex:1 1 auto; min-height:0; margin:0 -8px; padding:0 8px",
+  ),
   D(`${FRAME} .ws`, "padding:0; justify-content:center; margin-bottom:6px"),
   D(`${FRAME} .wst`, "display:none"),
   D(
@@ -215,6 +228,26 @@ const tables: Row[] = [
   D(
     `${FRAME} .ni .cnt.mute`,
     "background:var(--accent); color:var(--on-accent)",
+  ),
+  D(
+    `${FRAME} .nav-foot`,
+    "display:flex; flex:none; flex-direction:column; align-items:center; gap:8px; padding:6px 0 4px",
+  ),
+  D(
+    `${FRAME} .nav-foot button`,
+    "width:36px; height:36px; border-radius:50%; display:grid; place-items:center; color:var(--muted)",
+  ),
+  D(
+    `${FRAME} .nav-foot button:hover`,
+    "background:var(--hover); color:var(--ink)",
+  ),
+  D(
+    `${FRAME} .nav-foot button[data-filled]`,
+    "background:var(--hover); color:var(--ink)",
+  ),
+  D(
+    `${FRAME} .nav-foot button[aria-disabled="true"]`,
+    "opacity:.45; cursor:default",
   ),
   D(
     `${FRAME} .usercard`,

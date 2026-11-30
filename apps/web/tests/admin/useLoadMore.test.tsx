@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { render, screen } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useLoadMore } from "../../src/admin/useLoadMore";
 import { installFakeIntersectionObserver } from "../support/fakeIntersection";
 
@@ -8,10 +8,6 @@ let io: ReturnType<typeof installFakeIntersectionObserver>;
 
 beforeEach(() => {
   io = installFakeIntersectionObserver();
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
 });
 
 function Harness({

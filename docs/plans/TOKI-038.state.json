@@ -1,0 +1,62 @@
+{
+  "approved_auto": false,
+  "base": "github/main",
+  "branch": "feat/toki-038-websocket-gateway",
+  "deployed_sha": null,
+  "history": [
+    {
+      "at": "2026-11-30T01:50:25Z",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-11-30T01:50:25Z",
+      "stage": "explore"
+    },
+    {
+      "at": "2026-11-30T01:57:57Z",
+      "stage": "plan"
+    },
+    {
+      "at": "2026-11-30T02:10:20Z",
+      "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T02:16:09Z",
+      "auto": false,
+      "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T02:16:09Z",
+      "stage": "mode"
+    },
+    {
+      "at": "2026-11-30T02:16:38Z",
+      "stage": "build"
+    },
+    {
+      "at": "2026-11-30T03:21:07Z",
+      "stage": "check"
+    },
+    {
+      "at": "2026-11-30T04:00:00Z",
+      "stage": "ship"
+    }
+  ],
+  "key": "TOKI-038",
+  "main_sha": "77d1f472f089496983f92b68d5d2d28cc0146920",
+  "metrics": {},
+  "mode": "Auto to check",
+  "plan_approved": true,
+  "plan_hash": "572acc48597ae37518a768030e4f9ce07497e849b5e487a8304bc34950a7c6c8",
+  "spec_commit": "8304ec8fe751e3457328f39af71b3c053fb3e6e0",
+  "spec_paths": [
+    "docs/specs/2026-11-20-websocket-gateway-design.md"
+  ],
+  "stage": "ship",
+  "tier": "L",
+  "verifier": {
+    "accepted_deviation": "Two verifier rounds FAIL. Left after round 2: docs/plans/TOKI-038.state.json is in the diff and not named in the plan. It is the file dev-state writes. Accepted by the Dev on 2026-11-30; the PASS recorded after this note is that acceptance, not a verifier verdict.",
+    "result": "PASS",
+    "round": 3
+  }
+}

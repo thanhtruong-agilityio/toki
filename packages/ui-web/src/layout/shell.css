@@ -239,6 +239,19 @@
 .ni .lb {
   white-space: nowrap;
 }
+/* A section with no screen yet (TOKI-147 R2). */
+.ni[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+.ni[aria-disabled="true"]:hover {
+  background: transparent;
+  color: var(--ink-2);
+}
+/* The buttons at the foot of the rail (TOKI-147 R4, R11): the frame below shows them. */
+.nav-foot {
+  display: none;
+}
 .nav-tabs {
   display: none;
 }
@@ -352,6 +365,9 @@
     .nav-items {
     flex: 1 1 auto;
     min-height: 0;
+    /* To both edges of the rail, with the rows where they were (TOKI-147 R13). */
+    margin: 0 -8px;
+    padding: 0 8px;
   }
   :is([data-look="calm"], [data-look="focus"], [data-look="classic"]) .ws {
     padding: 0;
@@ -408,6 +424,43 @@
     .cnt.mute {
     background: var(--accent);
     color: var(--on-accent);
+  }
+  :is([data-look="calm"], [data-look="focus"], [data-look="classic"])
+    .nav-foot {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 0 4px;
+  }
+  :is([data-look="calm"], [data-look="focus"], [data-look="classic"])
+    .nav-foot
+    button {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--muted);
+  }
+  :is([data-look="calm"], [data-look="focus"], [data-look="classic"])
+    .nav-foot
+    button:hover {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  :is([data-look="calm"], [data-look="focus"], [data-look="classic"])
+    .nav-foot
+    button[data-filled] {
+    background: var(--hover);
+    color: var(--ink);
+  }
+  :is([data-look="calm"], [data-look="focus"], [data-look="classic"])
+    .nav-foot
+    button[aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
   }
   :is([data-look="calm"], [data-look="focus"], [data-look="classic"])
     .usercard {

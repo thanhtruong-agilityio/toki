@@ -19,6 +19,22 @@ export const conversationList = {
   direct: {
     add: "Tin nhắn mới",
   },
+  header: {
+    find: "Tìm một hội thoại",
+    online: "Trực tuyến",
+    offline: "Ngoại tuyến",
+  },
+  quickLinks: {
+    label: "Liên kết nhanh",
+    unreads: "Tất cả chưa đọc",
+    threads: "Luồng",
+    meet: "Họp",
+    drafts: "Bản nháp",
+    saved: "Đã lưu",
+    dirs: "Danh bạ",
+    notAvailable: "chưa dùng được",
+    notBuilt: "Dự kiến ở giai đoạn sau: {label}",
+  },
   empty: {
     title: "Không có hội thoại phù hợp",
     description: "Thử bộ lọc khác.",

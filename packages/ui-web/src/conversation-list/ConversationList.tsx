@@ -1,6 +1,7 @@
 import {
   forwardRef,
   useId,
+  useRef,
   type ComponentPropsWithoutRef,
   type MouseEvent,
   type ReactNode,
@@ -23,6 +24,9 @@ import {
 } from "../icons";
 import { cx } from "../internal/cx";
 import { isPlainClick } from "../layout/NavSection";
+import { ClassicHeader, type ConversationClassicHeader } from "./ClassicHeader";
+import { isCount } from "./is-count";
+import { QuickLinks, type ConversationQuickLinks } from "./QuickLinks";
 import "./conversation-list.css";
 
 export const conversationGroupIds = ["starred", "channels", "direct"] as const;
@@ -80,6 +84,10 @@ export type ConversationListProps = Omit<
 > & {
   title: string;
   browse?: ConversationListAction;
+  // The header of the look Classic; missing, nothing of it is drawn.
+  classicHeader?: ConversationClassicHeader;
+  // The quick links of the look Classic; missing, nothing of them is drawn.
+  quickLinks?: ConversationQuickLinks;
   notice?: ReactNode;
   search: {
     value: string;
@@ -108,10 +116,7 @@ export type ConversationListProps = Omit<
   };
 };
 
-// A count draws only when it is a finite number above 0 (R7).
-export function isCount(value: number | undefined): value is number {
-  return typeof value === "number" && Number.isFinite(value) && value > 0;
-}
+export { isCount };
 
 function Glyph({ row }: { row: ConversationRowData }) {
   if (row.kind === "dm") {
@@ -190,6 +195,8 @@ export const ConversationList = forwardRef<
   {
     title,
     browse,
+    classicHeader,
+    quickLinks,
     notice,
     search,
     filters,
@@ -203,9 +210,18 @@ export const ConversationList = forwardRef<
   ref,
 ) {
   const baseId = useId();
+  const searchRef = useRef<HTMLInputElement>(null);
   const total = groups.reduce((sum, group) => sum + group.rows.length, 0);
   return (
     <>
+      {classicHeader && (
+        <ClassicHeader
+          header={classicHeader}
+          filters={filters}
+          onFind={() => searchRef.current?.focus()}
+        />
+      )}
+      {quickLinks && <QuickLinks links={quickLinks} />}
       <div className="ch">
         <h2>{title}</h2>
         {browse && (
@@ -220,6 +236,7 @@ export const ConversationList = forwardRef<
       {notice}
       <div className="cfilter">
         <Field
+          ref={searchRef}
           variant="search"
           icon="search"
           type="search"

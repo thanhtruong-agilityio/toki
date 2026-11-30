@@ -10,7 +10,7 @@ import userEvent from "@testing-library/user-event";
 import { I18nProvider } from "@toki/i18n/react";
 import type { Language } from "@toki/i18n";
 import { Icon } from "@toki/ui-web";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AdminForbiddenContext } from "../../src/admin/AdminForbiddenContext";
 import { ChannelsSection } from "../../src/admin/ChannelsSection";
 import {
@@ -27,10 +27,6 @@ let io: ReturnType<typeof installFakeIntersectionObserver>;
 
 beforeEach(() => {
   io = installFakeIntersectionObserver();
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
 });
 
 function setup(
