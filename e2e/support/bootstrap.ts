@@ -11,6 +11,9 @@ export async function stubBootstrap(
   body: Workspace | (() => Workspace) = generalOnly,
 ): Promise<void> {
   const current = (): Workspace => (typeof body === "function" ? body() : body);
+  // The signed-in app opens `/ws` (TOKI-039). The stubbed runs have no server behind it: the socket
+  // opens and stays silent.
+  await page.routeWebSocket(/\/ws$/, () => {});
   await page.route("**/api/v1/bootstrap", async (route) => {
     if (route.request().method() !== "GET") return route.fallback();
     await route.fulfill({
