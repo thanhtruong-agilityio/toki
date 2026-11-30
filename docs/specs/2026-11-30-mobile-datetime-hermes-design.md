@@ -28,20 +28,20 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
 - R4. The cases use at least these instants in each good zone: the clock set forward and set back in 2026 in `Europe/London`, `America/New_York` and `Australia/Lord_Howe` (one minute before, at, and one minute after each change); 31 Dec 2026 23:59 and 1 Jan 2027 00:00 in the zone; 29 Feb 2028; `0`; a negative instant; and `MAX_INSTANT`.
 - R5. The cases of `formatNumber` use `0`, `999`, `1000`, `1234567`, `-42` and `3.5`, in `en` and in `vi`.
 - R6. Three cases, one per pair, call `Intl.Collator("vi", { sensitivity: "accent" }).compare` on `"a"`/`"á"`, `"đ"`/`"d"` and `"Ánh"`/`"anh"`, so the result of `client-core` sorting is known. These are record-only cases: their results are shown and logged, but a difference from Node is not a failure (R10, R11, R14, R15, R16).
-- R7. `pnpm --filter @toki/mobile intl:expected` runs the cases under Node 22 and writes `apps/mobile/src/dev/intl-expected.json`, one entry per case id with its result as JSON, plus a top-level key `"marker": "toki-intl-expected-file"` that no other file holds.
+- R7. `pnpm --filter @toki/mobile intl:expected` runs `scripts/intl-expected.ts` under Node 22 with `tsx`, which resolves the relative `.js` imports of `@toki/shared` and `@toki/i18n` to their `.ts` files as the other workspace scripts do (`tsx` is added to the `devDependencies` of `apps/mobile` at the exact version that `apps/server`, `packages/i18n` and `packages/tokens` pin), and writes `apps/mobile/src/dev/intl-expected.json`, one entry per case id with its result as a tagged object (Design), plus a top-level key `"marker": "toki-intl-expected-file"` that no other file holds.
 - R8. `pnpm --filter @toki/mobile intl:expected --check` exits 0 when the committed file equals what the cases give under Node, 1 when it differs (and names each case id), and 2 on a wrong call.
 - R9. The script runs the cases with `TZ=UTC` and with `TZ=Pacific/Auckland` and exits 1 when the two runs differ, so no case reads the machine's zone (date-time-rules spec, R17).
 - R10. A screen `apps/mobile/src/dev/intl-check-screen.tsx`, opened by the route `apps/mobile/src/app/dev/intl-check.tsx`, runs every case on Hermes and shows the number of cases, the number that match the expected file, and the id, expected value and actual value of each case that does not. The record-only cases of R6 are listed apart, under their own heading, and are not counted as failing.
 - R11. The route logs one JSON line to the Metro console with the platform, its OS version, the Hermes version, the number of cases, the list of failing case ids, which leaves out the record-only cases of R6, and the results of those cases in a field of their own.
 - R12. The route file renders the screen only when `__DEV__` is true and otherwise redirects to `/`, and it reaches the screen through `if (__DEV__) require(...)`, so a release bundle, where `__DEV__` is `false` and the branch is removed, holds no code of the screen, the case file or the expected file.
-- R13. The check is run once on an Android emulator with the SDK's default system image, and `docs/mobile-intl-check.md` records: the date, the commit, the device, the OS version, the Hermes version, the console line of R11, and a screenshot of the route.
-- R14. When every case other than the record-only cases of R6 matches on Android, `docs/mobile-intl-check.md` states that no polyfill is needed, and the ticket adds no dependency.
+- R13. The check is run once on an Android emulator with the SDK's default system image, and `docs/mobile-intl-check.md` records: the date, the commit, the device, the OS version and its API level, the app's minimum supported API level (`minSdkVersion` of the generated Android project), the Hermes version, the console line of R11, and a screenshot of the route.
+- R14. When every case other than the record-only cases of R6 matches on Android, `docs/mobile-intl-check.md` states that no polyfill is needed for the tested API level, that levels between the minimum and the tested one are not checked, and the ticket adds no dependency.
 - R15. When a case fails (a record-only case of R6 never triggers a polyfill), the fix is a polyfill from `@formatjs` that covers only the failing `Intl` feature (and its locale or zone data), added to `apps/mobile/package.json` alone and loaded from `apps/mobile/src/polyfills.ts`, which a new entry file `apps/mobile/index.ts` imports on its first line before it imports `expo-router/entry`, with `"main"` of `apps/mobile/package.json` changed from `expo-router/entry` to `./index.ts`, so it loads before any code of `@toki/shared`, `@toki/i18n` or `@toki/client-core`.
 - R16. After a polyfill is added, the check of R13 is run again on Android and every case other than the record-only cases of R6 matches; those cases are recorded again, as in R13.
 - R17. When a polyfill is added, `docs/mobile-intl-check.md` records its packages and versions, and the size of the iOS and Android bundles from `npx expo export` before and after, in kilobytes.
 - R18. No file of `packages/shared`, `packages/i18n`, `packages/client-core` or `apps/web` changes, and `packages/shared/package.json` and `packages/i18n/package.json` gain no dependency.
 - R19. `pnpm typecheck`, `pnpm lint` and `pnpm format:check` exit 0 at the root.
-- R20. The "Commands" section of `CLAUDE.md` lists `pnpm --filter @toki/mobile intl:expected [--check]`, with what it writes and its exit codes (0 the file matches or was written, 1 it differs or the two zone runs differ, 2 a wrong call), because no rule file covers `apps/mobile` yet.
+- R20. The "Commands" list of `.claude/rules/mobile.md` lists `pnpm --filter @toki/mobile intl:expected [--check]`, with what it writes and its exit codes (0 the file matches or was written, 1 it differs or the two zone runs differ, 2 a wrong call).
 
 ## Design
 ### Why compare with Node rather than run the tests
@@ -53,7 +53,7 @@ apps/mobile/
 ├─ package.json                  adds the script intl:expected; "main" becomes ./index.ts only with a polyfill (R15)
 ├─ index.ts                      only with a polyfill: imports src/polyfills.ts, then expo-router/entry (R15)
 ├─ src/polyfills.ts              only with a polyfill: the @formatjs imports (R15)
-├─ scripts/intl-expected.ts      runs the cases under Node; --check
+├─ scripts/intl-expected.ts      runs the cases under Node with tsx (R7); --check
 ├─ src/dev/intl-cases.ts         the cases (R1 to R6)
 ├─ src/dev/intl-expected.json    the expected results (R7)
 ├─ src/dev/run-cases.ts          runs the cases and compares; used by the script and the screen
@@ -61,7 +61,7 @@ apps/mobile/
 └─ src/app/dev/intl-check.tsx    the route: a dev-only require of the screen, else a redirect (R12)
 docs/mobile-intl-check.md        the record (R13, R14, R17)
 ```
-`run-cases.ts` imports only `@toki/shared`, `@toki/i18n` and the case file, so the same code runs under Node and on Hermes. Results are compared as JSON text; `null` and `undefined` are kept apart.
+`run-cases.ts` imports only `@toki/shared`, `@toki/i18n` and the case file, so the same code runs under Node and on Hermes. Each result is stored and compared as a tagged object: `{ "value": <JSON value> }` for a returned value (including `null`), `{ "undefined": true }` when the function returns `undefined`, and `{ "error": <message> }` when it throws. Two results match when their JSON texts are equal; a case id missing from the expected file is a failure, never a match.
 
 Expo Router registers every file under `src/app`, at bundle time, so a route file cannot be left out by a runtime check. The route file stays and is tiny; everything heavy sits outside `src/app` and is reached only inside `if (__DEV__)`, which Metro replaces with `false` in a release build and then drops (R12).
 
@@ -79,7 +79,7 @@ In the development build on the Android emulator (concern 1); the iOS simulator 
 - R14 to R17 are checked by reading the record and `apps/mobile/package.json`.
 - R18 is checked with `git diff --stat main`.
 - R19 is checked by running the three commands.
-- R20 is checked by reading `CLAUDE.md` and running the command line it gives, with and without `--check`.
+- R20 is checked by reading `.claude/rules/mobile.md` and running the command line it gives, with and without `--check`.
 - No data of a member is used; the cases are fixed values.
 
 ## Data safety
