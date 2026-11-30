@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import path from "node:path";
+import { sql } from "drizzle-orm";
 import { uuidv7 } from "uuidv7";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { readHistory } from "../../src/modules/messages/history.js";
@@ -12,6 +13,7 @@ import {
   insertUser,
   insertWorkspace,
 } from "../test-rows.js";
+import { gate, waitForWaiters } from "./races.js";
 
 // The "joined" lines of the people who joined #general before the writer
 // existed (TOKI-037 R26).
@@ -131,6 +133,30 @@ describe("backfillGeneralJoinLines (R26)", () => {
       ["system", w.people[2]],
       ["system", w.people[3]],
     ]);
+  });
+
+  it("R26: two runs at the same moment write each line once", async () => {
+    const w = await world();
+    const held = gate();
+    const release = gate();
+    // Inserts wait while reads go on: a run that does not wait for the other
+    // would read no line before either has written one.
+    const holder = t.connect().db.transaction(async (tx) => {
+      await tx.execute(sql`lock table messages in share mode`);
+      held.open();
+      await release.opened;
+    });
+    await held.opened;
+    const runs = Promise.all(
+      [t.connect(), t.connect()].map((c) =>
+        backfillGeneralJoinLines(c.db, { workspaceId: w.ws }),
+      ),
+    );
+    await waitForWaiters(t, 2);
+    release.open();
+    await holder;
+    expect((await runs).sort()).toEqual([0, 3]);
+    expect(await lines(w.general)).toHaveLength(3);
   });
 
   it("R26: leaves nothing when it fails after the second insert", async () => {

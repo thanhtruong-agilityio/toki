@@ -5,7 +5,11 @@ import { secondConnection } from "../conversations/channel-helpers.js";
 
 export type Other = ReturnType<typeof secondConnection>;
 
-export async function waitForWaiters(h: Harness, n: number, timeoutMs = 5000) {
+export async function waitForWaiters(
+  h: Pick<Harness, "sql">,
+  n: number,
+  timeoutMs = 5000,
+) {
   const deadline = Date.now() + timeoutMs;
   for (;;) {
     const [w] = await h.sql<{ n: number }[]>`

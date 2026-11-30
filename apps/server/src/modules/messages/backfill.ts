@@ -1,4 +1,4 @@
-import { and, eq } from "drizzle-orm";
+import { and, eq, sql } from "drizzle-orm";
 import { uuidv7 } from "uuidv7";
 import type { Db } from "../../db/client.js";
 import { listGeneralMemberJoins } from "../conversations/index.js";
@@ -14,6 +14,11 @@ export async function backfillGeneralJoinLines(
 ): Promise<number> {
   return db.transaction(
     async (tx) => {
+      // One run at a time for a workspace: a second one waits here and then
+      // reads the lines of the first. A lock of its own, so no send waits.
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtext('backfill:join-lines'), hashtext(${input.workspaceId}))`,
+      );
       // The members first: a member row that is visible here has its line, if
       // it has one, committed too.
       const joins = await listGeneralMemberJoins(tx, input.workspaceId);
