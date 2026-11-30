@@ -23,6 +23,6 @@ BA Thanh Truong, 2026-11-25. SC1 to SC4 are confirmed as written, before any row
 
 ## Verdict
 Accepted
-By: BA, pending Thanh Truong (drafted by Claude from the QA record of 2026-11-25; the BA has confirmed the criteria, not this verdict)
+By: BA, Thanh Truong, 2026-11-30 (drafted by Claude from the QA record of 2026-11-25)
 
 Notes for the BA: a role ("the operator of that installation") counts as a named owner (spec concern 3); the rows were read at `main` of 2026-11-25, not at the merge of TOKI-096; the external values (domain, mail account, VPS) are `open` in the list by design and need their owners' action before the phase 1 deploy, which this acceptance does not cover.

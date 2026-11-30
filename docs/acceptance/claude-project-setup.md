@@ -25,6 +25,6 @@ BA Thanh Truong, 2026-11-25. SC1 to SC5 are confirmed as written, before any row
 
 ## Verdict
 Not accepted
-By: BA, pending Thanh Truong (drafted by Claude from the QA record of 2026-11-25; the BA has confirmed the criteria, not this verdict)
+By: BA, Thanh Truong, 2026-11-30 (drafted by Claude from the QA record of 2026-11-25)
 
-The failing rows are T2, T3, T9 and T13 and the blocked rows are T16, T17 and T18 in `docs/qa/TOKI-095.md`. By R9 the ticket TOKI-095 is reopened for the criteria it owns (`In Progress`, label `reopened`). That tracker change is not made by this pull request (concern 8); the BA decides whether to make it, or whether the spec of TOKI-095 is amended instead (T3, T9 and T13 are spec drift as much as defects).
+The failing rows are T2, T3, T9 and T13 and the blocked rows are T16, T17 and T18 in `docs/qa/TOKI-095.md`. By R9 the ticket TOKI-095 is reopened for the criteria it owns (`In Progress`, label `reopened`). The BA decided on 2026-11-30: TOKI-095 is reopened to add the sections that T2 and T9 look for, the spec of TOKI-095 is amended for T3 and T13, and T16 to T18 stay Blocked until the QA runs them in a clean session.
