@@ -135,3 +135,65 @@ None of the official runs. Runs made while the script was written are not kept.
 ## Compare with main (not judged)
 git rev-list --count d8bd7f3..github/main -- apps/web packages/ui-web: 170
 git diff --shortstat d8bd7f3 github/main -- apps/web packages/ui-web: 435 files changed, 49363 insertions(+), 167 deletions(-)
+
+## Second run (2026-11-30, R11 of the spec of this record)
+Rows approved by the QA in chat on 2026-11-30. Commands, each run twice from a worktree of the branch of this record:
+V=08c6005 bash docs/qa/TOKI-016.checks.sh T8 T11 T19 T27 T43 T48 T53 T57 T61
+V=d8bd7f3 bash docs/qa/TOKI-016.checks.sh T55
+
+### Second run, pass 1 (this is the evidence of the rows)
+T8 1
+T11 1 0
+T19 1 1 0 0
+T27 1 1 1 0 0
+T43 1 0 0
+T48 1 0 0
+T53 4 28 1
+T55 1 0
+T57 0 0 0 1
+T61 1 6 6 0 0
+CONTEXT CI run 46401933900 job 141790321998 commit 08c6005ca5fc73ab115c04d481aabc823fc2add3 step 0 running 650 passed 650 failed 0 skipped 0
+CONTEXT T61 listed 650 screenshot-tests 6
+CLEAN worktrees same status same processes 0 temporary-folder removed (printed by each of the two commands)
+
+### Second run, pass 2
+T8 1
+T11 1 0
+T19 1 1 0 0
+T27 1 1 1 0 0
+T43 1 0 0
+T48 1 0 0
+T53 4 28 1
+T55 1 0
+T57 0 0 0 1
+T61 1 6 6 0 0
+CONTEXT CI run 46401933900 job 141790321998 commit 08c6005ca5fc73ab115c04d481aabc823fc2add3 step 0 running 650 passed 650 failed 0 skipped 0
+CONTEXT T61 listed 650 screenshot-tests 6
+CLEAN worktrees same status same processes 0 temporary-folder removed (printed by each of the two commands)
+
+### CI step read by T57 and T61 (end-to-end job of run 46401933900, push on 08c6005, 2026-11-30)
+Image: ubuntu-26.04
+Running 650 tests using 2 workers
+650 passed (13.3m)
+
+### Control: the changed rows at d8bd7f3, where they must not pass (not a result of a row)
+V=d8bd7f3 bash docs/qa/TOKI-016.checks.sh T8 T11 T53 T57 T61
+T8 0
+T11 0 1
+T53 0 0 0
+T57 0 0 4 0
+T61 0 0 0 0 0
+CLEAN worktrees same status same processes 0 temporary-folder removed
+CONTEXT CI run 44279870507 job 134717402269 commit d8bd7f36aaa9290130ecb826e200b7c430309597 step 0 running 120 passed 116 failed 0 skipped 4
+
+### Earlier runs, before the CI log reader was corrected (not the evidence of the rows)
+The first reader found the step by its name in the log. In the log of the control run gh names every step UNKNOWN STEP,
+so T57 at d8bd7f3 printed: T57 the CI run could not be read: the log of job 134717402269 does not say how many tests ran (Blocked)
+The reader now takes the lines between the group lines of the log. Two passes made before the correction, on the rows that
+need no port, gave these lines both times (a further run of T57 and T61 after the correction gave the same two lines):
+T8 1
+T11 1 0
+T53 4 28 1
+T57 0 0 0 1
+T61 1 6 6 0 0
+T55 1 0
