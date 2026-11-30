@@ -40,6 +40,14 @@
     {
       "at": "2026-11-30T03:44:23Z",
       "stage": "check"
+    },
+    {
+      "at": "2026-11-30T04:29:29Z",
+      "stage": "drift"
+    },
+    {
+      "at": "2026-11-30T04:29:30Z",
+      "stage": "ship"
     }
   ],
   "key": "TOKI-147",
@@ -52,10 +60,11 @@
   "spec_paths": [
     "docs/specs/2026-11-27-rail-menu-settings-design.md"
   ],
-  "stage": "check",
+  "stage": "ship",
   "tier": "L",
   "verifier": {
+    "accepted": "Round 3 left only five differences from the plan (four files it does not name, one CSS change in shell.css). The Dev asked on 2026-11-30 for the pull request with them listed in it; the verifier result stays FAIL.",
     "result": "FAIL",
-    "round": 1
+    "round": 2
   }
 }
