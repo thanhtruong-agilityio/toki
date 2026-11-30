@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { act, renderHook, waitFor } from "@testing-library/react";
 import type { ReactNode } from "react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { AdminForbiddenContext } from "../../src/admin/AdminForbiddenContext";
 import { useMemberList } from "../../src/admin/useMemberList";
 import {
@@ -13,10 +13,6 @@ import {
   person,
   type FakeAdminServerOptions,
 } from "../support/fakeAdminServer";
-
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
 
 function setup(options: FakeAdminServerOptions = {}) {
   const server = createFakeAdminServer(options).install();
