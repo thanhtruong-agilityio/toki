@@ -69,17 +69,17 @@ for (const scheme of ["light", "dark"] as const) {
           await expect(part).toBeVisible();
           tops.push((await part.boundingBox())!.y);
         }
-        expect(tops).toEqual([...tops].sort((a, b) => a - b));
+        expect(tops[1]).toBeGreaterThan(tops[0]!);
+        expect(tops[2]).toBeGreaterThan(tops[1]!);
         await expect(page.locator(".convs .ch h2")).toBeHidden();
         await expect(
           page.locator(".convs .ch:not(.clhead) button"),
         ).toBeHidden();
         await expect(page.locator(".convs .cr.browse")).toBeVisible();
         await expect(parts(page).field).toBeVisible();
-        await expect(page.locator(".convs .cfilter .chip")).toHaveCount(3);
-        await expect(
-          page.locator(".convs .cfilter .chip").first(),
-        ).toBeVisible();
+        const chips = page.locator(".convs .cfilter .chip");
+        await expect(chips).toHaveCount(3);
+        for (const chip of await chips.all()) await expect(chip).toBeVisible();
       });
     }
 
@@ -132,7 +132,7 @@ for (const scheme of ["light", "dark"] as const) {
       page,
     }) => {
       const workspace = twelve();
-      workspace.workspace.name = "A very long workspace name ".repeat(5).trim();
+      workspace.workspace.name = "Long name ".repeat(12); // 120 characters
       await open(page, "classic", scheme, 720, workspace);
       const { name, compose } = parts(page);
       const cut = await name
@@ -180,6 +180,9 @@ for (const scheme of ["light", "dark"] as const) {
       await radio("Unread").click();
       await expect(page.getByRole("menu")).toHaveCount(0);
       await expect(chip("Unread")).toHaveAttribute("aria-pressed", "true");
+      await filter.click();
+      await expect(radio("Unread")).toHaveAttribute("aria-checked", "true");
+      await page.keyboard.press("Escape");
       await chip("Mentions").click();
       await filter.click();
       await expect(radio("Mentions")).toHaveAttribute("aria-checked", "true");
@@ -220,6 +223,7 @@ for (const scheme of ["light", "dark"] as const) {
       await open(page, "classic", scheme);
       const { dot } = parts(page);
       await expect(dot).toHaveAttribute("aria-label", "Online");
+      await expect(dot).toHaveCSS("background-color", accent);
       await context.setOffline(true);
       await expect(dot).toHaveAttribute("aria-label", "Offline");
       await expect(dot).toHaveCSS("background-color", rgb(side.bg));
@@ -231,23 +235,25 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(dot).toHaveCSS("background-color", accent);
     });
   });
-}
 
-// R9: nothing of the header shows outside Classic at 720 px and wider, and the old heading row
-// stays there.
-for (const [look, width] of [
-  ["classic", 719],
-  ["classic", 360],
-  ["calm", 1100],
-  ["calm", 720],
-  ["focus", 1100],
-  ["focus", 720],
-] as const) {
-  test(`R9: no Classic header in ${look} at ${width} px`, async ({ page }) => {
-    await open(page, look, "light", width);
-    const { row, box } = parts(page);
-    await expect(row).toBeHidden();
-    await expect(box).toBeHidden();
-    await expect(page.locator(".convs .ch h2")).toBeVisible();
-  });
+  // R9: nothing of the header shows outside Classic at 720 px and wider, and the old heading
+  // row stays there.
+  for (const [look, width] of [
+    ["classic", 719],
+    ["classic", 360],
+    ["calm", 1100],
+    ["calm", 720],
+    ["focus", 1100],
+    ["focus", 720],
+  ] as const) {
+    test(`R9: no Classic header in ${look} ${scheme} at ${width} px`, async ({
+      page,
+    }) => {
+      await open(page, look, scheme, width);
+      const { row, box } = parts(page);
+      await expect(row).toBeHidden();
+      await expect(box).toBeHidden();
+      await expect(page.locator(".convs .ch h2")).toBeVisible();
+    });
+  }
 }
