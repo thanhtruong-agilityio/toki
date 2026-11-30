@@ -5,6 +5,7 @@ import { FakeSocket } from "./fake-socket.js";
 import {
   createGatewayHarness,
   silentListen,
+  until,
   type GatewayHarness,
 } from "./gateway-harness.js";
 
@@ -118,11 +119,11 @@ describe("ready (R7)", () => {
     const { socket } = await h.connect(g, lan);
     const ready = socket.frames()[0] as { eventNumber: number };
     expect(written).toBe(1);
-    await new Promise((resolve) => setTimeout(resolve, 100));
+    // The drain that the signal asked for runs once the position exists.
+    await until(() => g.registry.workspace(h.workspace)!.position === written);
     expect(
       ready.eventNumber >= written || socket.numbers().includes(written),
     ).toBe(true);
-    expect(g.registry.workspace(h.workspace)!.position).toBe(written);
   });
 });
 

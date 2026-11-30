@@ -1,6 +1,7 @@
 import { SESSION_RECHECK_SECONDS } from "@toki/shared";
 import { afterAll, afterEach, beforeAll, describe, expect, it } from "vitest";
 import { endSessionsOfUser } from "../../src/modules/auth/index.js";
+import { recordEvent } from "../../src/modules/realtime/index.js";
 import { DAY, bearer, makeSession } from "../auth/session-fixtures.js";
 import { createMemberHarness, type MemberHarness } from "../members/setup.js";
 import { until } from "./gateway-harness.js";
@@ -40,11 +41,21 @@ async function connected(headers: Record<string, string>) {
 }
 const connections = () => h.app.gateway!.registry.connections();
 
-// A live connection receives what is sent to its person.
+// A connection that stays receives the events of its person.
 async function stillHears(who: Client, userId: string) {
-  const before = who.frames.length;
-  h.app.gateway!.publishLive({ userId }, "test.alive", {});
-  await until(() => who.frames.length > before);
+  const before = who.events().length;
+  const { number } = await h.db.transaction((tx) =>
+    recordEvent(tx, {
+      workspaceId: h.workspaceId,
+      scope: "user",
+      userId,
+      type: "test.alive",
+      payload: {},
+      at: new Date(h.clock.now()),
+    }),
+  );
+  await until(() => who.events().length > before);
+  expect(who.events().at(-1)!.number).toBe(number);
   expect(who.end()).toBeNull();
 }
 

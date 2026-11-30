@@ -17,6 +17,27 @@ const row = (type: string, payload: object, userId: string | null = null) => ({
 const effect = (event: ReturnType<typeof row>) =>
   MAP_EFFECTS[event.type as keyof typeof MAP_EFFECTS](event);
 
+// The kinds that a table of rows would write and that have no map effect.
+function withoutEffect(rows: typeof EVENT_ROWS) {
+  const change = {
+    type: "x",
+    actorId: "a",
+    conversationId: "c1",
+    userIds: ["u1"],
+    at: new Date(0),
+    message: {} as never,
+  };
+  const read = {
+    workspaceId: "w",
+    entry: {} as never,
+    description: null,
+    own: new Map(),
+  };
+  return Object.values(rows)
+    .flatMap((make) => make(change, read).map((draft) => draft.kind))
+    .filter((kind) => !Object.hasOwn(MAP_EFFECTS, kind));
+}
+
 describe("the map effects (R9)", () => {
   it("R9: every kind of the registry has a row, and the reverse", () => {
     expect(Object.keys(MAP_EFFECTS).sort()).toEqual(
@@ -25,26 +46,25 @@ describe("the map effects (R9)", () => {
   });
 
   it("R20: every kind that the handler writes has a row", () => {
-    const change = {
-      type: "x",
-      actorId: "a",
-      conversationId: "c1",
-      userIds: ["u1"],
-      at: new Date(0),
-      message: {} as never,
+    expect(Object.keys(EVENT_ROWS).length).toBeGreaterThan(0);
+    expect(withoutEffect(EVENT_ROWS)).toEqual([]);
+  });
+
+  it("R20: a new row of the handler fails until its kind has a map effect", () => {
+    const rows = {
+      ...EVENT_ROWS,
+      made_up: () => [
+        { kind: "made.up", scope: "conversation" as const, data: {} },
+      ],
     };
-    const read = {
-      workspaceId: "w",
-      entry: {} as never,
-      description: null,
-      own: new Map(),
-    };
-    const written = Object.values(EVENT_ROWS).flatMap((make) =>
-      make(change, read).map((draft) => draft.kind),
-    );
-    expect(written.length).toBeGreaterThan(0);
-    for (const kind of written)
-      expect(Object.keys(MAP_EFFECTS)).toContain(kind);
+    expect(withoutEffect(rows)).toEqual(["made.up"]);
+    const effects = MAP_EFFECTS as Record<string, () => null>;
+    effects["made.up"] = () => null;
+    try {
+      expect(withoutEffect(rows)).toEqual([]);
+    } finally {
+      delete effects["made.up"];
+    }
   });
 
   it.each([
