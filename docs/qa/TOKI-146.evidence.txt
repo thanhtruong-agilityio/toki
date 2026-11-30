@@ -50,6 +50,27 @@ _expo/static/js/android/entry-41b6d2809756a70c289863b4df12b12b.hbc (3.2MB)
 Exported: dist
 exit android: 0
 
+Second part (after the review), in apps/mobile at the Version, EXPO_OFFLINE=1:
+npx expo export --platform ios|android --dump-sourcemap, then the `sources` of each .map read with node
+export ios --dump-sourcemap exit: 0
+map: entry-0a6cecc2d9b353a59efb2cdd79cc42d1.hbc.map
+sources from packages/shared/src and packages/i18n/src: 83
+packages/shared/src/index.ts in the map
+packages/shared/src/error.ts in the map
+packages/i18n/src/index.ts in the map
+sources under packages/*/dist: 0
+export android --dump-sourcemap exit: 0
+map: entry-41b6d2809756a70c289863b4df12b12b.hbc.map
+sources from packages/shared/src and packages/i18n/src: 83
+packages/shared/src/index.ts in the map
+packages/shared/src/error.ts in the map
+packages/i18n/src/index.ts in the map
+sources under packages/*/dist: 0
+
+## T5, after the second part of T6
+ls: cannot access 'packages/shared/dist': No such file or directory
+ls: cannot access 'packages/i18n/dist': No such file or directory
+
 ## T7
 1
 Unable to resolve "./error.js" from "packages/shared/src/index.ts"
@@ -108,6 +129,12 @@ scripts: start ios android typecheck
 Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
 Starting Metro Bundler
 Waiting on http://localhost:8081
+
+CI, after the review: the `tests` job of `.github/workflows/ci.yml` on the push of each commit to main (Postgres 17 service, TEST_DATABASE_URL set), step `pnpm test`, conclusion success:
+cad9884 (main before the merge): job 141708138290 of run 46377427404
+  Test Files  460 passed (460) / Tests  6760 passed | 1 todo (6761) / node --test: 83 pass 0 fail; 97 pass 0 fail
+70f5a51 (the Version): job 141716254978 of run 46379903793
+  Test Files  460 passed (460) / Tests  6760 passed | 1 todo (6761) / node --test: 83 pass 0 fail; 97 pass 0 fail
 
 ## T14
 diff stat cad9884..70f5a51 -- apps/web packages: []
