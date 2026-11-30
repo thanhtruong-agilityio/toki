@@ -30,6 +30,9 @@ export const EXPORTED_NAMES = [
   "channelRoutes",
   "directRoutes",
   "listConversationSummaries",
+  "createRecordChange",
+  "lockConversation",
+  "listGeneralMemberJoins",
 ];
 
 describe("the public surface of the conversations module (R18)", () => {

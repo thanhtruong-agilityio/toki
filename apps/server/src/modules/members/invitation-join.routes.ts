@@ -13,6 +13,7 @@ import {
 import type { FastifyInstance } from "fastify";
 import { ZodError } from "zod";
 import type { Db } from "../../db/client.js";
+import type { RecordChange } from "../conversations/index.js";
 import { AppError } from "../../errors.js";
 import {
   createSession,
@@ -39,6 +40,8 @@ export type InvitationJoinDeps = {
   // Whether the cookie is the one of a development environment (TOKI-022 R21).
   development: boolean;
   hooks?: JoinHooks;
+  // What a change causes, built by the app (TOKI-037 R17).
+  recordChange?: RecordChange;
 };
 
 // An invitation that cannot be used: 409 with its own code, 404 when no invitation has the token (R8).
@@ -88,7 +91,7 @@ export function registerInvitationJoinRoutes(
   scope: FastifyInstance,
   deps: InvitationJoinDeps,
 ) {
-  const { db, mail, clock, development, hooks } = deps;
+  const { db, mail, clock, development, hooks, recordChange } = deps;
   const pub = { config: { public: true } };
 
   scope.post("/invitations/lookup", pub, (request) =>
@@ -147,6 +150,7 @@ export function registerInvitationJoinRoutes(
         code: body.code,
         now: new Date(clock.now()),
         hooks,
+        recordChange,
       });
       if (out.kind === "refused") throw closedAnswer(out.error);
       // The address has an active account: the invitation is closed and no session is made (R44).

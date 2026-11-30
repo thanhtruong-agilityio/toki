@@ -1,0 +1,173 @@
+# Evidence for docs/qa/TOKI-014.md
+Version: 71cb9085. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=71cb9085 QA_CACHE=<folder> bash docs/qa/TOKI-014.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1 13 13 8 0 1
+T2 15 3 5
+T3 3 0 3 3 2
+T4 6 6
+T5 4
+T6 3 2 3 2
+T7 2 onClose,onRequestClose
+T8 15 0 0 0 mut 1
+T9 3 3
+T10 1 1 0/0/0 1 while-open=1/0/1 mut 1/0/0
+T11 1 3 mhd,mbd,mft 1/1 1/1/1 F 0/0
+T12 1/2/0/1 zz-id
+T13 scrim.sheet modal.zz 1
+T14 dim/opaque scrim scrim.opaque x2 BODY open F
+T15 escape,outside,close 0 0 1 1 1
+T16 M:escape,B:escape,A:escape 3 0 0 1 mut A:escape,B:escape,M:escape
+T17 0 1 00 A:escape
+T18 S:escape,G:escape mut G:escape
+T19 M:outside 0 2 B:outside mut M:outside,B:outside
+T20 x2 x2 Close panel t
+T21 t1 t3 t1 t3
+T22 t t t 1
+T23 1 m1 m2
+T24 open BODY out
+T25 BODY/0 BODY/0
+T26 BODY open
+T27 openB openA
+T28 hidden hidden hidden scroll scroll contain
+T29 1 2 0 0 1 0 mut 0
+T30 1 0 BODY t
+T31 b1 b1 b1 1
+T32 menu 1 vertical 1 end/start
+T33 button menuitem -1 svg span One true 0
+T34 div 1 Grp 1 1 hr
+T35 p2 p5 p1
+T36 p3,p4,p5,p1,p5,p1,p5,p1,p5 p5,p5
+T37 1 1
+T38 p2:click:p2,P:select:pt pt 0
+T39 p4:click:p4 p4 1 p3
+T40 0 1
+T41 1 pt
+T42 q2
+T43 P:escape:pt pt
+T44 P:tab:pt pt 0
+T45 P:outside:p2 pg-btn
+T46 0 0
+T47 pt
+T48 0 0
+T49 7 7 1 1 1 1 mut 2
+T50 5 4 0
+T51 menu/false true false true/first true/last p2 p5
+T52 0 1
+T53 21 21 0 0 1/0/1 5 mut 17
+T54 0 mut 1
+T55 11 0 32
+T56 0
+T57 .modal..mhd.h2 mut .modal..mhd.h2+.menu..mt
+T58 0 mut 1
+T59 1 1 0 0 0 mut 0
+T60 20 30 40 20 30 40 1 0 mut 21
+T61 4 4 8 mut 0
+T62 10 10 10 10 10 mut 0
+T63 10 10 10 10
+T64 10 10 10
+T65 14 2 2 2
+T66 manual: the likeness to the prototype is compared by eye by the QA; run with SERVE=1 to serve the layers, then paste the result (Blocked until then)
+T67 6 5 2 1 1
+T68 13 13 13 11 11 2 2 Menu,Modal,Sheet 1
+T69 15 47 0 mut 1
+T70 15 0 mut 1
+T71 0 544 0 10 149
+T72 0 1
+T73 1 0
+T74 0 1
+T75 0 1
+T76 27 0 mut 1
+T77 0 11 11 6 6 6
+T78 1 openB 0 1 openA
+T79 0 1 0 1 0 mut 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1 13 13 8 0 1
+T2 15 3 5
+T3 3 0 3 3 2
+T4 6 6
+T5 4
+T6 3 2 3 2
+T7 2 onClose,onRequestClose
+T8 15 0 0 0 mut 1
+T9 3 3
+T10 1 1 0/0/0 1 while-open=1/0/1 mut 1/0/0
+T11 1 3 mhd,mbd,mft 1/1 1/1/1 F 0/0
+T12 1/2/0/1 zz-id
+T13 scrim.sheet modal.zz 1
+T14 dim/opaque scrim scrim.opaque x2 BODY open F
+T15 escape,outside,close 0 0 1 1 1
+T16 M:escape,B:escape,A:escape 3 0 0 1 mut A:escape,B:escape,M:escape
+T17 0 1 00 A:escape
+T18 S:escape,G:escape mut G:escape
+T19 M:outside 0 2 B:outside mut M:outside,B:outside
+T20 x2 x2 Close panel t
+T21 t1 t3 t1 t3
+T22 t t t 1
+T23 1 m1 m2
+T24 open BODY out
+T25 BODY/0 BODY/0
+T26 BODY open
+T27 openB openA
+T28 hidden hidden hidden scroll scroll contain
+T29 1 2 0 0 1 0 mut 0
+T30 1 0 BODY t
+T31 b1 b1 b1 1
+T32 menu 1 vertical 1 end/start
+T33 button menuitem -1 svg span One true 0
+T34 div 1 Grp 1 1 hr
+T35 p2 p5 p1
+T36 p3,p4,p5,p1,p5,p1,p5,p1,p5 p5,p5
+T37 1 1
+T38 p2:click:p2,P:select:pt pt 0
+T39 p4:click:p4 p4 1 p3
+T40 0 1
+T41 1 pt
+T42 q2
+T43 P:escape:pt pt
+T44 P:tab:pt pt 0
+T45 P:outside:p2 pg-btn
+T46 0 0
+T47 pt
+T48 0 0
+T49 7 7 1 1 1 1 mut 2
+T50 5 4 0
+T51 menu/false true false true/first true/last p2 p5
+T52 0 1
+T53 21 21 0 0 1/0/1 5 mut 17
+T54 0 mut 1
+T55 11 0 32
+T56 0
+T57 .modal..mhd.h2 mut .modal..mhd.h2+.menu..mt
+T58 0 mut 1
+T59 1 1 0 0 0 mut 0
+T60 20 30 40 20 30 40 1 0 mut 21
+T61 4 4 8 mut 0
+T62 10 10 10 10 10 mut 0
+T63 10 10 10 10
+T64 10 10 10
+T65 14 2 2 2
+T66 manual: the likeness to the prototype is compared by eye by the QA; run with SERVE=1 to serve the layers, then paste the result (Blocked until then)
+T67 6 5 2 1 1
+T68 13 13 13 11 11 2 2 Menu,Modal,Sheet 1
+T69 15 47 0 mut 1
+T70 15 0 mut 1
+T71 0 544 0 10 149
+T72 0 1
+T73 1 0
+T74 0 1
+T75 0 1
+T76 27 0 mut 1
+T77 0 11 11 6 6 6
+T78 1 openB 0 1 openA
+T79 0 1 0 1 0 mut 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 71cb9085..github/main -- packages/ui-web: 34
+git diff --shortstat 71cb9085 github/main -- packages/ui-web: 112 files changed, 9474 insertions(+), 114 deletions(-)

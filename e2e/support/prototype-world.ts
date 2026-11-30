@@ -144,6 +144,7 @@ export function world(): Workspace {
     isMuted: false,
     isStarred: false,
     memberIds: [P.lan, ...others],
+    lastMessageAt: null,
   });
   return {
     user: {

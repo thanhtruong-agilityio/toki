@@ -1,0 +1,137 @@
+# Evidence for docs/qa/TOKI-017.md
+Version: 081dcdc9. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=081dcdc9 QA_CACHE=<folder> bash docs/qa/TOKI-017.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1 1 1
+T1B 0 1 1
+T2 2 9
+T2B 6 2 3
+T3 2 2 0
+T4 2
+T5 1 2 1
+T5B 1 1 1
+T6 4 2
+T6B 4
+T6C 1 1 1
+T6D 0 1 1
+T7 6 0 9
+T7B 1 1 1
+T7C 4
+T8 0 1 1
+T8B 0 1 1
+T9 246 0 1 1 1
+T10 1 1
+T10B 1 1
+T11 1 1 1 0 1
+T11B 1 1 1 0
+T12 11 1 1 2 2 1 3 2
+T12B 0 0 0 0 4
+T13 0 1 1 1
+T13B 1 1 1 2
+T13C 0 15 0
+T14 0 1 2 2
+T14B 13 13 4
+T15 13 26 0 1
+T15B 13 1 1 0 0 1
+T15C 13 13 translate.test.ts
+T16 0 1 13 1 0
+T17A 0 1 1 1
+T17B 0 1 1 1
+T17C 0 1 1 1 1 3
+T17D 0 0 0 1 1 1
+T17E 0 1 1 1
+T17F 0 1 1 1 1 1 4
+T17G 1 10 10 1
+T18 0 0 1 0
+T19 1 0 0 1 1
+T19B 1 1 1 1 1
+T20 1 1 1 1 1 0
+T20B 1 481
+T20C 0 0 no run of ci.yml up to 2026-11-25T09:00:00Z shows the i18n job failed, so no red run is shown by the history; the red exit of the check itself is row T19B (Blocked)
+T20D 1 1
+T21 2 1 0
+T21B 1 1 0
+T21C 11 1 1 2
+T21D 1 1 1 0 1
+T22 11 0 0 0 4
+T22B 0 1
+T23 0 8 0 1
+T23B 0 1
+T23C 1 1 1 0
+T24 1 1 1
+T24B 5 1
+T24C 6 0 1 1
+T24D 1 1 1 1
+HISTORY runs 488 jobs 3416 from 2026-11-18 until 2026-11-25T09:00:00Z
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1 1 1
+T1B 0 1 1
+T2 2 9
+T2B 6 2 3
+T3 2 2 0
+T4 2
+T5 1 2 1
+T5B 1 1 1
+T6 4 2
+T6B 4
+T6C 1 1 1
+T6D 0 1 1
+T7 6 0 9
+T7B 1 1 1
+T7C 4
+T8 0 1 1
+T8B 0 1 1
+T9 246 0 1 1 1
+T10 1 1
+T10B 1 1
+T11 1 1 1 0 1
+T11B 1 1 1 0
+T12 11 1 1 2 2 1 3 2
+T12B 0 0 0 0 4
+T13 0 1 1 1
+T13B 1 1 1 2
+T13C 0 15 0
+T14 0 1 2 2
+T14B 13 13 4
+T15 13 26 0 1
+T15B 13 1 1 0 0 1
+T15C 13 13 translate.test.ts
+T16 0 1 13 1 0
+T17A 0 1 1 1
+T17B 0 1 1 1
+T17C 0 1 1 1 1 3
+T17D 0 0 0 1 1 1
+T17E 0 1 1 1
+T17F 0 1 1 1 1 1 4
+T17G 1 10 10 1
+T18 0 0 1 0
+T19 1 0 0 1 1
+T19B 1 1 1 1 1
+T20 1 1 1 1 1 0
+T20B 1 481
+T20C 0 0 no run of ci.yml up to 2026-11-25T09:00:00Z shows the i18n job failed, so no red run is shown by the history; the red exit of the check itself is row T19B (Blocked)
+T20D 1 1
+T21 2 1 0
+T21B 1 1 0
+T21C 11 1 1 2
+T21D 1 1 1 0 1
+T22 11 0 0 0 4
+T22B 0 1
+T23 0 8 0 1
+T23B 0 1
+T23C 1 1 1 0
+T24 1 1 1
+T24B 5 1
+T24C 6 0 1 1
+T24D 1 1 1 1
+HISTORY runs 488 jobs 3416 from 2026-11-18 until 2026-11-25T09:00:00Z
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 081dcdc9..github/main -- packages/i18n: 31
+git diff --shortstat 081dcdc9 github/main -- packages/i18n: 55 files changed, 2267 insertions(+), 17 deletions(-)

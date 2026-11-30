@@ -108,6 +108,7 @@ describe("answers that arrive after a later change (R26)", () => {
         isMuted: false,
         isStarred: false,
         memberIds: [id(1), id(3)],
+        lastMessageAt: null,
       },
       created: true,
     });

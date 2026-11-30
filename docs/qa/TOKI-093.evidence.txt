@@ -1,0 +1,233 @@
+# Evidence for docs/qa/TOKI-093.md
+Version: 420d129. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=420d129 QA_CACHE=<folder> bash docs/qa/TOKI-093.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1 5
+T2 1 0 1 1 0 2 0
+T3 1 1 1 1
+T4 8 8
+T5 8 4
+T6 1 0
+T7 0 7 0
+T8 1 1 1 1 0
+T9 5 5
+T10 0 1 12
+T11 0 12 137 0
+T12 (Blocked) pnpm test exits 1: 5 server database test files cannot start because no PostgreSQL test database is set (TEST_DATABASE_URL), and the QA spec R5 lists no PostgreSQL; 75 other test files passed
+T13 0 1
+T14 0 1
+T15 1 0
+T16 0 1
+T17 0
+T18 2 0 3
+T19 1 1
+T20 5 0 1
+T21 32 0 0 1 0
+T22 4 0 1
+T23 1 1 1 1 2
+T24 1 1 1 0 0 1
+T25 1 1 0
+T26 1 1 1 0
+T27 1 1 1 0
+T28 1 2 1 1 1
+T29 4
+T30 0 1 1
+T31 0 1
+T32 1 1
+T33 1 1
+T34 1
+T35 2 2 0
+T36 2 2 0
+T37 1 0
+T38 1 1 1
+T39 0 1 1
+T40 2 1 0 1
+T41 0 2
+T42 1 1
+T43 1 0
+T44 3 3 3 0 1 1
+T45 0 1
+T46 4 4 0 0
+T47 4 4 0 0
+T48 (Blocked) manual: the look of the dialog at 360 px in Calm and in Focus is judged by eye (run SERVE for the two addresses); Blocked until the QA pastes the result
+T49 5 5 1 1
+T50 5 5 5 5 5
+T51 5
+T52 1 1 1 1 1 1 120 1
+T53 0 1 85 2 2 1
+T54 1 1
+T55 120 4 0 0 2
+T56 18 18 18 18 18 18 17
+T57 18 18 18 18 1
+T58 0 1
+T59 18 1
+T60 5 12 1 18 18 1
+T61 0 2 2 2
+T62 3 3 3 0 0 1
+T63 3 3 3 0
+T64 15 0 1
+T65 1 1 1 1 0 1 1 0 1
+T66 2 2 0 0 0
+T67 1 0 0 0 1 1
+T68 0 1 0 0
+T69 1 0 1
+T70 2 0
+T71 2 0
+T72 3 0 1
+T73 1 1 0 1
+T74 0 1
+T75 2 2 1 0 1 0
+T76 50 50 50 0 60 1
+T77 3 1
+T78 1 1
+T79 0 1
+T80 1 1 1 1
+T81 0 1 1 1
+T82 1 0 1 0 0 0
+T83 1 1
+T84 1 0 2
+T85 1 1
+T86 0 1 1
+T87 2 1 1
+T88 12 12
+T89 6 6
+T90 15 15 1
+T91 2 0
+T92 4 4 3 1
+T93 0 1 1 0
+T94 3 3
+T95 0 0 1 1 1
+T96 1 0 1
+T97 1 1 0
+T98 0 0 1 1 1
+T99 1 1 1 1 1 1
+T100 3 3 3 3 3
+T101 1 1
+T102 1 1 1
+T103 1 0 1 0
+T104 1 0 0 0 0 0 3 3
+T105 9 0 1
+T106 10 10 10 0 1
+T107 10 10 10 0
+T108 1 1 1 1
+T109 0 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1 5
+T2 1 0 1 1 0 2 0
+T3 1 1 1 1
+T4 8 8
+T5 8 4
+T6 1 0
+T7 0 7 0
+T8 1 1 1 1 0
+T9 5 5
+T10 0 1 12
+T11 0 12 137 0
+T12 (Blocked) pnpm test exits 1: 5 server database test files cannot start because no PostgreSQL test database is set (TEST_DATABASE_URL), and the QA spec R5 lists no PostgreSQL; 75 other test files passed
+T13 0 1
+T14 0 1
+T15 1 0
+T16 0 1
+T17 0
+T18 2 0 3
+T19 1 1
+T20 5 0 1
+T21 32 0 0 1 0
+T22 4 0 1
+T23 1 1 1 1 2
+T24 1 1 1 0 0 1
+T25 1 1 0
+T26 1 1 1 0
+T27 1 1 1 0
+T28 1 2 1 1 1
+T29 4
+T30 0 1 1
+T31 0 1
+T32 1 1
+T33 1 1
+T34 1
+T35 2 2 0
+T36 2 2 0
+T37 1 0
+T38 1 1 1
+T39 0 1 1
+T40 2 1 0 1
+T41 0 2
+T42 1 1
+T43 1 0
+T44 3 3 3 0 1 1
+T45 0 1
+T46 4 4 0 0
+T47 4 4 0 0
+T48 (Blocked) manual: the look of the dialog at 360 px in Calm and in Focus is judged by eye (run SERVE for the two addresses); Blocked until the QA pastes the result
+T49 5 5 1 1
+T50 5 5 5 5 5
+T51 5
+T52 1 1 1 1 1 1 120 1
+T53 0 1 85 2 2 1
+T54 1 1
+T55 120 4 0 0 2
+T56 18 18 18 18 18 18 17
+T57 18 18 18 18 1
+T58 0 1
+T59 18 1
+T60 5 12 1 18 18 1
+T61 0 2 2 2
+T62 3 3 3 0 0 1
+T63 3 3 3 0
+T64 15 0 1
+T65 1 1 1 1 0 1 1 0 1
+T66 2 2 0 0 0
+T67 1 0 0 0 1 1
+T68 0 1 0 0
+T69 1 0 1
+T70 2 0
+T71 2 0
+T72 3 0 1
+T73 1 1 0 1
+T74 0 1
+T75 2 2 1 0 1 0
+T76 50 50 50 0 60 1
+T77 3 1
+T78 1 1
+T79 0 1
+T80 1 1 1 1
+T81 0 1 1 1
+T82 1 0 1 0 0 0
+T83 1 1
+T84 1 0 2
+T85 1 1
+T86 0 1 1
+T87 2 1 1
+T88 12 12
+T89 6 6
+T90 15 15 1
+T91 2 0
+T92 4 4 3 1
+T93 0 1 1 0
+T94 3 3
+T95 0 0 1 1 1
+T96 1 0 1
+T97 1 1 0
+T98 0 0 1 1 1
+T99 1 1 1 1 1 1
+T100 3 3 3 3 3
+T101 1 1
+T102 1 1 1
+T103 1 0 1 0
+T104 1 0 0 0 0 0 3 3
+T105 9 0 1
+T106 10 10 10 0 1
+T107 10 10 10 0
+T108 1 1 1 1
+T109 0 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 420d129..github/main -- apps/web packages/ui-web packages/i18n: 175
+git diff --shortstat 420d129 github/main -- apps/web packages/ui-web packages/i18n: 477 files changed, 49407 insertions(+), 220 deletions(-)

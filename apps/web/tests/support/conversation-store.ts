@@ -54,6 +54,7 @@ export const dm = (
     isMuted: false,
     isStarred: false,
     memberIds: [ME, otherId],
+    lastMessageAt: null,
     ...over,
   }) as BootstrapConversation;
 
