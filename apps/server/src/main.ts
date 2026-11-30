@@ -1,8 +1,10 @@
-import { systemClock } from "@toki/shared";
+import { SWEEP_SECONDS, systemClock } from "@toki/shared";
 import { buildApp } from "./app.js";
 import { ConfigError, loadProcessConfig } from "./config.js";
 import { createDb } from "./db/client.js";
 import { ensureFirstAdmin } from "./first-admin.js";
+import { startEventPruning } from "./modules/realtime/index.js";
+import { closeInOrder } from "./shutdown.js";
 
 // A startup failure is plain text on standard error, one line per variable
 // name and never a value; the logger does not exist yet.
@@ -23,7 +25,11 @@ try {
 }
 
 const connection = createDb(config.database.url);
-const app = buildApp({ config, db: connection.db });
+const app = buildApp({
+  config,
+  db: connection.db,
+  listen: connection.listen,
+});
 
 // The first set-up (TOKI-020). It starts after the server listens, so an
 // unreachable database never delays /healthz. One close hook: it stops the
@@ -31,13 +37,23 @@ const app = buildApp({ config, db: connection.db });
 // at 10 seconds), and only then closes the connection under it.
 const stopFirstAdmin = new AbortController();
 let firstAdmin: Promise<unknown> = Promise.resolve();
-app.addHook("onClose", async () => {
-  stopFirstAdmin.abort();
-  await firstAdmin;
-  await connection.close();
-});
+// The pruning of old events (TOKI-036 R21) starts at the same point and is
+// waited for in the same hook, so no run uses a closed connection.
+let stopPruning: () => Promise<void> = async () => {};
+// The timer of the websocket (TOKI-038 R24) starts there too.
+let stopSweeping: () => void = () => {};
+app.addHook("onClose", () =>
+  closeInOrder({
+    abortFirstAdmin: () => stopFirstAdmin.abort(),
+    firstAdmin: () => firstAdmin,
+    stopPruning: () => stopPruning(),
+    stopSweeping: () => stopSweeping(),
+    closeGateway: async () => app.gateway?.close(),
+    closePool: () => connection.close(),
+  }),
+);
 
-// The only global timer of this step; unref'd so it never keeps the process up.
+// The wait of the first set-up; unref'd so it never keeps the process up.
 const sleep = (ms: number) =>
   new Promise<void>((resolve) => setTimeout(resolve, ms).unref());
 
@@ -62,6 +78,12 @@ try {
   process.exit(1);
 }
 
+const sweep = setInterval(
+  () => void app.gateway?.sweep(),
+  SWEEP_SECONDS * 1000,
+).unref();
+stopSweeping = () => clearInterval(sweep);
+
 firstAdmin = ensureFirstAdmin({
   db: connection.db,
   config: config.firstAdmin,
@@ -69,4 +91,14 @@ firstAdmin = ensureFirstAdmin({
   logger: app.log,
   sleep,
   signal: stopFirstAdmin.signal,
+});
+
+stopPruning = startEventPruning({
+  db: connection.db,
+  clock: systemClock,
+  schedule: (run, intervalMs) => {
+    const timer = setInterval(run, intervalMs).unref();
+    return () => clearInterval(timer);
+  },
+  log: app.log,
 });

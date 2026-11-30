@@ -2,6 +2,7 @@ import type { Clock, Decision } from "@toki/shared";
 import type { Db, DbClient } from "../../db/client.js";
 import type { RecordChange } from "./changes.js";
 import type { getConversationFacts } from "./facts.js";
+import type { ListLastMessageTimes } from "./summaries.js";
 
 // What the channel code needs to know about a person. The `members` module
 // builds it; this module never imports `members` (TOKI-029 R18).
@@ -41,6 +42,11 @@ export type DirectDeps = Pick<ChannelDeps, "clock" | "getAccountsByIds"> & {
   // The database, not a transaction: the request opens its own transaction
   // and sets its isolation level, which a nested one cannot (R22).
   db: Db;
+  // The time of the newest message of the conversation that is answered
+  // (TOKI-037 R19).
+  listLastMessageTimes: ListLastMessageTimes;
+  // Records the making of a group (TOKI-038 R20); nothing without it.
+  recordChange?: RecordChange;
   canCreateDirectConversation?: (person: {
     id: string;
     role: string;

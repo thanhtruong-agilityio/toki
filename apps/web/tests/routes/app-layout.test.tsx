@@ -87,17 +87,73 @@ describe("the layout route in English (R30, R31)", () => {
     await waitFor(() => expect(router.state.location.pathname).toBe("/c/gen"));
   });
 
-  test("one Home link, current, then Preferences, and no role-only item", async () => {
+  // TOKI-147 R1 to R3, R10: the rail's rows; jsdom applies no CSS, so the bottom bar's tab is in
+  // the tree too.
+  test("the rail's rows for a Member: Home works, the rest is disabled", async () => {
     await mount("en");
-    // The sidebar's item and the bottom bar's tab: one link each (jsdom
-    // applies no CSS, so both are in the tree).
     const nav = screen.getByRole("navigation");
-    const links = [...nav.querySelectorAll<HTMLElement>("a.ni")];
-    expect(links.map((a) => a.textContent)).toEqual(["Home", "Preferences"]);
-    expect(links[0]).toHaveAttribute("aria-current", "page");
-    expect(links[0]).toHaveAttribute("href", "/");
+    const rail = [...nav.querySelectorAll<HTMLElement>(".nav-items .ni")];
+    expect(rail.map((item) => item.textContent)).toEqual([
+      "Home",
+      "DMs",
+      "Activity",
+      "Files",
+      "Later",
+      "Tasks",
+      "Calendar",
+      "More",
+    ]);
+    expect(rail[0]).toHaveAttribute("aria-current", "page");
+    expect(rail[0]).toHaveAttribute("href", "/");
+    expect(rail[0]).not.toHaveAttribute("aria-disabled");
+    for (const item of rail.slice(1)) {
+      expect(item.tagName, item.textContent!).toBe("BUTTON");
+      expect(item).toHaveAttribute("aria-disabled", "true");
+    }
     expect(nav.querySelectorAll("a.nt")).toHaveLength(1);
-    expect(document.querySelector('a.ni[data-id="admin"]')).toBeNull();
+    expect(nav.querySelector('[data-id="admin"]')).toBeNull();
+    expect(nav.querySelector('[data-id="preferences"]')).toBeNull();
+  });
+
+  test.each(["files", "dms", "more"])(
+    "a press on %s changes neither the address nor the page (TOKI-147 R2)",
+    async (id) => {
+      const router = await mount("en", "/prefs");
+      const spy = vi.spyOn(router, "navigate");
+      await userEvent.click(
+        document.querySelector<HTMLElement>(`.ni[data-id="${id}"]`)!,
+      );
+      expect(spy).not.toHaveBeenCalled();
+      expect(router.state.location.pathname).toBe("/prefs");
+    },
+  );
+
+  test("/prefs still opens the Preferences page (TOKI-147 R10)", async () => {
+    await mount("en", "/prefs");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Preferences" }),
+    ).toBeInTheDocument();
+    expect(screen.getByTestId("shell")).toHaveAttribute(
+      "data-section",
+      "preferences",
+    );
+  });
+
+  test("the card's avatar says Active (TOKI-147 R5)", async () => {
+    await mount("en");
+    const card = document.querySelector<HTMLElement>("button.ucard")!;
+    const dot = card.querySelector(".pd")!;
+    expect(dot).toHaveAttribute("aria-label", "Active");
+    expect(dot.className).toBe("pd");
+  });
+
+  test("the rail ends with the New message and light or dark buttons (TOKI-147 R4)", async () => {
+    await mount("en");
+    expect(
+      [...document.querySelectorAll(".nav-foot button")].map((b) =>
+        b.getAttribute("aria-label"),
+      ),
+    ).toEqual(["New message", "Switch to dark"]);
   });
 
   test("gives the shell the conversation list, the workspace and no panel (R24), and the card of the signed-in person (TOKI-099 R1)", async () => {
@@ -121,7 +177,6 @@ describe("the layout route in English (R30, R31)", () => {
       screen.getByRole("navigation").querySelector("a.ni")!,
     );
     expect(spy).toHaveBeenCalledWith({ to: "/" });
-    vi.unstubAllGlobals();
   });
 });
 
@@ -138,10 +193,9 @@ describe("the layout route in Vietnamese (R31)", () => {
 });
 
 describe("the layout route for a Member and for an Admin (R36)", () => {
+  // The rail takes Home and Admin from the list it is given; its other rows are fixed (TOKI-147 R1).
   const rows: SectionRow[] = [
     row("home"),
-    row("activity"),
-    row("people"),
     { ...row("admin"), roles: ["admin"] },
   ];
   function row(id: string): SectionRow {
@@ -171,26 +225,25 @@ describe("the layout route for a Member and for an Admin (R36)", () => {
     });
     await screen.findByTestId("shell");
   }
-  const ids = () =>
+  const links = () =>
     [...document.querySelectorAll<HTMLElement>("a.ni")].map(
       (a) => a.dataset.id,
     );
 
   test("a Member sees no Admin item", async () => {
     await mountWith("member");
-    expect(ids()).toEqual(["home", "activity", "people"]);
-    expect(document.querySelector('a.ni[data-id="admin"]')).toBeNull();
+    expect(links()).toEqual(["home"]);
+    expect(document.querySelector('[data-id="admin"]')).toBeNull();
   });
 
   test("an Admin sees the Admin item", async () => {
     await mountWith("admin");
-    expect(ids()).toEqual(["home", "activity", "people", "admin"]);
-    expect(document.querySelector('a.ni[data-id="admin"]')).not.toBeNull();
+    expect(links()).toEqual(["home", "admin"]);
   });
 
   test("with no known role the rows with a role are not drawn", async () => {
     await mountWith(undefined);
-    expect(ids()).toEqual(["home", "activity", "people"]);
+    expect(links()).toEqual(["home"]);
   });
 });
 
@@ -201,15 +254,24 @@ describe("the role of the shell comes from the session (TOKI-025 R2)", () => {
     const links = [
       ...screen.getByRole("navigation").querySelectorAll<HTMLElement>("a.ni"),
     ];
-    expect(links.map((a) => a.textContent)).toEqual([
-      "Home",
-      "Admin",
-      "Preferences",
-    ]);
+    expect(links.map((a) => a.textContent)).toEqual(["Home", "Admin"]);
     expect(document.querySelector('a.ni[data-id="admin"]')).toHaveAttribute(
       "href",
       "/admin",
     );
+  });
+
+  // TOKI-147 R3.
+  test("on the Admin page the Admin item is the current one", async () => {
+    markSignedIn({ ...user, role: "admin" });
+    await mount("en", "/admin");
+    expect(document.querySelector('a.ni[data-id="admin"]')).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(
+      document.querySelectorAll('.nav-items [aria-current="page"]'),
+    ).toHaveLength(1);
   });
 
   test("a signed-in Member does not", async () => {

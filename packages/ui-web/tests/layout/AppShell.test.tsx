@@ -20,7 +20,8 @@ const sections: NavSection[] = [
     icon: "settings",
     label: "P",
     href: "/prefs",
-    calmHidden: true,
+    // A field the type no longer has (TOKI-145 R5): the item writes no attribute for it.
+    ...{ calmHidden: true },
   },
 ];
 // Records whether React's handler cancelled the click, then cancels it so that
@@ -189,8 +190,7 @@ describe("AppShell navigation (R5, R7)", () => {
     }
     expect(items[0]).toHaveAttribute("aria-current", "page");
     expect(items[1]).not.toHaveAttribute("aria-current");
-    expect(items[3]).toHaveAttribute("data-calm-hidden");
-    expect(items[2]).not.toHaveAttribute("data-calm-hidden");
+    for (const a of items) expect(a).not.toHaveAttribute("data-calm-hidden");
   });
 
   test("badge: mute for home, default for others, label from badgeLabel", () => {
@@ -445,5 +445,62 @@ describe("AppShell pieces (R9, R34)", () => {
     );
     const root = screen.getByTestId("shell");
     expect(root).toHaveAttribute("data-section", "home");
+  });
+});
+
+// TOKI-147 R2 and R4: a section with no screen, and the buttons at the foot of the rail.
+describe("a disabled section (TOKI-147 R2)", () => {
+  const disabled: NavSection[] = [
+    { id: "files", icon: "folder", label: "Files", href: "", disabled: true },
+  ];
+
+  test("is a button with aria-disabled that calls nothing by click or Enter", async () => {
+    const onNavigate = vi.fn();
+    render(
+      <AppShell {...base} sections={disabled} onNavigate={onNavigate}>
+        body
+      </AppShell>,
+    );
+    const item = screen.getByRole("button", { name: "Files" });
+    expect(item).toHaveClass("ni");
+    expect(item).toHaveAttribute("type", "button");
+    expect(item).toHaveAttribute("data-id", "files");
+    expect(item).toHaveAttribute("aria-disabled", "true");
+    expect(item).not.toHaveAttribute("href");
+    expect(item).not.toHaveAttribute("aria-current");
+    await userEvent.click(item);
+    item.focus();
+    expect(item).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(onNavigate).not.toHaveBeenCalled();
+  });
+
+  test("is not marked current even when it is the current section", () => {
+    render(
+      <AppShell {...base} sections={disabled} currentSection="files">
+        body
+      </AppShell>,
+    );
+    expect(screen.getByRole("button", { name: "Files" })).not.toHaveAttribute(
+      "aria-current",
+    );
+  });
+});
+
+describe("navFooter (TOKI-147 R4)", () => {
+  test("is drawn in the rail after the rows", () => {
+    const { container } = render(
+      <AppShell {...base} navFooter={<button type="button">foot</button>}>
+        body
+      </AppShell>,
+    );
+    expect(
+      container.querySelector("nav .nav-items + .nav-foot > button"),
+    ).toHaveTextContent("foot");
+  });
+
+  test("with none the shell draws no foot", () => {
+    const { container } = render(<AppShell {...base}>body</AppShell>);
+    expect(container.querySelector(".nav-foot")).toBeNull();
   });
 });

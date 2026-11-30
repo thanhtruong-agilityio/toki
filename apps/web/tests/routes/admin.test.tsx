@@ -10,7 +10,7 @@ import { setPlatform } from "@toki/platform";
 import { createWebPlatform } from "@toki/platform/web";
 import { I18nProvider } from "@toki/i18n/react";
 import type { Language } from "@toki/i18n";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { setAuthServices } from "../../src/auth/services";
 import { clock } from "../../src/clock";
 import { timers } from "../../src/client";
@@ -38,10 +38,6 @@ beforeEach(() => {
     clock,
     timers,
   });
-});
-
-afterEach(() => {
-  vi.unstubAllGlobals();
 });
 
 async function mount(role: "admin" | "member", language: Language = "en") {

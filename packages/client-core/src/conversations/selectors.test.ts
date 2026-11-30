@@ -24,6 +24,68 @@ describe("the list (R21)", () => {
     expect(list.isEmpty).toBe(false);
   });
 
+  // The two direct entries of the fixture are the dm "Dee" (21) and the group
+  // "Alex Phạm, Thu Hoàng" (22); 30 and 31 are added here.
+  const directWith = async (times: Record<number, string | null>) => {
+    const { store } = await loaded((b) => {
+      const group = b.conversations.find((c) => c.id === id(22))!;
+      for (const n of [30, 31]) {
+        b.conversations.push({
+          ...group,
+          id: id(n),
+          memberIds: [id(1), id(n === 30 ? 2 : 3), id(4)],
+        } as typeof group);
+      }
+      for (const entry of b.conversations) {
+        const n = Number(entry.id.slice(-2));
+        if (entry.kind !== "channel" && n in times) {
+          entry.lastMessageAt = times[n]!;
+        }
+      }
+    });
+    return ids(store.getList().direct);
+  };
+
+  it("R21: orders direct messages and groups by their latest message, newest first", async () => {
+    expect(
+      await directWith({
+        21: "2026-01-05T08:00:00.000Z",
+        22: "2026-01-05T07:00:00.000Z",
+        30: "2026-01-06T08:00:00.000Z",
+        31: "2026-01-04T08:00:00.000Z",
+      }),
+    ).toEqual([id(30), id(21), id(22), id(31)]);
+  });
+
+  it("R21: puts a conversation with no message after the others, by name among them", async () => {
+    // By name: 30 "Alex Phạm, Dee" before 22 "Alex Phạm, Thu Hoàng" before 21 "Dee".
+    expect(await directWith({ 31: "2020-01-01T00:00:00.000Z" })).toEqual([
+      id(31),
+      id(30),
+      id(22),
+      id(21),
+    ]);
+  });
+
+  it("R21: orders two conversations of one time by name", async () => {
+    const at = "2026-01-05T08:00:00.000Z";
+    expect(await directWith({ 21: at, 22: at, 30: at, 31: at })).toEqual(
+      await directWith({}),
+    );
+  });
+
+  it("R21: keeps the channels and the starred group in name order", async () => {
+    const { store } = await loaded((b) => {
+      for (const entry of b.conversations) {
+        if (entry.kind !== "channel") {
+          entry.lastMessageAt = "2026-01-05T08:00:00.000Z";
+        }
+      }
+    });
+    expect(ids(store.getList().starred)).toEqual([id(20), id(11)]);
+    expect(ids(store.getList().channels)).toEqual([id(10), id(12)]);
+  });
+
   it("a starred dm is in starred and not in direct", async () => {
     const { store } = await loaded();
     const list = store.getList();
@@ -266,6 +328,7 @@ describe("lookups (R23)", () => {
         isMuted: false,
         isStarred: false,
         memberIds: Array.from({ length: 8 }, (_, i) => id(100 + i)),
+        lastMessageAt: null,
       });
     });
     expect(store.getMemberCount(id(30))).toBe(8);

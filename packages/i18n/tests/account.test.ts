@@ -71,6 +71,21 @@ const tableB: Array<[string, string, string]> = [
     "Sign out all other devices?",
     "Đăng xuất tất cả thiết bị khác?",
   ],
+  // The keys of TOKI-147 R6 and R5: the menu's Settings entry, its two groups and the presence.
+  ["account.entry.settings", "Settings", "Cài đặt"],
+  ["account.presenceActive", "Active", "Đang hoạt động"],
+  ["account.focus.heading", "Focus time", "Thời gian tập trung"],
+  ["account.focus.m25", "25 minutes", "25 phút"],
+  ["account.focus.m50", "50 minutes", "50 phút"],
+  ["account.focus.h1", "1 hour", "1 giờ"],
+  ["account.focus.h2", "2 hours", "2 giờ"],
+  ["account.focus.until", "Until…", "Đến…"],
+  ["account.pause.heading", "Pause notifications", "Tạm dừng thông báo"],
+  ["account.pause.m30", "30 minutes", "30 phút"],
+  ["account.pause.h1", "1 hour", "1 giờ"],
+  ["account.pause.h2", "2 hours", "2 giờ"],
+  ["account.pause.tomorrow", "Until tomorrow", "Đến ngày mai"],
+  ["account.pause.custom", "Custom…", "Tùy chỉnh…"],
 ];
 const plural = [
   "account.devices.confirmAll.description",
@@ -97,9 +112,9 @@ const enT = createTranslator("en") as unknown as T;
 const viT = createTranslator("vi") as unknown as T;
 
 describe("account catalogue (TOKI-099 R22)", () => {
-  it("holds exactly the 31 keys of Table B in both languages", () => {
+  it("holds exactly the 31 keys of Table B and the 14 of TOKI-147 in both languages", () => {
     const keys = [...tableB.map(([key]) => key), ...plural].sort();
-    expect(keys).toHaveLength(31);
+    expect(keys).toHaveLength(45);
     expect(
       flatten((en as Record<string, unknown>).account, "account").sort(),
     ).toEqual(keys);

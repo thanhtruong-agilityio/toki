@@ -724,6 +724,36 @@ describe("position (R23)", () => {
   });
 });
 
+describe("a Menu beside its anchor (TOKI-147 R6)", () => {
+  test("beside puts the Menu to the right of the anchor with its foot on the anchor's", () => {
+    const anchor = createRef<HTMLButtonElement>();
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
+        if (this.getAttribute("role") === "menu")
+          return { width: 200, height: 100 } as DOMRect;
+        return { left: 10, top: 700, right: 60, bottom: 750 } as DOMRect;
+      },
+    );
+    Object.defineProperty(window, "innerWidth", {
+      value: 1000,
+      configurable: true,
+    });
+    Object.defineProperty(window, "innerHeight", {
+      value: 800,
+      configurable: true,
+    });
+    render(
+      <>
+        <button ref={anchor}>a</button>
+        <Menu open anchorRef={anchor} onClose={noop} beside aria-label="m" />
+      </>,
+    );
+    expect(menu().style.left).toBe("72px");
+    expect(menu().style.top).toBe("650px");
+    expect(menu()).not.toHaveAttribute("beside");
+  });
+});
+
 describe("useMenuTrigger (R24)", () => {
   test("the trigger props, and the way to open", async () => {
     const user = userEvent.setup();
@@ -1054,6 +1084,47 @@ describe("Menu types (R32)", () => {
   });
 });
 
+describe("a set of choices (menuitemradio, TOKI-149)", () => {
+  function Choices({ value }: { value: string }) {
+    const trigger = useMenuTrigger<HTMLButtonElement>();
+    return (
+      <>
+        <button {...trigger.triggerProps} type="button">
+          Open
+        </button>
+        <Menu {...trigger.menuProps} aria-label="Filter">
+          <MenuItem checked={value === "all"}>All</MenuItem>
+          <MenuItem checked={value === "unread"}>Unread</MenuItem>
+        </Menu>
+      </>
+    );
+  }
+  const radio = (name: string) => screen.getByRole("menuitemradio", { name });
+
+  test("checked gives menuitemradio and aria-checked; only the checked one draws the mark", async () => {
+    render(<Choices value="unread" />);
+    await userEvent.click(screen.getByRole("button", { name: "Open" }));
+    expect(radio("All")).toHaveAttribute("aria-checked", "false");
+    expect(radio("Unread")).toHaveAttribute("aria-checked", "true");
+    expect(radio("All").querySelector(".mck")).toBeNull();
+    expect(radio("Unread").lastElementChild).toHaveClass("mck");
+    expect(screen.queryByRole("menuitem")).toBeNull();
+  });
+
+  test("focus, arrows, the mouse-down guard and a choice work as for plain items", async () => {
+    render(<Choices value="all" />);
+    const open = screen.getByRole("button", { name: "Open" });
+    await userEvent.click(open);
+    expect(focused()).toBe(radio("All"));
+    await userEvent.keyboard("{ArrowDown}");
+    expect(focused()).toBe(radio("Unread"));
+    expect(fireEvent.mouseDown(radio("Unread"))).toBe(true);
+    await userEvent.keyboard("{Enter}");
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(focused()).toBe(open);
+  });
+});
+
 describe("Menu.css (R25, Table C, Table D)", () => {
   test("holds exactly the rules of the tables", () => {
     expectCssTable(
@@ -1073,6 +1144,7 @@ describe("Menu.css (R25, Table C, Table D)", () => {
           "background:var(--hover); outline-offset:-2px",
         ],
         [".menu button.dng", "color:var(--danger)"],
+        [".menu button .mck", "margin-left:auto"],
         [
           '.menu button[aria-disabled="true"]',
           "opacity:.5; cursor:not-allowed",

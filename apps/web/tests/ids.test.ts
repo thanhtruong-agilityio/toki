@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 import { newId } from "../src/ids";
 
 // Files of apps/web/src that may touch a random source. A later ticket that needs `crypto` for
@@ -9,10 +9,6 @@ const ALLOWED_FILES = ["ids.ts"];
 
 const PATTERN =
   /^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
-
-afterEach(() => {
-  vi.unstubAllGlobals();
-});
 
 function sourceFiles(dir: string): string[] {
   return readdirSync(dir).flatMap((name) => {

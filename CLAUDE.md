@@ -83,6 +83,7 @@ The root `pnpm` scripts, run from the repository root under Node 22 (`.nvmrc`) w
 | `pnpm dev:up`, `pnpm dev:down` | Start or stop Postgres, MinIO and Mailpit (needs Docker and a root `.env`) |
 | `pnpm dev:reset`, `pnpm dev:reset:db`, `pnpm dev:reset:files`, `pnpm dev:reset:mail` | Wipe development data, all stores or one |
 | `pnpm db:generate`, `pnpm db:migrate` | Create a migration from the table definitions; apply every pending migration |
+| `pnpm backfill:join-lines` | Write the "joined" line of each person who joined #general before the server wrote it; run once after that build is deployed, a second run adds nothing. Needs `DATABASE_URL`; exit 0 done, 1 a bad configuration or failure, 2 wrong call |
 
 ## Commands
 

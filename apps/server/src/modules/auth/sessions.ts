@@ -230,6 +230,47 @@ export async function checkSession(
   };
 }
 
+// ---- the recheck of an open connection (TOKI-038 R23) ----
+
+export type InvalidSessionReason = "session_ended" | "account_deactivated";
+
+// Which of these sessions no longer hold: of a deactivated account, ended, idle
+// for the days of TOKI-022 R25, or gone. One statement whatever the number, and
+// it renews nothing. A deactivation ends the sessions of the account in its own
+// transaction (TOKI-024), so the reason on the row names it and this module
+// reads no account.
+export async function listInvalidSessionIds(
+  client: DbClient,
+  sessionIds: readonly string[],
+  now: Date,
+): Promise<Map<string, InvalidSessionReason>> {
+  const out = new Map<string, InvalidSessionReason>();
+  if (sessionIds.length === 0) return out;
+  const rows = await client
+    .select({
+      id: sessions.id,
+      endedAt: sessions.endedAt,
+      endedReason: sessions.endedReason,
+      lastUsedAt: sessions.lastUsedAt,
+    })
+    .from(sessions)
+    .where(inArray(sessions.id, [...sessionIds]));
+  const found = new Map(rows.map((row) => [row.id, row]));
+  for (const id of sessionIds) {
+    const row = found.get(id);
+    if (row?.endedReason === "deactivated") {
+      out.set(id, "account_deactivated");
+    } else if (
+      !row ||
+      row.endedAt ||
+      now.getTime() - row.lastUsedAt.getTime() > IDLE_MS
+    ) {
+      out.set(id, "session_ended");
+    }
+  }
+  return out;
+}
+
 // ---- last use (TOKI-024 R25) ----
 
 // The latest `last_used_at` among the sessions of each person, ended or not,

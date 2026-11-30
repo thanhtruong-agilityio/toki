@@ -94,3 +94,45 @@ describe("computeMenuPosition (R23)", () => {
     expect(at(689)).toBe(496);
   });
 });
+
+// TOKI-147 R6: the account menu opens beside the rail, its foot on the foot of the avatar.
+describe("computeMenuPosition beside the anchor (TOKI-147 R6)", () => {
+  const rail = (bottom: number) => ({
+    left: 10,
+    top: bottom - 48,
+    right: 58,
+    bottom,
+  });
+  const at = (bottom: number, height: number, viewportHeight: number) =>
+    computeMenuPosition({
+      anchor: rail(bottom),
+      menu: { width: 220, height },
+      viewport: { width: 1100, height: viewportHeight },
+      align: "start",
+      beside: true,
+    });
+
+  test("12 px right of the anchor, the foot on the anchor's foot", () => {
+    expect(at(788, 400, 800)).toEqual({ left: 70, top: 388 });
+  });
+
+  test("a menu that would leave the top starts 8 px from it", () => {
+    expect(at(408, 404, 420)).toEqual({ left: 70, top: 8 });
+  });
+
+  test("a foot below the window is pulled 8 px inside", () => {
+    expect(at(808, 400, 800).top).toBe(392);
+  });
+
+  test("a menu that does not fit to the right stays 8 px inside the window", () => {
+    expect(
+      computeMenuPosition({
+        anchor: rail(500),
+        menu: { width: 220, height: 100 },
+        viewport: { width: 250, height: 800 },
+        align: "start",
+        beside: true,
+      }).left,
+    ).toBe(22);
+  });
+});

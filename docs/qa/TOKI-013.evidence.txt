@@ -1,0 +1,239 @@
+# Evidence for docs/qa/TOKI-013.md
+Version: 845725a. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=845725a QA_CACHE=<folder> bash docs/qa/TOKI-013.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1A 4 0 0 1
+T1B 4 4 4 0
+T1C 0 4
+T2A 15 0
+T2B 0 1 0
+T2C 16 0
+T3A 12 0 0 1 1
+T3B 4 83 0 0 32 1 1
+T3C 5 1
+T4A 5 0
+T4B 6 6
+T4C 6 6
+T4D 8 8
+T4E 0 14 1
+T4F 0 3
+T5A 12 0 1
+T5B 0
+T5C 0
+T5D 0 1
+T5E 1
+T5F 0 1
+T5G 0 367 0 21
+T6A 1 1 1 1 1 1 1
+T6B 1 1
+T6C 3 3
+T6D 0 4
+T6E 1 1 1 1
+T6F 1
+T7A 5 1
+T7B 1 1 1
+T7C 1
+T7D 3 0 1
+T7E 3 1
+T8A 5
+T8B 5 1 1
+T9 14 0 1
+T9M manual row (Blocked): the QA compares the avatar with the prototype by eye and pastes the result
+T10A 1 1 1 2
+T10B 1 1 1 1 1 1 1
+T10C 0 0 1
+T10D 3 0 3 0 3 0 1
+T10E 1 1
+T11 1 3 0 0
+T12A 3
+T12B 0 1
+T13 8 0 2 0 1 0 1
+T13M manual row (Blocked): the QA compares the presence dot with the prototype by eye and pastes the result
+T14A 1 1 1
+T14B 1 1 1
+T14C 1 1
+T15A 1 1 1 1 1 1
+T15B 1 1 1
+T15C 1 1
+T15D 0 3
+T15E 3 1 1
+T16 9 0 7 0 2 0 2 0 1
+T16M manual row (Blocked): the QA compares the empty state with the prototype by eye and pastes the result
+T17A 6 6
+T17B 6 6 6
+T17C 6 6
+T18A 1 0
+T18B 0 2
+T18C 1
+T18D 1 1
+T19A 1 1 1 1
+T19B 1 1 1
+T19C 1 0
+T19D 0 3
+T19M manual row (Blocked): the QA checks a toast announced once with VoiceOver and NVDA and pastes the result
+T20A 11 0 3 0 1 0 2 0 1
+T20C 29 0 1
+T20D 1 1 2
+T20M manual row (Blocked): the QA compares the toast with the prototype by eye and pastes the result
+T21A 2 0
+T21B 10 0 1
+T22A 2 0
+T22B 1 0
+T22C 1 0
+T23A 1 0 1
+T23B 1 0 1
+T23C 1 0
+T23D 4 0
+T23E 1 0
+T24 1 0 1
+T25A 1 0
+T25B 2 0 2
+T25C 1 0
+T26 1 0 1
+T27 10 10 9 0 5
+T28A 2 0 1
+T28B 1 0 1
+T28C 1 0 1
+T28D 1 0 1
+T28E 1 0 1
+T28F 1 0
+T29A 10 10 0 10
+T29B 10 9 0 10
+T29C 10 10 0
+T30A 6 3 1 1
+T30B 6 2 2 3 3
+T30C 1 1
+T30D 1 1 1
+T30E 4 1 12
+T30F 13 0 5 0
+T31A 4 4 4 0 2
+T31B 5 0
+T31C 1 0
+T32 1 0 1 1 1
+T33 1 0 3 0 1
+T34A 5 0
+T34B 1 0 1
+T34M manual row (Blocked): the QA checks the toasts above the keyboard on a phone or an emulator and pastes the result
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1A 4 0 0 1
+T1B 4 4 4 0
+T1C 0 4
+T2A 15 0
+T2B 0 1 0
+T2C 16 0
+T3A 12 0 0 1 1
+T3B 4 83 0 0 32 1 1
+T3C 5 1
+T4A 5 0
+T4B 6 6
+T4C 6 6
+T4D 8 8
+T4E 0 14 1
+T4F 0 3
+T5A 12 0 1
+T5B 0
+T5C 0
+T5D 0 1
+T5E 1
+T5F 0 1
+T5G 0 367 0 21
+T6A 1 1 1 1 1 1 1
+T6B 1 1
+T6C 3 3
+T6D 0 4
+T6E 1 1 1 1
+T6F 1
+T7A 5 1
+T7B 1 1 1
+T7C 1
+T7D 3 0 1
+T7E 3 1
+T8A 5
+T8B 5 1 1
+T9 14 0 1
+T9M manual row (Blocked): the QA compares the avatar with the prototype by eye and pastes the result
+T10A 1 1 1 2
+T10B 1 1 1 1 1 1 1
+T10C 0 0 1
+T10D 3 0 3 0 3 0 1
+T10E 1 1
+T11 1 3 0 0
+T12A 3
+T12B 0 1
+T13 8 0 2 0 1 0 1
+T13M manual row (Blocked): the QA compares the presence dot with the prototype by eye and pastes the result
+T14A 1 1 1
+T14B 1 1 1
+T14C 1 1
+T15A 1 1 1 1 1 1
+T15B 1 1 1
+T15C 1 1
+T15D 0 3
+T15E 3 1 1
+T16 9 0 7 0 2 0 2 0 1
+T16M manual row (Blocked): the QA compares the empty state with the prototype by eye and pastes the result
+T17A 6 6
+T17B 6 6 6
+T17C 6 6
+T18A 1 0
+T18B 0 2
+T18C 1
+T18D 1 1
+T19A 1 1 1 1
+T19B 1 1 1
+T19C 1 0
+T19D 0 3
+T19M manual row (Blocked): the QA checks a toast announced once with VoiceOver and NVDA and pastes the result
+T20A 11 0 3 0 1 0 2 0 1
+T20C 29 0 1
+T20D 1 1 2
+T20M manual row (Blocked): the QA compares the toast with the prototype by eye and pastes the result
+T21A 2 0
+T21B 10 0 1
+T22A 2 0
+T22B 1 0
+T22C 1 0
+T23A 1 0 1
+T23B 1 0 1
+T23C 1 0
+T23D 4 0
+T23E 1 0
+T24 1 0 1
+T25A 1 0
+T25B 2 0 2
+T25C 1 0
+T26 1 0 1
+T27 10 10 9 0 5
+T28A 2 0 1
+T28B 1 0 1
+T28C 1 0 1
+T28D 1 0 1
+T28E 1 0 1
+T28F 1 0
+T29A 10 10 0 10
+T29B 10 9 0 10
+T29C 10 10 0
+T30A 6 3 1 1
+T30B 6 2 2 3 3
+T30C 1 1
+T30D 1 1 1
+T30E 4 1 12
+T30F 13 0 5 0
+T31A 4 4 4 0 2
+T31B 5 0
+T31C 1 0
+T32 1 0 1 1 1
+T33 1 0 3 0 1
+T34A 5 0
+T34B 1 0 1
+T34M manual row (Blocked): the QA checks the toasts above the keyboard on a phone or an emulator and pastes the result
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 845725a..github/main -- apps/web packages/ui-web: 187
+git diff --shortstat 845725a github/main -- apps/web packages/ui-web: 467 files changed, 55880 insertions(+), 311 deletions(-)

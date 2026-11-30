@@ -1,7 +1,24 @@
 export const account = {
   menu: { label: "Your account menu" },
   signingOut: "Signing out…",
-  entry: { signOut: "Sign out" },
+  entry: { settings: "Settings", signOut: "Sign out" },
+  presenceActive: "Active",
+  focus: {
+    heading: "Focus time",
+    m25: "25 minutes",
+    m50: "50 minutes",
+    h1: "1 hour",
+    h2: "2 hours",
+    until: "Until…",
+  },
+  pause: {
+    heading: "Pause notifications",
+    m30: "30 minutes",
+    h1: "1 hour",
+    h2: "2 hours",
+    tomorrow: "Until tomorrow",
+    custom: "Custom…",
+  },
   devices: {
     title: "Signed-in devices",
     thisDevice: "This device",

@@ -4,7 +4,6 @@ import { afterEach, describe, expect, test, vi } from "vitest";
 // fake calls cannot see (TOKI-032 R25): the hook reports a 401 as it arrives,
 // before `readSessionOnOpen` looks at the result.
 afterEach(() => {
-  vi.unstubAllGlobals();
   vi.resetModules();
 });
 

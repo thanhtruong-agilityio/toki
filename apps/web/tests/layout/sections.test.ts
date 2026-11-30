@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest";
 import { createTranslator } from "@toki/i18n";
 import {
   currentSectionId,
+  railSections,
   sections,
   visibleSections,
 } from "../../src/layout/sections";
@@ -40,7 +41,6 @@ describe("the section list (R10, R30)", () => {
     expect(admin.roles).toEqual(["admin"]);
     expect(admin.more).toBe(true);
     expect(admin.tab).toBeUndefined();
-    expect(admin.calmHidden).toBeUndefined();
     expect(admin.match("/admin")).toBe(true);
     expect(admin.match("/admin/anything")).toBe(true);
     expect(admin.match("/administrator")).toBe(false);
@@ -78,7 +78,8 @@ describe("the section list (R10, R30)", () => {
     expect(row.icon).toBe("settings");
     expect(row.labelKey).toBe("nav.preferences");
     expect(row.to).toBe("/prefs");
-    expect(row.calmHidden).toBe(true);
+    // TOKI-145 R5: Calm shows the row on its rail, so no row says it is hidden.
+    expect(row).not.toHaveProperty("calmHidden");
     expect(row.more).toBe(true);
     expect(row.roles).toBeUndefined();
     expect(row.match("/prefs")).toBe(true);
@@ -143,5 +144,99 @@ describe("currentSectionId (R30)", () => {
     for (const p of ["/", "/c/1", "/c/1/t/2"])
       expect(currentSectionId(sections, p)).toBe("home");
     expect(currentSectionId(sections, "/nowhere")).toBeUndefined();
+  });
+});
+
+describe("railSections (TOKI-147 R1 to R3)", () => {
+  const rows = (role?: "member" | "admin", narrow = false) =>
+    railSections(visibleSections(role), narrow);
+  const ids = (role?: "member" | "admin") => rows(role).map((row) => row.id);
+  const BEFORE_ADMIN = [
+    "home",
+    "dms",
+    "activity",
+    "files",
+    "later",
+    "tasks",
+    "calendar",
+  ];
+
+  test("a Member: Home, the sections with no screen, More", () => {
+    expect(ids("member")).toEqual([...BEFORE_ADMIN, "more"]);
+  });
+
+  test("an Admin: Admin before More", () => {
+    expect(ids("admin")).toEqual([...BEFORE_ADMIN, "admin", "more"]);
+  });
+
+  test("with no known role there is no Admin", () => {
+    expect(ids(undefined)).toEqual([...BEFORE_ADMIN, "more"]);
+  });
+
+  test("Preferences is not on the rail (R10)", () => {
+    expect(ids("admin")).not.toContain("preferences");
+  });
+
+  test.each(["member", "admin"] as const)(
+    "for a %s only Home and Admin work, and More is disabled",
+    (role) => {
+      expect(
+        rows(role)
+          .filter((row) => !row.disabled)
+          .map((row) => row.id),
+      ).toEqual(role === "admin" ? ["home", "admin"] : ["home"]);
+      expect(rows(role).at(-1)).toMatchObject({ id: "more", disabled: true });
+    },
+  );
+
+  test("the icons of R14", () => {
+    expect(rows("admin").map((row) => row.icon)).toEqual([
+      "house",
+      "chats",
+      "bell",
+      "folder",
+      "bookmark",
+      "tasks",
+      "calendar",
+      "shield",
+      "more",
+    ]);
+  });
+
+  test("Home keeps its drawing in the bottom bar of a narrow window (R11)", () => {
+    expect(rows("member", true)[0]).toMatchObject({
+      id: "home",
+      icon: "home",
+      tab: true,
+    });
+  });
+
+  test("no row but Home is in the bottom bar (R11)", () => {
+    expect(
+      rows("admin", true)
+        .filter((row) => row.tab)
+        .map((row) => row.id),
+    ).toEqual(["home"]);
+  });
+
+  test("a disabled row leads nowhere; Admin leads to its page", () => {
+    for (const row of rows("admin").filter((r) => r.disabled))
+      expect(row.to, row.id).toBe("");
+    expect(rows("admin").find((r) => r.id === "admin")!.to).toBe("/admin");
+  });
+
+  test("every label is a message of the catalog, in the order of R1", () => {
+    const t = createTranslator("en");
+    expect(rows("admin").map((row) => t(row.labelKey))).toEqual([
+      "Home",
+      "DMs",
+      "Activity",
+      "Files",
+      "Later",
+      "Tasks",
+      "Calendar",
+      "Admin",
+      "More",
+    ]);
   });
 });

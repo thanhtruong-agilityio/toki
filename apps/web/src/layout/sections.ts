@@ -17,7 +17,6 @@ export type SectionRow = {
   roles?: Role[];
   tab?: boolean;
   more?: boolean;
-  calmHidden?: boolean;
 };
 
 export const sections: SectionRow[] = [
@@ -43,16 +42,15 @@ export const sections: SectionRow[] = [
     roles: ["admin"],
     more: true,
   },
-  // Preferences (TOKI-099 R21). Calm hides it and reaches it through the account menu; the Focus
-  // rail and the More sheet show it. Rows that come later (people, admin) are inserted above this
-  // one: the prototype's order is home, people, admin, preferences (line 1199).
+  // Preferences (TOKI-099 R21): the rail, the More sheet and the account menu reach it. Rows that
+  // come later (people, admin) are inserted above this one: the prototype's order is home, people,
+  // admin, preferences (line 1199).
   {
     id: "preferences",
     icon: "settings",
     labelKey: "nav.preferences",
     to: "/prefs",
     match: (pathname) => pathname.startsWith("/prefs"),
-    calmHidden: true,
     more: true,
   },
 ];
@@ -67,6 +65,51 @@ export function visibleSections(
   return rows.filter(
     (row) => !row.roles || (role !== undefined && row.roles.includes(role)),
   );
+}
+
+// One row of the rail and of the bottom bar. A disabled row has no screen yet (TOKI-147 R2).
+export type RailRow = {
+  id: string;
+  icon: IconName;
+  labelKey: MessageKey;
+  to: string;
+  disabled?: boolean;
+  tab?: boolean;
+  more?: boolean;
+};
+
+const later = (id: string, icon: IconName, labelKey: MessageKey): RailRow => ({
+  id,
+  icon,
+  labelKey,
+  to: "",
+  disabled: true,
+});
+
+// The rail in its order (TOKI-147 R1 to R3, R10): Home and Admin come from the rows the person sees,
+// the others are fixed and disabled, and Preferences is not on it. A ticket that builds one of the
+// disabled sections takes its fixed row away here and draws the row of `sections`.
+export function railSections(
+  visible: ReadonlyArray<SectionRow>,
+  narrow: boolean,
+): RailRow[] {
+  const built = (id: string) => visible.filter((row) => row.id === id);
+  return [
+    // The rail draws Home as a house (R14); the bottom bar of a narrow window keeps its drawing
+    // (R11).
+    ...built("home").map((row): RailRow => ({
+      ...row,
+      icon: narrow ? row.icon : "house",
+    })),
+    later("dms", "chats", "nav.dms"),
+    later("activity", "bell", "nav.activity"),
+    later("files", "folder", "nav.files"),
+    later("later", "bookmark", "nav.later"),
+    later("tasks", "tasks", "nav.tasks"),
+    later("calendar", "calendar", "nav.calendar"),
+    ...built("admin"),
+    later("more", "more", "nav.more"),
+  ];
 }
 
 // The id of the first row whose `match` is true for the path (R30).
