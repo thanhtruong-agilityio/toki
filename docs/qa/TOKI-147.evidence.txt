@@ -1,0 +1,61 @@
+# Evidence for docs/qa/TOKI-147.md
+Version: cad9884. Run on 2026-11-30 by Claude for the QA, Thanh Truong. Each block is the output of `V=cad9884 bash docs/qa/TOKI-147.checks.sh`, run twice in a row from the worktree of the branch of this record.
+A row line is `<ID> passed failed skipped`. TM-31 adds the lines of the diff of main.tsx; TM-33 is the exit code of i18n:check; TM-37 is exit code, missing references, new differences; TM-38 is 1 when the two hashes are equal; TM-15 and TM-29 give the ticket's tests, then `/` the whole file; TM-29 ends with the lines of the diff of app-shell.spec.ts.
+
+## Run 1
+VERSION cad9884
+VITEST exit 0
+TM-01 11 0 0
+TM-04 2 0 0
+TM-07 3 0 0
+TM-10 7 0 0
+TM-13 1 0 0
+TM-14 47 0 0
+TM-20 8 0 0
+TM-23 5 0 0
+TM-25 68 0 0
+TM-35 69 0 0
+TM-31 2 0 0 0
+TM-33 0
+TM-38 1
+TM-36 4 0 0
+TM-37 0 0 0
+PARITY  141 passed (6.4m) | checked 112 · match 72 · differs 0 · known 40 · no longer a difference 0 · not run 0
+PLAYWRIGHT exit 0
+TM-02 12 0 0
+TM-05 3 0 0
+TM-15 9 0 0 / 26 0 0
+TM-21 6 0 0
+TM-29 3 0 0 / 150 0 0 0
+
+## Run 2
+VERSION cad9884
+VITEST exit 0
+TM-01 11 0 0
+TM-04 2 0 0
+TM-07 3 0 0
+TM-10 7 0 0
+TM-13 1 0 0
+TM-14 47 0 0
+TM-20 8 0 0
+TM-23 5 0 0
+TM-25 68 0 0
+TM-35 69 0 0
+TM-31 2 0 0 0
+TM-33 0
+TM-38 1
+TM-36 4 0 0
+TM-37 0 0 0
+PARITY  141 passed (3.7m) | checked 112 · match 72 · differs 0 · known 40 · no longer a difference 0 · not run 0
+PLAYWRIGHT exit 0
+TM-02 12 0 0
+TM-05 3 0 0
+TM-15 9 0 0 / 26 0 0
+TM-21 6 0 0
+TM-29 3 0 0 / 150 0 0 0
+
+## TM-39 (search at cad9884)
+$ git grep -nE 'PAUSE_LENGTHS|Until tomorrow 08:00' cad9884 -- docs/specs/2026-11-26-preferences-screen-design.md
+cad9884:docs/specs/2026-11-26-preferences-screen-design.md:52:- R12. Pause. The section "Pause notifications" reads `useQuiet()` of TOKI-076 R17 and draws, in this order, one row for each period that 
+cad9884:docs/specs/2026-11-26-preferences-screen-design.md:59:- R17. The zone that other screens read. This ticket builds no date context: the hook `useTimeZone()` and `useDateContext()` of `apps/web/
+Line 52 (R12) holds no TOKI-147 note; the notes of that file are on lines 12, 35, 42 and 132.
