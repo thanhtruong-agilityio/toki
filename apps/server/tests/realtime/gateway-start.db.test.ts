@@ -247,6 +247,39 @@ describe("a handshake that does not end in a connection", () => {
     expect(quiet.state.calls).toBe(1);
   });
 
+  it("R21: registers nothing for a session that ends between its check and the snapshot", async () => {
+    const lan = await h.user();
+    const socket = new FakeSocket();
+    let sessionId = "";
+    const g = h.gateway({
+      listen: silentListen().listen,
+      listConversationIdsOfUser: async () => {
+        for (const listener of h.ended) listener([sessionId], "signed_out");
+        return [];
+      },
+    });
+    const session = h.signIn(lan);
+    sessionId = session.sessionId;
+    await g.accept(socket, session);
+    expect(socket.closed).toEqual({ code: 4401, reason: "signed_out" });
+    expect(socket.sent).toEqual([]);
+    empty(g);
+    // The set is emptied with the last handshake: a later one is not refused.
+    const again = h.gateway({ listen: silentListen().listen });
+    expect((await h.connect(again, lan)).connection).toBeDefined();
+  });
+
+  it("R11: keeps no value of a secret in the registry", async () => {
+    const g = h.gateway({ listen: silentListen().listen });
+    const { connection, headers } = await h.connect(g, await h.user());
+    const fields = Object.entries(connection!).filter(
+      ([name]) => name !== "socket",
+    );
+    expect(JSON.stringify(fields)).not.toContain(
+      headers.authorization.split(" ")[1],
+    );
+  });
+
   it("registers nothing for a socket that closed during its handshake", async () => {
     const lan = await h.user();
     const socket = new FakeSocket();

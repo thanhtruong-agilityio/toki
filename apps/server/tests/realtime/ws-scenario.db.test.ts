@@ -18,7 +18,7 @@ import { listenOn, openClient, type Client } from "./ws-client.js";
 // (TOKI-038 R9, R15, R16).
 let h: Harness;
 let url: string;
-let lan: Person; // an Admin who makes the channels
+let lan: Person; // an Admin who makes the channels, with two tabs
 let minh: Person; // a Member, with two tabs
 let sam: Person; // an Admin who is in none of the private ones
 let kai: Person; // a Member in another conversation
@@ -37,7 +37,7 @@ beforeAll(async () => {
     name: "elsewhere",
     memberIds: [kai.id],
   });
-  for (const who of [lan, minh, minh, sam, kai]) {
+  for (const who of [lan, lan, minh, minh, sam, kai]) {
     const session = await makeSession(h, who.id);
     const client = await openClient(url, bearer(session.secret));
     await client.ready();
@@ -178,6 +178,15 @@ describe("a scenario of the channel routes (R9, R15, R16)", () => {
       .slice(-2)
       .map((e) => e.kind);
     expect(kinds).toEqual(["conversation.appeared", "message.created"]);
+  });
+
+  it("R20: the other tab of the opener receives the reveal and the message", () => {
+    expect(
+      clientsOf(lan)[1]!
+        .events()
+        .slice(-2)
+        .map((e) => e.kind),
+    ).toEqual(["conversation.appeared", "message.created"]);
   });
 
   it("R15: an outsider, an Admin included, holds nothing of what is not theirs", () => {

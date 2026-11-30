@@ -74,6 +74,53 @@ describe("the notices of a connection (R31)", () => {
     expect(new Set(notices.closed.map((c) => c.connectionId)).size).toBe(21);
   });
 
+  type Made = Awaited<ReturnType<GatewayHarness["connect"]>>;
+  type Gate = ReturnType<GatewayHarness["gateway"]>;
+  const endings: [number, (made: Made, g: Gate) => unknown][] = [
+    [4400, (made) => made.socket.say("junk")],
+    [
+      4401,
+      (made) => {
+        for (const listener of h.ended) listener([made.sessionId], "revoked");
+      },
+    ],
+    [
+      4410,
+      async (_made, g) => {
+        h.clock.advance(60_000);
+        await g.sweep();
+      },
+    ],
+    [
+      4429,
+      (made) => {
+        for (let i = 0; i < 51; i += 1) made.socket.say({ type: "pong" });
+      },
+    ],
+    [
+      1011,
+      (made) => {
+        made.socket.failSends = true;
+        publishLive({ userId: made.connection!.accountId }, "test.live", {});
+      },
+    ],
+    [1009, (made) => made.socket.hangUp(1009)],
+  ];
+  it.each(endings)("R31: one closed notice for %i", async (code, end) => {
+    const g = h.gateway();
+    const notices = heard();
+    const made = await h.connect(g, await h.user());
+    await end(made, g);
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(notices.closed).toEqual([
+      { connectionId: made.connection!.id, accountId: expect.any(String) },
+    ]);
+    expect(g.registry.connections()).toEqual([]);
+    expect(
+      h.logged.filter((l) => l.message === "connection closed"),
+    ).toMatchObject([{ fields: { code } }]);
+  });
+
   it("R31: a frame in the same tick as ready reaches its handler with the connection registered", async () => {
     const lan = await h.user();
     const g = h.gateway();
