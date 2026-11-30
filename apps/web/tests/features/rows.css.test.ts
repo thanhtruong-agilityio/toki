@@ -53,6 +53,12 @@ const tableA: Array<[string | null, string, string]> = [
     "width:18px; display:grid; place-items:center; color:var(--muted); flex:none",
   ],
   [null, ".prow .sub", "display:block"],
+  // TOKI-140: the line of a Browse row is a flex row: the topic may shrink and is cut, the member
+  // count does not shrink, so a long topic never hides it. `white-space: pre` keeps the space before
+  // the "·": at the start of a flex item the space would be dropped ("chat· 8 members").
+  [null, ".prow .sub-line", "display:flex"],
+  [null, ".prow .sub-lead", "min-width:0"],
+  [null, ".prow .sub-count", "flex:none; white-space:pre"],
   [
     null,
     ".mlist",
@@ -103,7 +109,7 @@ describe("rows.css (TOKI-034 R26, Table A)", () => {
   });
 
   test("no look selector, no transition, no animation; a :hover rule sets only background", () => {
-    expect(css).not.toMatch(/data-eff|data-look|data-accent|data-density/);
+    expect(css).not.toMatch(/data-look|data-scheme|data-accent|data-density/);
     expect(css).not.toMatch(/transition|animation/);
     for (const rule of rules.filter((r) => r.selector.includes(":hover"))) {
       expect(rule.decl.every((d) => d.startsWith("background:"))).toBe(true);
