@@ -51,7 +51,7 @@
   "stage": "check",
   "tier": "L",
   "verifier": {
-    "result": "FAIL",
-    "round": 2
+    "result": "PASS",
+    "round": 3
   }
 }
