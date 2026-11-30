@@ -55,8 +55,11 @@ export const MenuContext = createContext<{ select: () => void }>({
   select: () => {},
 });
 
+// A plain item, or one choice of a set (MenuItem `checked`).
+const ITEMS = '[role="menuitem"], [role="menuitemradio"]';
+
 function itemsOf(menu: HTMLElement): HTMLElement[] {
-  return Array.from(menu.querySelectorAll<HTMLElement>('[role="menuitem"]'));
+  return Array.from(menu.querySelectorAll<HTMLElement>(ITEMS));
 }
 
 function focusStart(menu: HTMLElement, openFocus: MenuOpenFocus): void {
@@ -245,7 +248,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       onMouseDown?.(event);
       if (event.defaultPrevented) return;
       const target = event.target as HTMLElement;
-      if (!target.closest('[role="menuitem"]')) event.preventDefault();
+      if (!target.closest(ITEMS)) event.preventDefault();
     };
 
     return createPortal(
