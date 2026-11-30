@@ -128,3 +128,60 @@ $ git grep -niE 'sun (button|icon)|the sun([^a-z]|$)' cad9884 -- docs/specs ':!d
 - icon-set:53 names the 44 rows of Table A (Table C adds the other names) and icon-set:179 quotes the plan; the icon-set-qa hits describe the QA of the first delivery of the icon set (TOKI-123); classic-sidebar-frame:12 lists the sun among the things that ticket leaves out.
 - preferences-screen:52 is the failure of this row.
 - Not shown to the QA when the row was judged: pause-focus-time:63 (R23) lists the menu texts of the old choices only, with no note on the line; notification-decision-engine:69 and 274 call "Until tomorrow 08:00" the longest Pause, and the new list adds Custom….
+
+## TM-39, second run (at b1b9a40, the merge of #519)
+The eight specs that R17 names: app-shell, calm-two-column-frame, account-menu-devices, icon-set, look-and-scheme-model, look-and-scheme-in-the-app, preferences-screen, pause-focus-time.
+Each hit is `spec:line`. `+` the line holds TOKI-147; `g` the line is under the general note before Scope of its spec; no mark: see the end.
+### 1 only working sections on the rail
+pattern (Python, case ignored): only (the )?sections (that|with)|sections that (work|have a (route|screen))|shows only the sections
+calm-two-column-frame:79 +
+### 2 a Preferences button or menu entry
+pattern (Python, case ignored): (rail|menu)[^.|]{0,90}Preferences (button|entry|row|item)|Preferences (button|entry|row|item)[^.|]{0,60}(rail|menu)|(rail|menu) (has|holds|shows|draws)[^.]{0,80}Preferences
+app-shell:513 +
+account-menu-devices:9 +
+account-menu-devices:61 +
+account-menu-devices:226 +
+preferences-screen:12 +
+preferences-screen:134 +
+calm-two-column-frame:11 +
+calm-two-column-frame:19 +
+calm-two-column-frame:25
+calm-two-column-frame:84 +
+calm-two-column-frame:90 +
+### 3 the old Pause and Focus durations
+pattern (Python, case ignored): 08:00|(pause|focus)[^|]{0,120}(for 30 minutes|1 hour|25 minutes)|quiet\.menu\.(pause|focus)\w+|PAUSE_LENGTHS|FOCUS_LENGTHS
+account-menu-devices:36 +
+pause-focus-time:11 +
+pause-focus-time:31 +
+pause-focus-time:35 g
+pause-focus-time:44 g
+pause-focus-time:59 +
+pause-focus-time:60 g
+pause-focus-time:65 +
+pause-focus-time:135 g
+pause-focus-time:150 +
+pause-focus-time:186 g
+pause-focus-time:192 g
+pause-focus-time:198 g
+pause-focus-time:199 +
+preferences-screen:14 +
+preferences-screen:54 +
+preferences-screen:61 g
+preferences-screen:67 g
+### 4 a menu that never shows an unbuilt entry
+pattern (Python, case ignored): never (shows|draws|lists)[^.]{0,60}(entry|item)|(entry|item)[^.]{0,60}not (yet )?built
+account-menu-devices:36 +
+### 5 the old icon count
+pattern (Python, case ignored): (^|[^0-9])4[34] (icons|names)
+icon-set:179
+### 6 another behaviour of the sun button
+pattern (Python, case ignored): sun (button|icon)|the sun([^a-z]|$)
+app-shell:96 +
+look-and-scheme-model:14 +
+look-and-scheme-model:82 +
+### The hits with no mark
+- calm-two-column-frame:25 is a requirement about the change of that ticket to earlier specs.
+- icon-set:179 quotes the plan line of that time (43 icons).
+### Outside the row (not among the specs R17 names)
+- narrow-entry-points lines 36, 38 and 79 still give the earlier skip rule and option counts.
+- notification-decision-engine calls "Until tomorrow 08:00" the longest Pause; the new list adds Custom….
