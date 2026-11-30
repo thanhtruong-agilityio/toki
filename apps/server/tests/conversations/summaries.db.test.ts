@@ -8,7 +8,10 @@ import {
   insertWorkspace,
 } from "../test-rows.js";
 import { listConversationSummaries } from "../../src/modules/conversations/index.js";
+import { listLastMessageTimes } from "../../src/modules/messages/index.js";
 
+// The read of the messages module that the caller passes in (TOKI-037 R19).
+const times = { listLastMessageTimes };
 let t: Awaited<ReturnType<typeof createMigratedDb>>;
 beforeAll(async () => {
   t = await createMigratedDb();
@@ -68,7 +71,7 @@ describe("listConversationSummaries (TOKI-031 R6, R7, R15)", () => {
     });
     await w.channel("archived", { archived_at: new Date("2026-02-01") });
 
-    const rows = await listConversationSummaries(t.db, w.ws, w.me);
+    const rows = await listConversationSummaries(t.db, w.ws, w.me, times);
     expect(rows.map((r) => r.id).sort()).toEqual(
       [joined, priv, general, dm, group].sort(),
     );
@@ -80,17 +83,21 @@ describe("listConversationSummaries (TOKI-031 R6, R7, R15)", () => {
     const b = await w.channel("bbb");
     const c = await w.channel("ccc");
     expect(
-      (await listConversationSummaries(t.db, w.ws, w.me)).map((r) => r.id),
+      (await listConversationSummaries(t.db, w.ws, w.me, times)).map(
+        (r) => r.id,
+      ),
     ).toHaveLength(3);
     await t.sql`delete from conversation_members where conversation_id = ${a}`;
     await t.sql`update conversations set archived_at = ${new Date("2026-03-01")} where id = ${b}`;
-    const rows = await listConversationSummaries(t.db, w.ws, w.me);
+    const rows = await listConversationSummaries(t.db, w.ws, w.me, times);
     expect(rows.map((r) => r.id)).toEqual([c]);
   });
 
   it("returns an empty list for a person with no conversation", async () => {
     const w = await world();
-    expect(await listConversationSummaries(t.db, w.ws, w.me)).toEqual([]);
+    expect(await listConversationSummaries(t.db, w.ws, w.me, times)).toEqual(
+      [],
+    );
   });
 
   it("does not return a conversation or a member row of another workspace", async () => {
@@ -100,10 +107,14 @@ describe("listConversationSummaries (TOKI-031 R6, R7, R15)", () => {
     await w2.channel("theirs");
     // The same person id asked for in the other workspace sees nothing of it.
     expect(
-      (await listConversationSummaries(t.db, w2.ws, w.me)).map((r) => r.id),
+      (await listConversationSummaries(t.db, w2.ws, w.me, times)).map(
+        (r) => r.id,
+      ),
     ).toEqual([]);
     expect(
-      (await listConversationSummaries(t.db, w.ws, w.me)).map((r) => r.id),
+      (await listConversationSummaries(t.db, w.ws, w.me, times)).map(
+        (r) => r.id,
+      ),
     ).toEqual([mine]);
   });
 
@@ -120,7 +131,7 @@ describe("listConversationSummaries (TOKI-031 R6, R7, R15)", () => {
       is_starred: true,
     });
     await w.join(id, w.other, { is_starred: false });
-    const [row] = await listConversationSummaries(t.db, w.ws, w.me);
+    const [row] = await listConversationSummaries(t.db, w.ws, w.me, times);
     expect(row).toEqual({
       id,
       kind: "channel",
@@ -132,13 +143,14 @@ describe("listConversationSummaries (TOKI-031 R6, R7, R15)", () => {
       isMuted: true,
       isStarred: true,
       memberIds: null,
+      lastMessageAt: null,
     });
   });
 
   it("returns the stored level as null when none is stored, not the default", async () => {
     const w = await world();
     await w.channel("plain");
-    const [row] = await listConversationSummaries(t.db, w.ws, w.me);
+    const [row] = await listConversationSummaries(t.db, w.ws, w.me, times);
     expect(row!.notificationLevel).toBeNull();
     expect(row!.isMuted).toBe(false);
     expect(row!.isStarred).toBe(false);
@@ -158,7 +170,7 @@ describe("listConversationSummaries (TOKI-031 R6, R7, R15)", () => {
       workspace_id: w.ws,
       user_ids: [w.me, w.other],
     });
-    const rows = await listConversationSummaries(t.db, w.ws, w.me);
+    const rows = await listConversationSummaries(t.db, w.ws, w.me, times);
     const g = rows.find((r) => r.id === group)!;
     expect(g.kind).toBe("group_dm");
     expect(g.memberIds).toEqual([...ids].sort());
@@ -171,6 +183,7 @@ describe("listConversationSummaries (TOKI-031 R6, R7, R15)", () => {
       isPrivate: true,
       isGeneral: false,
       memberIds: [w.me, w.other].sort(),
+      lastMessageAt: null,
     });
   });
 
@@ -195,15 +208,15 @@ describe("listConversationSummaries (TOKI-031 R6, R7, R15)", () => {
       });
       await w.join(id);
     }
-    const rows = await listConversationSummaries(t.db, w.ws, w.me);
+    const rows = await listConversationSummaries(t.db, w.ws, w.me, times);
     expect(rows.map((r) => r.id)).toEqual([...ids].sort());
   });
 
-  it("is one statement and works in a read-only repeatable-read transaction", async () => {
+  it("works in a read-only repeatable-read transaction", async () => {
     const w = await world();
     const id = await w.channel("one");
     const rows = await t.db.transaction(
-      (tx) => listConversationSummaries(tx, w.ws, w.me),
+      (tx) => listConversationSummaries(tx, w.ws, w.me, times),
       { isolationLevel: "repeatable read", accessMode: "read only" },
     );
     expect(rows.map((r) => r.id)).toEqual([id]);
