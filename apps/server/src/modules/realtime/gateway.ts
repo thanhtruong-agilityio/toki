@@ -1,8 +1,13 @@
 import {
+  CLIENT_FRAMES_MAX,
+  CLIENT_FRAMES_WINDOW_SECONDS,
   CLOSE_CODES,
   CLOSE_REASONS,
   DRAIN_BATCH,
+  HEARTBEAT_PING_SECONDS,
+  HEARTBEAT_TIMEOUT_SECONDS,
   SAFETY_DRAIN_SECONDS,
+  SESSION_RECHECK_SECONDS,
   SOCKET_BUFFER_LIMIT_BYTES,
   type Clock,
 } from "@toki/shared";
@@ -117,12 +122,41 @@ function safeError(error: unknown) {
 
 const REASONS = new Set<string>(Object.values(CLOSE_REASONS));
 
+// The close reason for each end of a session (R21).
+const END_REASONS = {
+  deactivated: CLOSE_REASONS.accountDeactivated,
+  revoked: CLOSE_REASONS.sessionEnded,
+  signed_out: CLOSE_REASONS.signedOut,
+  replaced: CLOSE_REASONS.replaced,
+} as const;
+
+// How long a shutdown waits for the sockets, the handshakes and the listening.
+const CLOSE_LIMIT_MS = 2_000;
+
+// A frame of a client is a JSON object with a string `type` (R25).
+const isFrame = (
+  value: unknown,
+): value is Record<string, unknown> & { type: string } =>
+  typeof value === "object" &&
+  value !== null &&
+  !Array.isArray(value) &&
+  typeof (value as { type?: unknown }).type === "string";
+
+// A socket from its upgrade to its close.
+type Live = { socket: Socket; closed: Promise<void> };
+
 export function createGateway(deps: GatewayDeps): Gateway {
   const registry = createRegistry();
   const serialise = deps.serialise ?? JSON.stringify;
   let closing: Promise<void> | null = null;
   let isClosing = false;
   let listening: ReturnType<Listen> | null = null;
+  const sockets = new Set<Live>();
+  const handshakes = new Set<Promise<void>>();
+  // What ended while a handshake was in progress, told once and before the
+  // connection exists (R21). Emptied when no handshake is left.
+  const endedWhileOpening = new Map<string, string>();
+  const deactivatedWhileOpening = new Set<string>();
 
   // LISTEN starts with the first handshake, so a server whose database is not
   // there yet still starts. A failure is tried again by the next handshake.
@@ -251,17 +285,72 @@ export function createGateway(deps: GatewayDeps): Gateway {
     return run;
   }
 
+  // ---- sessions that end
+
+  function endSessionsWhere(
+    matches: (connection: Connection) => string | undefined,
+  ) {
+    for (const connection of registry.connections()) {
+      const reason = matches(connection);
+      if (reason) drop(connection, CLOSE_CODES.unauthorised, reason);
+    }
+  }
+
+  const unsubscribeSessions = deps.onSessionsEnded((ids, reason) => {
+    const text = END_REASONS[reason];
+    const ended = new Set(ids);
+    if (handshakes.size > 0) {
+      for (const id of ended) endedWhileOpening.set(id, text);
+    }
+    endSessionsWhere((c) => (ended.has(c.sessionId) ? text : undefined));
+  });
+
+  // A sign-in that races a deactivation can leave a session that no end
+  // reports, so the report of the person closes their connections too.
+  const unsubscribeMembers = deps.onMemberChanged((change) => {
+    if (change.kind !== "account_deactivated") return;
+    if (handshakes.size > 0) deactivatedWhileOpening.add(change.targetId);
+    endSessionsWhere((c) =>
+      c.accountId === change.targetId
+        ? CLOSE_REASONS.accountDeactivated
+        : undefined,
+    );
+  });
+
   // ---- client frames
 
-  function receive(connection: Connection, data: Buffer) {
-    let frame: Record<string, unknown>;
-    try {
-      frame = JSON.parse(data.toString()) as Record<string, unknown>;
-    } catch {
+  function receive(connection: Connection, data: Buffer, isBinary: boolean) {
+    // A socket may still hand over frames after its connection was closed.
+    if (!registry.isRegistered(connection)) return;
+    const now = deps.clock.now();
+    connection.lastFrameAt = now;
+    connection.frameTimes = connection.frameTimes.filter(
+      (at) => now - at < CLIENT_FRAMES_WINDOW_SECONDS * 1000,
+    );
+    connection.frameTimes.push(now);
+    if (connection.frameTimes.length > CLIENT_FRAMES_MAX) {
+      drop(connection, CLOSE_CODES.rateLimited, CLOSE_REASONS.rateLimited);
       return;
     }
-    const type = frame?.type;
-    if (typeof type !== "string") return;
+    let frame: unknown;
+    try {
+      frame = isBinary ? undefined : JSON.parse(data.toString());
+    } catch {
+      frame = undefined;
+    }
+    if (!isFrame(frame)) {
+      drop(connection, CLOSE_CODES.badFrame, CLOSE_REASONS.badFrame);
+      return;
+    }
+    const { type, conversationId } = frame;
+    if (type === "pong") return;
+    // No answer: it never tells that a conversation exists (R25).
+    if (
+      typeof conversationId === "string" &&
+      !registry.listens(connection, conversationId)
+    ) {
+      return;
+    }
     const handler = clientFrameHandler(type);
     if (!handler) return;
     // The frame never goes to the log.
@@ -274,7 +363,7 @@ export function createGateway(deps: GatewayDeps): Gateway {
       const result = handler(
         connection.accountId,
         frame,
-        (conversationId) => registry.listens(connection, conversationId),
+        (id) => registry.listens(connection, id),
         connection.id,
       );
       void result?.catch(report);
@@ -321,17 +410,39 @@ export function createGateway(deps: GatewayDeps): Gateway {
     }
   }
 
-  async function accept(socket: Socket, request: Request): Promise<void> {
+  function accept(socket: Socket, request: Request): Promise<void> {
+    let ended!: () => void;
+    const live: Live = {
+      socket,
+      closed: new Promise<void>((resolve) => (ended = resolve)),
+    };
+    sockets.add(live);
+    socket.on("close", () => {
+      sockets.delete(live);
+      ended();
+    });
+    const run = handshake(socket, request).finally(() => {
+      handshakes.delete(run);
+      if (handshakes.size === 0) {
+        endedWhileOpening.clear();
+        deactivatedWhileOpening.clear();
+      }
+    });
+    handshakes.add(run);
+    return run;
+  }
+
+  async function handshake(socket: Socket, request: Request): Promise<void> {
     // Before the first `await`, so nothing the client does is missed. A frame
     // before `ready` is ignored (R25); one that arrives while the connection is
     // being announced waits for the listeners (R31).
     let phase: "handshake" | "opening" | "open" = "handshake";
     let connection: Connection | null = null;
     let gone = false;
-    const kept: Buffer[] = [];
-    socket.on("message", (data) => {
-      if (phase === "opening") kept.push(data);
-      else if (phase === "open") receive(connection!, data);
+    const kept: [Buffer, boolean][] = [];
+    socket.on("message", (data, isBinary) => {
+      if (phase === "opening") kept.push([data, isBinary]);
+      else if (phase === "open") receive(connection!, data, isBinary);
     });
     socket.on("close", (code, reason) => {
       gone = true;
@@ -384,6 +495,10 @@ export function createGateway(deps: GatewayDeps): Gateway {
       }
       if (gone) return;
       if (isClosing) return goAway();
+      const over = deactivatedWhileOpening.has(accountId)
+        ? CLOSE_REASONS.accountDeactivated
+        : endedWhileOpening.get(sessionId);
+      if (over) return endSocket(socket, CLOSE_CODES.unauthorised, over);
       const made = registry.register(
         state,
         {
@@ -417,7 +532,7 @@ export function createGateway(deps: GatewayDeps): Gateway {
         );
       }
       phase = "open";
-      for (const data of kept.splice(0)) receive(connection, data);
+      for (const frame of kept.splice(0)) receive(connection, ...frame);
     } catch (error) {
       deps.log.error({ error: safeError(error) }, "handshake failed");
       endSocket(socket, CLOSE_CODES.serverError, CLOSE_REASONS.serverError);
@@ -440,7 +555,51 @@ export function createGateway(deps: GatewayDeps): Gateway {
     for (const connection of recipients) sendTo(connection, text);
   }
 
-  async function sweep() {
+  // The time of the last recheck of the sessions that succeeded.
+  let checkedAt = deps.clock.now();
+  let sweeping: Promise<void> | null = null;
+
+  // One question for every session, once an hour (R23).
+  async function recheck() {
+    const now = deps.clock.now();
+    if (now - checkedAt < SESSION_RECHECK_SECONDS * 1000) return;
+    const open = registry.connections();
+    if (open.length === 0) return;
+    try {
+      const invalid = await deps.listInvalidSessionIds(
+        deps.db,
+        open.map((c) => c.sessionId),
+        new Date(now),
+      );
+      checkedAt = now;
+      endSessionsWhere((c) => invalid.get(c.sessionId));
+    } catch (error) {
+      // The next sweep asks again; nobody is closed for a read that failed.
+      deps.log.error({ error: safeError(error) }, "session recheck failed");
+    }
+  }
+
+  function heartbeat() {
+    const now = deps.clock.now();
+    for (const connection of registry.connections()) {
+      if (now - connection.lastFrameAt >= HEARTBEAT_TIMEOUT_SECONDS * 1000) {
+        drop(
+          connection,
+          CLOSE_CODES.heartbeatTimeout,
+          CLOSE_REASONS.heartbeatTimeout,
+        );
+      } else if (now - connection.lastPingAt >= HEARTBEAT_PING_SECONDS * 1000) {
+        connection.lastPingAt = now;
+        sendTo(connection, serialise({ type: "ping" }));
+      }
+    }
+  }
+
+  // The recheck first, so that an idle session closes with its own reason.
+  async function sweepOnce() {
+    await recheck();
+    if (isClosing) return;
+    heartbeat();
     const now = deps.clock.now();
     await Promise.all(
       registry
@@ -452,15 +611,46 @@ export function createGateway(deps: GatewayDeps): Gateway {
     );
   }
 
+  function sweep(): Promise<void> {
+    if (isClosing) return Promise.resolve();
+    return (sweeping ??= sweepOnce().finally(() => {
+      sweeping = null;
+    }));
+  }
+
+  // Waits for the work at most the limit, so that a dead peer or database
+  // cannot hold a shutdown.
+  async function withinLimit(work: Promise<unknown>) {
+    let timer: NodeJS.Timeout | undefined;
+    await Promise.race([
+      work,
+      new Promise((resolve) => {
+        timer = setTimeout(resolve, CLOSE_LIMIT_MS);
+      }),
+    ]);
+    clearTimeout(timer);
+  }
+
   async function shutDown() {
     isClosing = true;
     runningGateways.delete(gateway);
+    unsubscribeSessions();
+    unsubscribeMembers();
     for (const connection of registry.connections()) {
       drop(connection, CLOSE_CODES.goingAway, CLOSE_REASONS.goingAway);
     }
-    await listening
-      ?.then((subscription) => subscription.close())
-      .catch(() => {});
+    // Those still in their handshake.
+    for (const { socket } of sockets) {
+      endSocket(socket, CLOSE_CODES.goingAway, CLOSE_REASONS.goingAway);
+    }
+    await withinLimit(
+      Promise.all([
+        listening?.then((subscription) => subscription.close()).catch(() => {}),
+        ...handshakes,
+        ...[...sockets].map((live) => live.closed),
+      ]),
+    );
+    for (const { socket } of sockets) socket.terminate();
   }
 
   const gateway: Gateway = {

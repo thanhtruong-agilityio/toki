@@ -127,6 +127,8 @@ export function createRegistry() {
     workspaces: () => [...workspaces.values()],
     isCurrent: (state: WorkspaceState) => workspaces.get(state.id) === state,
     connections: () => [...connections.values()],
+    isRegistered: (connection: Connection) =>
+      connections.get(connection.id) === connection,
     hasMap: (accountId: string) => people.has(accountId),
     mapOf: (accountId: string) => [
       ...(people.get(accountId)?.conversations ?? []),
