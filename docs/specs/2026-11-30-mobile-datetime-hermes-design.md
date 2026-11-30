@@ -5,14 +5,14 @@ Intent: docs/intents/mobile-datetime-hermes.md (Huy Nguyen)
 Ticket: TOKI-151
 
 ## Goal
-The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` use `Intl` with a named IANA zone and the `en-GB` and `vi` languages. Their tests run only under Node, which ships full ICU data. The phone app runs the same code on Hermes, whose `Intl` depends on the platform. This work runs the same cases on Hermes in the development build on the iOS simulator (the Android run comes later, concern 7), compares each result with Node's, records the outcome, and closes any gap with an `Intl` polyfill that only `apps/mobile` loads. Engineers then know, before MOB-08 to MOB-18 build screens, whether the app needs a polyfill and what it costs.
+The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` use `Intl` with a named IANA zone and the `en-GB` and `vi` languages. Their tests run only under Node, which ships full ICU data. The phone app runs the same code on Hermes, whose `Intl` depends on the platform. This work runs the same cases on Hermes in the development build on the Android emulator (the iOS run comes later, concern 7), compares each result with Node's, records the outcome, and closes any gap with an `Intl` polyfill that only `apps/mobile` loads. Engineers then know, before MOB-08 to MOB-18 build screens, whether the app needs a polyfill and what it costs.
 
 ## Scope
 - In:
   - A fixed table of cases (functions, instants, zones, languages) that covers every requirement of the date and time rules that reads `Intl`, and `formatNumber` of `@toki/i18n`.
   - A Node script that runs the cases and writes the expected results to a committed file.
   - A development-only screen in `apps/mobile` that runs the same cases on Hermes and reports each difference.
-  - One run on an iOS simulator, recorded in `docs/mobile-intl-check.md`. The run on an Android emulator is deferred (concern 7).
+  - One run on an Android emulator, recorded in `docs/mobile-intl-check.md`. The run on an iOS simulator is deferred (concern 7).
   - An `Intl` polyfill loaded only by `apps/mobile`, if a case fails, and its added size.
 - Out (not now):
   - Running the Vitest files themselves on Hermes (concern 1). The test harness: MOB-07. Mobile CI: MOB-06.
@@ -33,10 +33,10 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
 - R10. A screen `apps/mobile/src/dev/intl-check-screen.tsx`, opened by the route `apps/mobile/src/app/dev/intl-check.tsx`, runs every case on Hermes and shows the number of cases, the number that match the expected file, and the id, expected value and actual value of each case that does not.
 - R11. The route logs one JSON line to the Metro console with the platform, its OS version, the Hermes version, the number of cases, and the list of failing case ids.
 - R12. The route file renders the screen only when `__DEV__` is true and otherwise redirects to `/`, and it reaches the screen through `if (__DEV__) require(...)`, so a release bundle, where `__DEV__` is `false` and the branch is removed, holds no code of the screen, the case file or the expected file.
-- R13. The check is run once on an iOS simulator with the SDK's default OS image, and `docs/mobile-intl-check.md` records: the date, the commit, the device, the OS version, the Hermes version, the console line of R11, and a screenshot of the route.
-- R14. When every case matches on iOS, `docs/mobile-intl-check.md` states that no polyfill is needed, and the ticket adds no dependency.
+- R13. The check is run once on an Android emulator with the SDK's default system image, and `docs/mobile-intl-check.md` records: the date, the commit, the device, the OS version, the Hermes version, the console line of R11, and a screenshot of the route.
+- R14. When every case matches on Android, `docs/mobile-intl-check.md` states that no polyfill is needed, and the ticket adds no dependency.
 - R15. When a case fails, the fix is a polyfill from `@formatjs` that covers only the failing `Intl` feature (and its locale or zone data), added to `apps/mobile/package.json` alone and loaded from `apps/mobile/src/polyfills.ts`, which a new entry file `apps/mobile/index.ts` imports on its first line before it imports `expo-router/entry`, with `"main"` of `apps/mobile/package.json` changed from `expo-router/entry` to `./index.ts`, so it loads before any code of `@toki/shared`, `@toki/i18n` or `@toki/client-core`.
-- R16. After a polyfill is added, the check of R13 is run again on iOS and every case matches, except the `Intl.Collator` cases of R6, which are only recorded.
+- R16. After a polyfill is added, the check of R13 is run again on Android and every case matches, except the `Intl.Collator` cases of R6, which are only recorded.
 - R17. When a polyfill is added, `docs/mobile-intl-check.md` records its packages and versions, and the size of the iOS and Android bundles from `npx expo export` before and after, in kilobytes.
 - R18. No file of `packages/shared`, `packages/i18n`, `packages/client-core` or `apps/web` changes, and `packages/shared/package.json` and `packages/i18n/package.json` gain no dependency.
 - R19. `pnpm typecheck`, `pnpm lint` and `pnpm format:check` exit 0 at the root.
@@ -64,7 +64,7 @@ docs/mobile-intl-check.md        the record (R13, R14, R17)
 Expo Router registers every file under `src/app`, at bundle time, so a route file cannot be left out by a runtime check. The route file stays and is tiny; everything heavy sits outside `src/app` and is reached only inside `if (__DEV__)`, which Metro replaces with `false` in a release build and then drops (R12).
 
 ### Where the check runs
-In the development build on the iOS simulator (concern 1); the Android emulator run is deferred (concern 7). The cloud container has no Xcode, so the run happens on the product owner's Mac through Remote Control, as for TOKI-146 R10 and R11. The Mac's Xcode must be the version that Expo SDK 58 needs before the iOS run.
+In the development build on the Android emulator (concern 1); the iOS simulator run is deferred (concern 7). The cloud container has no emulator, so the run happens on the product owner's Mac through Remote Control, with the JDK 17 and Android command-line tools set up for TOKI-146 R11.
 
 ### If a polyfill is needed
 `@formatjs/intl-getcanonicallocales`, `intl-locale`, `intl-pluralrules`, `intl-numberformat` and `intl-datetimeformat` load in that order, each only when its `shouldPolyfill` says so, with locale data for `en` and `vi` and the zone data `add-golden-tz`. Only the packages for the failing feature are added (R15). The skeleton's `"main"` is `expo-router/entry`; with a polyfill it becomes `./index.ts`, whose first line imports `src/polyfills.ts` and whose second imports `expo-router/entry`, so nothing runs before the polyfill.
@@ -72,7 +72,7 @@ In the development build on the iOS simulator (concern 1); the Android emulator 
 ## Testing
 - R1 to R6 are checked by reading the case file against this spec.
 - R7 to R9 are checked by running the script, then changing one expected value by hand and seeing `--check` exit 1 and name the case, then a call with an unknown option exiting 2.
-- R10 to R13 are checked by the iOS run on the Mac, recorded in `docs/mobile-intl-check.md`.
+- R10 to R13 are checked by the Android run on the Mac, recorded in `docs/mobile-intl-check.md`.
 - R12 is checked by `npx expo export --platform ios` and `--platform android` (release by default) and a search of each bundle for the marker `toki-intl-case`, which every case id starts with, and for the text of one expected value; neither is found. The route path itself may stay in the bundle.
 - R14 to R17 are checked by reading the record and `apps/mobile/package.json`.
 - R18 is checked with `git diff --stat main`.
@@ -110,4 +110,4 @@ In the development build on the iOS simulator (concern 1); the Android emulator 
 4. The size a polyfill adds is not known until a case fails, and the zone data alone can add several hundred kilobytes. Decided: no limit in this ticket; record the size (R17), and if it is over 500 KB per platform, ask the product owner before the ticket is merged. Decided by Huy Nguyen (product owner) on 2026-11-30, as recommended. Owner: Huy Nguyen (product owner).
 5. A one-time record goes stale when the Expo SDK, React Native or Hermes is upgraded. Decided: keep the route and the script, so the check can be run again by hand after an upgrade; MOB-07 decides whether its simulator runner opens the route, and MOB-06 runs `intl:expected --check` on every pull request. Decided by Huy Nguyen (product owner) on 2026-11-30, as recommended. Owner: Huy Nguyen (product owner).
 6. `client-core` sorts names with `Intl.Collator("vi")`, which the intent does not name. Decided: record its result as cases (R6) so the gap is known, and leave any fix to MOB-21 ("`client-core` for apps"). Decided by Huy Nguyen (product owner) on 2026-11-30, as recommended. Owner: Huy Nguyen (product owner).
-7. For now the project verifies the app on iOS only; Android is verified later. Decided: this ticket runs the check on the iOS simulator only (R13); `docs/mobile-intl-check.md` states that the Android emulator run is deferred, and the run is added when Android verification starts, with the same route and cases. The Android bundle is still exported for R12 and R17, which needs no emulator. Decided by Huy Nguyen (product owner) on 2026-11-30. Owner: Huy Nguyen (product owner).
+7. For now the project verifies the app on the Android emulator only; iOS is verified later, when a Mac with room for the macOS update and the Xcode version that Expo SDK 58 needs is available. Decided: this ticket runs the check on the Android emulator only (R13); `docs/mobile-intl-check.md` states that the iOS simulator run is deferred, and the run is added when iOS verification starts, with the same route and cases. The iOS bundle is still exported for R12 and R17, which needs no simulator. Decided by Huy Nguyen (product owner) on 2026-11-30. Owner: Huy Nguyen (product owner).
