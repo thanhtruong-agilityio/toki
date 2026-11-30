@@ -88,9 +88,27 @@
       "Bash(gh pr merge:*)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
-      "Bash(git branch -D:*)",
-      "Bash(git push github --delete:*)",
-      "Bash(git push origin --delete:*)"
+      "Bash(git branch -D main:*)",
+      "Bash(git branch -D master:*)",
+      "Bash(git branch -D develop:*)",
+      "Bash(git branch --delete --force main:*)",
+      "Bash(git branch --delete --force master:*)",
+      "Bash(git branch --delete --force develop:*)",
+      "Bash(git branch -D release/:*)",
+      "Bash(git push github --delete main:*)",
+      "Bash(git push github :main:*)",
+      "Bash(git push github --delete master:*)",
+      "Bash(git push github :master:*)",
+      "Bash(git push github --delete develop:*)",
+      "Bash(git push github :develop:*)",
+      "Bash(git push github --delete release/:*)",
+      "Bash(git push origin --delete main:*)",
+      "Bash(git push origin :main:*)",
+      "Bash(git push origin --delete master:*)",
+      "Bash(git push origin :master:*)",
+      "Bash(git push origin --delete develop:*)",
+      "Bash(git push origin :develop:*)",
+      "Bash(git push origin --delete release/:*)"
     ]
   }
 }
