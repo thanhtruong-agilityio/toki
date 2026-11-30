@@ -1,0 +1,149 @@
+# Evidence for docs/qa/TOKI-010.md
+Version: 5a8e7df. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=5a8e7df QA_CACHE=<folder> bash docs/qa/TOKI-010.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1 0 0 0
+  font files tracked under apps/web: 7, in folders: apps/web/assets/fonts
+T1B 7
+T2 0 1
+  apps/web/src/fonts/fonts.css is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7
+T2B 0 1
+  apps/web/src/fonts/fonts.css is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7
+T2C 0 0 1
+  apps/web/src/fonts/fonts.css is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7 0
+T3 7 7 1
+T3B 7 7 1
+T3C 7 7 1
+T4 7 241 0 1
+T4B 7 0 1
+T5 7 0 1
+T6 7 0 1
+T6B 7 1 1
+  the seven files together: 199956 bytes (limit 307200); the largest file is within 51200: 1
+T7 0 0 0 1
+  apps/web/src/fonts/fonts.css is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 1 1 1
+T7B 0 0 1
+  main.tsx imports: ../assets/fonts/fonts.css
+T8 1 1
+T8B 1 1
+T8C 1 1 1
+T9 7 7 1 1
+T9B 7 7 0 1
+T9C 10 0 1
+T10 1 1
+T10B 1 1
+T11 41 0 1
+T11B 10 0 1 0
+T12 0 0 0 1
+  the address after the load: /no-such-page; characters of text on the page: 0; answer of /api/v1/auth/session: 502
+T12B 1 1 1 3
+T12C 0 1
+T13 84 84 1 1 1
+T13B 84 84 1 1 1
+T13C 84 84 1 1 1
+T13D Blocked: manual row, the QA draws the sample page in Safari and pastes the result (Steps in the record)
+T13E Blocked: manual row, the QA compares the Bricolage Grotesque title with the prototype by eye and pastes the result (Steps in the record)
+T14 0 0 1
+  apps/web/src/fonts/sources.json is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7
+T14B 0 0 1
+  apps/web/src/fonts/sources.json is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7
+T14C 7 0 1
+  the record read is the tracked sources.json found at: apps/web/assets/fonts/sources.json
+T15 0 0 0
+  apps/web/src/fonts/licenses/ is absent at 5a8e7df; the delivered folder is apps/web/assets/fonts/licenses/; same measure there: 3 3 3
+T15B 0 0 0
+  apps/web/src/fonts/sources.json is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7 7
+T16 0
+T16B 1 1 1 0
+T16C 1 1 1 0
+T16D 1 1 1 0
+T16E 1 1 1 0
+T16F 1 1 1 0
+T16G Blocked: no uncut woff2 font is available offline in the temporary worktree to stand for the uncut upstream font
+T16H 0 1
+T16I 0 1
+T16J 1 1
+T17 0
+T17B 0
+T17C 1 1
+  initial JavaScript 142490 bytes gzip, the limit of TOKI-006 R10 is 200000 bytes
+T18 2
+  files changed by the pull request: 21; outside apps/web and not the lock file: docs/plans/TOKI-010.md docs/plans/TOKI-010.state.json
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1 0 0 0
+  font files tracked under apps/web: 7, in folders: apps/web/assets/fonts
+T1B 7
+T2 0 1
+  apps/web/src/fonts/fonts.css is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7
+T2B 0 1
+  apps/web/src/fonts/fonts.css is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7
+T2C 0 0 1
+  apps/web/src/fonts/fonts.css is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 7 0
+T3 7 7 1
+T3B 7 7 1
+T3C 7 7 1
+T4 7 241 0 1
+T4B 7 0 1
+T5 7 0 1
+T6 7 0 1
+T6B 7 1 1
+  the seven files together: 199956 bytes (limit 307200); the largest file is within 51200: 1
+T7 0 0 0 1
+  apps/web/src/fonts/fonts.css is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/fonts.css; same measure there: 1 1 1
+T7B 0 0 1
+  main.tsx imports: ../assets/fonts/fonts.css
+T8 1 1
+T8B 1 1
+T8C 1 1 1
+T9 7 7 1 1
+T9B 7 7 0 1
+T9C 10 0 1
+T10 1 1
+T10B 1 1
+T11 41 0 1
+T11B 10 0 1 0
+T12 0 0 0 1
+  the address after the load: /no-such-page; characters of text on the page: 0; answer of /api/v1/auth/session: 502
+T12B 1 1 1 3
+T12C 0 1
+T13 84 84 1 1 1
+T13B 84 84 1 1 1
+T13C 84 84 1 1 1
+T13D Blocked: manual row, the QA draws the sample page in Safari and pastes the result (Steps in the record)
+T13E Blocked: manual row, the QA compares the Bricolage Grotesque title with the prototype by eye and pastes the result (Steps in the record)
+T14 0 0 1
+  apps/web/src/fonts/sources.json is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7
+T14B 0 0 1
+  apps/web/src/fonts/sources.json is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7
+T14C 7 0 1
+  the record read is the tracked sources.json found at: apps/web/assets/fonts/sources.json
+T15 0 0 0
+  apps/web/src/fonts/licenses/ is absent at 5a8e7df; the delivered folder is apps/web/assets/fonts/licenses/; same measure there: 3 3 3
+T15B 0 0 0
+  apps/web/src/fonts/sources.json is absent at 5a8e7df; the delivered file is apps/web/assets/fonts/sources.json; same measure there: 7 7 7
+T16 0
+T16B 1 1 1 0
+T16C 1 1 1 0
+T16D 1 1 1 0
+T16E 1 1 1 0
+T16F 1 1 1 0
+T16G Blocked: no uncut woff2 font is available offline in the temporary worktree to stand for the uncut upstream font
+T16H 0 1
+T16I 0 1
+T16J 1 1
+T17 0
+T17B 0
+T17C 1 1
+  initial JavaScript 142490 bytes gzip, the limit of TOKI-006 R10 is 200000 bytes
+T18 2
+  files changed by the pull request: 21; outside apps/web and not the lock file: docs/plans/TOKI-010.md docs/plans/TOKI-010.state.json
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 5a8e7df..github/main -- apps/web: 121
+git diff --shortstat 5a8e7df github/main -- apps/web: 273 files changed, 33170 insertions(+), 443 deletions(-)
