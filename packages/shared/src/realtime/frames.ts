@@ -28,6 +28,7 @@ export const liveFrameSchema = z.object({
   kind: z.string(),
   data: z.record(z.string(), z.unknown()),
 });
+export type LiveFrame = z.infer<typeof liveFrameSchema>;
 export const pingFrameSchema = z.object({ type: z.literal("ping") });
 export const pongFrameSchema = z.object({ type: z.literal("pong") });
 

@@ -55,6 +55,7 @@ export const ErrorCodes = {
   personDeactivated: "person_deactivated",
   messageIdInUse: "message_id_in_use",
   conversationReadOnly: "conversation_read_only",
+  eventsExpired: "events_expired",
 } as const;
 
 export type ErrorCode = (typeof ErrorCodes)[keyof typeof ErrorCodes];

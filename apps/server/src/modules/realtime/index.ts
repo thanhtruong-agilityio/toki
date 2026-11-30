@@ -9,6 +9,8 @@ export {
   readEventsAfter,
 } from "./read.js";
 export { pruneEvents, startEventPruning } from "./prune.js";
+export { registerEventsRoute } from "./events-route.js";
+export type { EventsRouteDeps } from "./events-route.js";
 export { registerGateway } from "./handshake.js";
 export type { GatewayOptions } from "./handshake.js";
 export type { Gateway, GatewayDeps } from "./gateway.js";

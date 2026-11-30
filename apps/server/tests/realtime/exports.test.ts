@@ -32,6 +32,7 @@ export const EXPORTED_NAMES = [
   "publishLive",
   "readEventsAfter",
   "recordEvent",
+  "registerEventsRoute",
   "registerGateway",
   "startEventPruning",
   "toEventObject",

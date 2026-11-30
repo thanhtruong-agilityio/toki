@@ -1,4 +1,5 @@
 import { expect, test, type Page, type Route } from "@playwright/test";
+import { stubSocket } from "./support/socket";
 
 // TOKI-025: the Admin page in a real browser, with the server's answers stubbed (the real-server
 // variant of this flow needs a Postgres and a mail layer: see the pull request). Fake addresses only.
@@ -70,6 +71,7 @@ async function stubApi(page: Page, role: "admin" | "member") {
       contentType: "application/json",
       body: JSON.stringify(body),
     });
+  await stubSocket(page);
   await page.route("**/api/v1/**", async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname.replace("/api/v1", "");

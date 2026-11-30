@@ -3,3 +3,6 @@
 // and no module imports it.
 export { bootstrapRoutes } from "./routes.js";
 export type { BootstrapDeps } from "./build.js";
+// The one read-only snapshot; `app.ts` also lends it to another route
+// (TOKI-039).
+export { inReadSnapshot } from "./read-tx.js";

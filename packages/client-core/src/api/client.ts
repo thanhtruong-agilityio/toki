@@ -10,9 +10,10 @@ import { readAnswer } from "./parse";
 // URLSearchParams, Headers). The clock and timers are parameters.
 
 // `after(ms, fn)` calls `fn` once after `ms` milliseconds and returns the way
-// to cancel it. The web app lends the one timer function (R25).
+// to cancel it. The web app lends the one timer function (R25). The label names
+// the purpose; only the fakes of the tests read it (TOKI-039 R7).
 export type Timers = {
-  after(ms: number, fn: () => void): () => void;
+  after(ms: number, fn: () => void, label?: string): () => void;
 };
 
 export type ApiClientOptions = {

@@ -4,13 +4,17 @@ import type { Writable } from "node:stream";
 import { API_PREFIX, registerApi, type RegisterRoutes } from "./api/index.js";
 import { systemClock, type Clock } from "@toki/shared";
 import type { Config } from "./config.js";
-import type { Db, Listen } from "./db/client.js";
+import type { Db, DbClient, Listen } from "./db/client.js";
 import {
   clientErrorHandler,
   frameworkErrors,
   registerErrorHandling,
 } from "./errors.js";
-import { bootstrapRoutes, type BootstrapDeps } from "./bootstrap/index.js";
+import {
+  bootstrapRoutes,
+  inReadSnapshot,
+  type BootstrapDeps,
+} from "./bootstrap/index.js";
 import { registerHealth } from "./health.js";
 import {
   checkSession,
@@ -45,6 +49,7 @@ import {
 import {
   createConversationEventHandler,
   lockEventCounter,
+  registerEventsRoute,
   registerGateway,
   type Gateway,
   type GatewayDeps,
@@ -196,6 +201,10 @@ export function buildApp({
           }),
       }),
     ]);
+    // The conversations a person listens to: the websocket and the missed events
+    // answer to the same list (TOKI-039 R3).
+    const listConversationIds = (client: DbClient, userId: string) =>
+      listConversationIdsOfUser(client, userId, { listLastMessageTimes });
     if (listen) {
       app.decorate(
         "gateway",
@@ -210,8 +219,7 @@ export function buildApp({
           onMemberChanged,
           listPeople,
           getAccountsByIds,
-          listConversationIdsOfUser: (tx, userId) =>
-            listConversationIdsOfUser(tx, userId, { listLastMessageTimes }),
+          listConversationIdsOfUser: listConversationIds,
           ...gatewaySeams,
         }),
       );
@@ -258,6 +266,11 @@ export function buildApp({
       await scope.register(
         bootstrapRoutes({ db, listLastMessageTimes, ...bootstrapDeps }),
       );
+      registerEventsRoute(scope, {
+        snapshot: (fn) => inReadSnapshot(db, fn),
+        getAccountsByIds,
+        listConversationIdsOfUser: listConversationIds,
+      });
       await registerRoutes?.(scope);
     });
   } else {
