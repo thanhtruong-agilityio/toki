@@ -9,6 +9,7 @@ import {
 import { accents, looks, schemes } from "@toki/tokens";
 import { componentExamples } from "@toki/ui-web/examples";
 import { ExampleSection } from "./ExampleSection";
+import { FontsSection } from "./FontsSection";
 import { IconsSection } from "./IconsSection";
 import { LiveToasts } from "./LiveToasts";
 import { TokensSection } from "./TokensSection";
@@ -133,6 +134,7 @@ export function PreviewPage() {
         </div>
       </header>
       <TokensSection controls={controls} />
+      <FontsSection />
       <IconsSection />
       {componentExamples.map((entry) => (
         <ExampleSection

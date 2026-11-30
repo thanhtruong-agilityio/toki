@@ -4,14 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 // and R29, in Chromium, in both looks, against the development fixture
 // (`apps/web/shell-fixture.html`, R32). The numbers are those of Table J of the
 // spec and of the requirements; a value off by more than 1 px fails. The file
-// reads rectangles and computed styles and writes nothing.
-//
-// The fixture links no `fonts.css` (TOKI-010 is not on main yet), so a height
-// that depends on text is measured against the fallback fonts. The number of
-// Table J that depends on text (the account card, 64) matched the spec with the
-// fallback fonts: it comes from a line height set as a number or from a fixed
-// height, not from a font's own metrics. It is marked `fallback fonts,
-// re-measure with TOKI-010` where it is asserted.
+// reads rectangles and computed styles and writes nothing. The fixture links the
+// self-hosted fonts, and a page is measured after they have loaded.
 
 const LOOKS = ["calm", "focus"] as const;
 type Look = (typeof LOOKS)[number];
@@ -85,6 +79,11 @@ async function open(
   }
   await page.goto(`/shell-fixture.html?${params}`);
   await expect(page.getByTestId("shell")).toBeVisible();
+  // Every declared face, so that text drawn later does not use a fallback.
+  await page.evaluate(async () => {
+    await Promise.all([...document.fonts].map((face) => face.load()));
+    await document.fonts.ready;
+  });
   await settle(page);
 }
 
@@ -98,6 +97,16 @@ const intersects = (a: Box, b: Box) =>
   a.x < b.right && b.x < a.right && a.y < b.bottom && b.y < a.bottom;
 
 const overlapsHorizontally = (a: Box, b: Box) => a.x < b.right && b.x < a.right;
+
+test("R32: the fixture is measured with the self-hosted fonts", async ({
+  page,
+}) => {
+  await open(page, "calm", 1100, 800);
+  const statuses = await page.evaluate(() =>
+    [...document.fonts].map((face) => face.status),
+  );
+  expect(statuses).toEqual(Array(7).fill("loaded"));
+});
 
 // ---------------------------------------------------------------------------
 // R8, R18: the three layouts and the workspace header.
@@ -125,7 +134,6 @@ for (const look of LOOKS) {
           "conversation column ends at",
         );
         expectNear(main.x, 356, "main x");
-        // fallback fonts, re-measure with TOKI-010 (the two text lines are 34 px)
         expectNear(card.height, 64, "account card height");
         const ws = await box(page, ".ws");
         expectNear(ws.width, 51, ".ws width");
