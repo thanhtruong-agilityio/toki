@@ -286,6 +286,7 @@
     min-width: 0;
   }
   [data-look="classic"] .clhead .ib {
+    flex: none;
     color: var(--side-muted);
   }
   [data-look="classic"] .clhead .ib:hover {

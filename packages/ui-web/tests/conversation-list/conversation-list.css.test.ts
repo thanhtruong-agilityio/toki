@@ -149,7 +149,7 @@ const table: Row[] = [
     "background:var(--side-bg); border:2px solid var(--side-muted)",
   ),
   D('[data-look="classic"] .clhead .grow', "flex:1; min-width:0"),
-  D('[data-look="classic"] .clhead .ib', "color:var(--side-muted)"),
+  D('[data-look="classic"] .clhead .ib', "flex:none; color:var(--side-muted)"),
   D(
     '[data-look="classic"] .clhead .ib:hover',
     "background:var(--side-hover); color:var(--side-ink)",
