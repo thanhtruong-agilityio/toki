@@ -1,0 +1,177 @@
+# Evidence for docs/qa/TOKI-012.md
+Version: 80b962b. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=80b962b QA_CACHE=<folder> bash docs/qa/TOKI-012.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1 9 9 12 0
+T2 7 1 1 1
+T3 6
+T4 12 13
+T5 16 4
+T6 9 9
+T7 12
+T8 18 0
+T9 18 2
+T10 7
+T11 6
+T12 4
+T13 11
+T14 4
+T15 3
+T16 6
+T17 30 105 0 0
+T18 5 32 0 0
+T19 26 77 0 0
+T20 8 1
+T21 228 0
+T22 32 78 0
+T23 228 0 0
+T24 2 2 0
+T25 6 0 0
+T26 18 0
+T27 5 8 14 0 2
+T28 39 0 36 34
+T29 22 40 18 18 none
+T30 14 40 0 0
+T31 3
+T32 29 0 0 0
+T33 16 2
+T34 1 0 1 0
+T35 9 2
+T36 10
+T37 10 1 2
+T38 9
+T39 7
+T40 14 4 12
+T41 11
+T42 10 15 15 5
+T43 5 3 2
+T44 3 1
+T45 12 1
+T46 2 8 0
+T47 8
+T48 18 0 2 0
+T49 36 36 8 0
+T50 17 12 0
+T51 4 3 4
+T52 4 1 1 1
+T53 1 1 0
+T54 0 1
+T55 0 0
+T56 1 0
+T57 the script lint:boundaries does not exist at 80b962b, so removing the rule and seeing it fail cannot be shown (Blocked)
+T58 8 8 47
+T59 48
+T60 9
+T61 1 8 44 0
+T62 0 15 211 0 1
+T63 3 3 0
+T64 0 1 1
+T65 7
+T66 6 1 1 1
+T67 46 0 0
+T68 0 0 0
+T69 1
+T70 2 1 0
+T71 1 0 absent 0 1
+T72 0 1 1 1
+T73 0 0
+T74 2 0
+T75 12 12
+T76 22
+T77 0 1 1 1 2
+T78 (Blocked) manual row: the QA pastes the result of the look comparison (Calm and Focus, 1280 px and 360 px) into the record
+T79 (Blocked) manual row: the QA pastes the result of the comparison of the tables with the prototype into the record
+T80 (Blocked) manual row: the QA pastes the result of the look at 360 px into the record
+T81 (Blocked) manual row: the QA pastes the result of the screen-reader pass into the record
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1 9 9 12 0
+T2 7 1 1 1
+T3 6
+T4 12 13
+T5 16 4
+T6 9 9
+T7 12
+T8 18 0
+T9 18 2
+T10 7
+T11 6
+T12 4
+T13 11
+T14 4
+T15 3
+T16 6
+T17 30 105 0 0
+T18 5 32 0 0
+T19 26 77 0 0
+T20 8 1
+T21 228 0
+T22 32 78 0
+T23 228 0 0
+T24 2 2 0
+T25 6 0 0
+T26 18 0
+T27 5 8 14 0 2
+T28 39 0 36 34
+T29 22 40 18 18 none
+T30 14 40 0 0
+T31 3
+T32 29 0 0 0
+T33 16 2
+T34 1 0 1 0
+T35 9 2
+T36 10
+T37 10 1 2
+T38 9
+T39 7
+T40 14 4 12
+T41 11
+T42 10 15 15 5
+T43 5 3 2
+T44 3 1
+T45 12 1
+T46 2 8 0
+T47 8
+T48 18 0 2 0
+T49 36 36 8 0
+T50 17 12 0
+T51 4 3 4
+T52 4 1 1 1
+T53 1 1 0
+T54 0 1
+T55 0 0
+T56 1 0
+T57 the script lint:boundaries does not exist at 80b962b, so removing the rule and seeing it fail cannot be shown (Blocked)
+T58 8 8 47
+T59 48
+T60 9
+T61 1 8 44 0
+T62 0 15 211 0 1
+T63 3 3 0
+T64 0 1 1
+T65 7
+T66 6 1 1 1
+T67 46 0 0
+T68 0 0 0
+T69 1
+T70 2 1 0
+T71 1 0 absent 0 1
+T72 0 1 1 1
+T73 0 0
+T74 2 0
+T75 12 12
+T76 22
+T77 0 1 1 1 2
+T78 (Blocked) manual row: the QA pastes the result of the look comparison (Calm and Focus, 1280 px and 360 px) into the record
+T79 (Blocked) manual row: the QA pastes the result of the comparison of the tables with the prototype into the record
+T80 (Blocked) manual row: the QA pastes the result of the look at 360 px into the record
+T81 (Blocked) manual row: the QA pastes the result of the screen-reader pass into the record
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 80b962b..github/main -- apps/web packages/tokens: 161
+git diff --shortstat 80b962b github/main -- apps/web packages/tokens: 340 files changed, 42305 insertions(+), 410 deletions(-)

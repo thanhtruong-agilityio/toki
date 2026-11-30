@@ -15,7 +15,9 @@ import { registerHealth } from "./health.js";
 import { registerAuthHooks, registerAuthRoutes } from "./modules/auth/index.js";
 import {
   channelRoutes,
+  createRecordChange,
   directRoutes,
+  type ChangeHandler,
   type ChannelDepsInput,
 } from "./modules/conversations/index.js";
 import { createMailLayer, type MailLayer } from "./modules/mail/index.js";
@@ -24,6 +26,13 @@ import {
   registerMembersRoutes,
   type JoinHooks,
 } from "./modules/members/index.js";
+import {
+  createSystemLineHandler,
+  listLastMessageTimes,
+  messageRoutes,
+  type MessageDepsInput,
+} from "./modules/messages/index.js";
+import { lockEventCounter } from "./modules/realtime/index.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -56,6 +65,12 @@ export type BuildAppOptions = {
       "getAccountsByIds" | "recordChange" | "getConversationFacts"
     >
   >;
+  // Handlers of a change that run after the system-line handler. Only a test
+  // passes them, to record a change or to fail after it (TOKI-037).
+  changeHandlers?: readonly ChangeHandler[];
+  // Gives or replaces a dependency of the message routes. Only a test passes it
+  // (TOKI-037).
+  messageDeps?: Partial<MessageDepsInput>;
   // Replaces a read of the bootstrap route. Only a test passes it (TOKI-031).
   bootstrapDeps?: BootstrapDeps;
   // Test seams of the accept route of the Join page. Only a test passes it (TOKI-097).
@@ -70,6 +85,8 @@ export function buildApp({
   db,
   clock = systemClock,
   channelDeps,
+  changeHandlers = [],
+  messageDeps,
   bootstrapDeps,
   joinHooks,
 }: BuildAppOptions) {
@@ -139,6 +156,12 @@ export function buildApp({
     if (!config.auth) throw new Error("buildApp needs `config.auth` with `db`");
     const auth = config.auth;
     registerAuthHooks(app, { db, clock, config: auth });
+    // What a change causes (TOKI-037 R18): the system line first; the event
+    // handler comes last when it exists.
+    const recordChange = createRecordChange([
+      createSystemLineHandler({ getAccountsByIds }),
+      ...changeHandlers,
+    ]);
     registerApi(app, async (scope) => {
       registerAuthRoutes(scope, { db, mail: app.mail, config: auth });
       registerMembersRoutes(scope, {
@@ -148,12 +171,33 @@ export function buildApp({
         appOrigin: auth.appOrigin,
         development: auth.development,
         joinHooks,
+        recordChange,
       });
       await scope.register(
-        channelRoutes({ db, clock, getAccountsByIds, ...channelDeps }),
+        channelRoutes({
+          db,
+          clock,
+          getAccountsByIds,
+          recordChange,
+          ...channelDeps,
+        }),
       );
-      await scope.register(directRoutes({ db, clock, getAccountsByIds }));
-      await scope.register(bootstrapRoutes({ db, ...bootstrapDeps }));
+      await scope.register(
+        directRoutes({ db, clock, getAccountsByIds, listLastMessageTimes }),
+      );
+      await scope.register(
+        messageRoutes({
+          db,
+          clock,
+          getAccountsByIds,
+          recordChange,
+          lockEventCounter,
+          ...messageDeps,
+        }),
+      );
+      await scope.register(
+        bootstrapRoutes({ db, listLastMessageTimes, ...bootstrapDeps }),
+      );
       await registerRoutes?.(scope);
     });
   } else {
