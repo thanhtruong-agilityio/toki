@@ -11,6 +11,8 @@ This ticket draws the page, applies look, scheme, accent, density and language t
 
 Changed by TOKI-147 (2026-11-30). The account menu has Settings, which opens a dialog, in place of the Preferences entry, and the rail draws no Preferences button. The choices of this screen are to live in the parts of that dialog, where the signed-in devices already are (the part Advanced), and the page at `/prefs` still opens until this ticket has moved them. Where the requirements below say "the page", this ticket writes here, before it is built, which part of the dialog holds each section.
 
+Changed by TOKI-147 (2026-11-30, its concern 6): the Pause notifications and Focus time choices are those of R6 of `docs/specs/2026-11-27-rail-menu-settings-design.md`: Focus time 25 minutes, 50 minutes, 1 hour, 2 hours and Until…; Pause notifications 30 minutes, 1 hour, 2 hours, Until tomorrow and Custom…. This note covers the whole of this spec: wherever it names a list of choices, a value, a text key or a label of a choice that differs from that list, it describes the first design and not the present behaviour. TOKI-076, the ticket of Pause and Focus time, writes the values, the texts and the server rules of the new choices before it enables them.
+
 ## Scope
 - In:
   - The page and its sections, their order and their look (R1), the hook that reads and saves the account's own preferences (R2).

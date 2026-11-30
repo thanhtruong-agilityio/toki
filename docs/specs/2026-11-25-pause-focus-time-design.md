@@ -8,6 +8,8 @@ Ticket: TOKI-076
 A person who has to concentrate must be able to make Toki quiet for a while and trust that it stays quiet on every device, ends on time even when every tab is closed, and tells them afterwards what they missed. Focus time must also show Do not disturb to colleagues and put the status "Focusing" on the person, and give back the earlier status at the end.
 This ticket builds the whole path: the stored state, the routes that start, extend and end it, the job that ends it on time, the answer to "is this person held at this moment" that the notification decision engine (TOKI-073) and Later (TOKI-067) ask, the count behind the summary, the event that tells every device, the client store, the account menu entries, the strip at the top of the main area, the countdown on the account card, the summary toast, the two palette actions and the line under a direct message header.
 
+Changed by TOKI-147 (2026-11-30, its concern 6): the Pause notifications and Focus time choices are those of R6 of `docs/specs/2026-11-27-rail-menu-settings-design.md`: Focus time 25 minutes, 50 minutes, 1 hour, 2 hours and Until…; Pause notifications 30 minutes, 1 hour, 2 hours, Until tomorrow and Custom…. This note covers the whole of this spec: wherever it names a list of choices, a value, a text key or a label of a choice that differs from that list, it describes the first design and not the present behaviour. TOKI-076, the ticket of Pause and Focus time, writes the values, the texts and the server rules of the new choices before it enables them.
+
 ## Scope
 - In:
   - Shared lengths, schemas and the event payload (R1).
