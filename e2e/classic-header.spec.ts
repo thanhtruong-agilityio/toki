@@ -115,9 +115,10 @@ for (const scheme of ["light", "dark"] as const) {
       const column = (await page.locator(".convs").boundingBox())!;
       const found = (await box.boundingBox())!;
       expect(found.x - column.x).toBeCloseTo(12, 0);
+      // 12 px of margin and the 1 px border of the column.
       expect(column.x + column.width - (found.x + found.width)).toBeCloseTo(
-        12,
-        -0.5,
+        13,
+        0,
       );
       // Its content is on the left: the icon starts after the border and the padding.
       const icon = (await box.locator("svg").boundingBox())!;
