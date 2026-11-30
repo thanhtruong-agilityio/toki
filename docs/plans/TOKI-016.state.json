@@ -1,53 +1,33 @@
 {
   "approved_auto": false,
   "base": "main",
-  "branch": "feat/toki-016-component-preview-page",
+  "branch": "fix/toki-016-preview-page-fonts",
   "deployed_sha": null,
   "history": [
     {
-      "at": "2026-11-18T09:22:43Z",
+      "at": "2026-11-30T03:13:12Z",
       "stage": "pick"
     },
     {
-      "at": "2026-11-18T09:22:43Z",
-      "stage": "explore"
-    },
-    {
-      "at": "2026-11-18T09:24:54Z",
+      "at": "2026-11-30T03:18:36Z",
       "stage": "plan"
-    },
-    {
-      "at": "2026-11-18T09:26:29Z",
-      "auto": false,
-      "stage": "approve"
-    },
-    {
-      "at": "2026-11-18T09:26:30Z",
-      "stage": "approve"
-    },
-    {
-      "at": "2026-11-18T09:26:43Z",
-      "stage": "build"
-    },
-    {
-      "at": "2026-11-18T09:38:28Z",
-      "stage": "check"
     }
   ],
   "key": "TOKI-016",
-  "main_sha": "a246ca0918f4971b8425bbcd9d982188e2639377",
+  "main_sha": "9c3d06427f20dd49aa5ed0461c526aaa27cb4950",
   "metrics": {},
-  "mode": "auto-to-check",
-  "plan_approved": true,
-  "plan_hash": "98592522a5f91649c2387ec76e58578a1486382efd74bfcea1789eb7272d0b20",
-  "spec_commit": null,
+  "mode": null,
+  "plan_approved": false,
+  "plan_hash": null,
+  "spec_commit": "539bb3379fd9bc62979644085efc0111657ae3ad",
   "spec_paths": [
-    "docs/specs/2026-11-16-component-preview-design.md"
+    "docs/specs/2026-11-16-component-preview-design.md",
+    "docs/specs/2026-11-16-app-shell-design.md"
   ],
-  "stage": "check",
+  "stage": "plan",
   "tier": "M",
   "verifier": {
-    "result": "PASS",
-    "round": 2
+    "result": null,
+    "round": 0
   }
 }
