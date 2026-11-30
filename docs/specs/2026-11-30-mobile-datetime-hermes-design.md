@@ -21,7 +21,7 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
   - `Intl.Collator` in `packages/client-core/src/conversations/names.ts`: it is recorded as one extra case, but a gap there is left to MOB-21 (concern 6).
 
 ## Requirements
-- R1. A case file `apps/mobile/src/dev/intl-cases.ts` lists the cases as data, each with an id, the function of `@toki/shared` or `@toki/i18n` it calls, and its arguments.
+- R1. A case file `apps/mobile/src/dev/intl-cases.ts` lists the cases as data, each with an id that starts with `toki-intl-case`, the function of `@toki/shared` or `@toki/i18n` it calls, and its arguments.
 - R2. The cases call each of `formatTime`, `formatDate`, `formatDay`, `formatDateTime`, `zonedParts`, `utcOffsetMinutes`, `atLocalTime`, `isValidTimeZone`, `validateDateTime`, `validateDateNotPast` and `quickTimeChoices` of `@toki/shared`, and `formatNumber` of `@toki/i18n` with `en` and `vi`.
 - R3. The cases use at least these zones: `Asia/Ho_Chi_Minh`, `Asia/Kolkata`, `Asia/Kathmandu`, `Europe/London`, `America/New_York`, `Australia/Lord_Howe`, `Pacific/Chatham`, `Etc/UTC`, and the bad names `Mars/Phobos`, `""` and `+07:00`.
 - R4. The cases use at least these instants in each good zone: the clock set forward and set back in 2026 in `Europe/London`, `America/New_York` and `Australia/Lord_Howe` (one minute before, at, and one minute after each change); 31 Dec 2026 23:59 and 1 Jan 2027 00:00 in the zone; 29 Feb 2028; `0`; a negative instant; and `MAX_INSTANT`.
@@ -30,9 +30,9 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
 - R7. `pnpm --filter @toki/mobile intl:expected` runs the cases under Node 22 and writes `apps/mobile/src/dev/intl-expected.json`, one entry per case id with its result as JSON.
 - R8. `pnpm --filter @toki/mobile intl:expected --check` exits 0 when the committed file equals what the cases give under Node, 1 when it differs (and names each case id), and 2 on a wrong call.
 - R9. The script runs the cases with `TZ=UTC` and with `TZ=Pacific/Auckland` and exits 1 when the two runs differ, so no case reads the machine's zone (date-time-rules spec, R17).
-- R10. A route `apps/mobile/src/app/dev/intl-check.tsx` runs every case on Hermes and shows the number of cases, the number that match the expected file, and the id, expected value and actual value of each case that does not.
+- R10. A screen `apps/mobile/src/dev/intl-check-screen.tsx`, opened by the route `apps/mobile/src/app/dev/intl-check.tsx`, runs every case on Hermes and shows the number of cases, the number that match the expected file, and the id, expected value and actual value of each case that does not.
 - R11. The route logs one JSON line to the Metro console with the platform, its OS version, the Hermes version, the number of cases, and the list of failing case ids.
-- R12. The route is reachable only when `__DEV__` is true; in a release build it is not registered and its files are not in the bundle.
+- R12. The route file renders the screen only when `__DEV__` is true and otherwise redirects to `/`, and it reaches the screen through `if (__DEV__) require(...)`, so a release bundle, where `__DEV__` is `false` and the branch is removed, holds no code of the screen, the case file or the expected file.
 - R13. The check is run once on an iOS simulator and once on an Android emulator, each with the SDK's default OS image, and `docs/mobile-intl-check.md` records for each: the date, the commit, the device, the OS version, the Hermes version, the console line of R11, and a screenshot of the route.
 - R14. When every case matches on both platforms, `docs/mobile-intl-check.md` states that no polyfill is needed, and the ticket adds no dependency.
 - R15. When a case fails, the fix is a polyfill from `@formatjs` that covers only the failing `Intl` feature (and its locale or zone data), added to `apps/mobile/package.json` alone and imported by a new entry file `apps/mobile/index.ts` before it imports `expo-router/entry`, so it loads before any code of `@toki/shared`, `@toki/i18n` or `@toki/client-core`.
@@ -52,11 +52,14 @@ apps/mobile/
 ├─ scripts/intl-expected.ts      runs the cases under Node; --check
 ├─ src/dev/intl-cases.ts         the cases (R1 to R6)
 ├─ src/dev/intl-expected.json    the expected results (R7)
-├─ src/dev/run-cases.ts          runs the cases and compares; used by the script and the route
-└─ src/app/dev/intl-check.tsx    the route (R10 to R12)
+├─ src/dev/run-cases.ts          runs the cases and compares; used by the script and the screen
+├─ src/dev/intl-check-screen.tsx the screen (R10, R11)
+└─ src/app/dev/intl-check.tsx    the route: a dev-only require of the screen, else a redirect (R12)
 docs/mobile-intl-check.md        the record (R13, R14, R17)
 ```
 `run-cases.ts` imports only `@toki/shared`, `@toki/i18n` and the case file, so the same code runs under Node and on Hermes. Results are compared as JSON text; `null` and `undefined` are kept apart.
+
+Expo Router registers every file under `src/app`, at bundle time, so a route file cannot be left out by a runtime check. The route file stays and is tiny; everything heavy sits outside `src/app` and is reached only inside `if (__DEV__)`, which Metro replaces with `false` in a release build and then drops (R12).
 
 ### Where the check runs
 In the development build on a simulator and an emulator (concern 1). The cloud container has no Xcode and no Android emulator, so the runs happen on the product owner's Mac through Remote Control, as for TOKI-146 R10 and R11. The Mac's Xcode must be the version that Expo SDK 58 needs before the iOS run.
@@ -68,7 +71,7 @@ In the development build on a simulator and an emulator (concern 1). The cloud c
 - R1 to R6 are checked by reading the case file against this spec.
 - R7 to R9 are checked by running the script, then changing one expected value by hand and seeing `--check` exit 1 and name the case, then a call with an unknown option exiting 2.
 - R10 to R13 are checked by the two runs on the Mac, recorded in `docs/mobile-intl-check.md`.
-- R12 is checked by `npx expo export --platform ios` with `NODE_ENV=production` and a search of the bundle for `intl-check`, which finds nothing.
+- R12 is checked by `npx expo export --platform ios` and `--platform android` (release by default) and a search of each bundle for the marker `toki-intl-case`, which every case id starts with, and for the text of one expected value; neither is found. The route path itself may stay in the bundle.
 - R14 to R17 are checked by reading the record and `apps/mobile/package.json`.
 - R18 is checked with `git diff --stat main`.
 - R19 is checked by running the three commands.
