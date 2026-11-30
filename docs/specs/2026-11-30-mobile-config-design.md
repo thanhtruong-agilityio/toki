@@ -15,7 +15,7 @@ Ticket: TOKI-152
 - Out (not now):
   - Creating the Apple and Google accounts, the certificate, the provisioning profile or the keystore, and storing any secret in GitHub (concern 3).
   - The workflow that reads the secrets: MOB-06.
-  - Store listings, screenshots, review and the first upload.
+  - Store listings, screenshots, review and the first upload, with the upload credentials (an App Store Connect API key for iOS, a Google Play service account for Android): the upload ticket adds them to the inventory and the external values list.
   - The server variables for sending push: the push ticket in the Backlog adds them to `docs/environment-config.md` (concern 5).
   - Any change to the web rows of `docs/environment-config.md` or to `.env.example`.
 
@@ -33,14 +33,15 @@ Ticket: TOKI-152
 - R11. The inventory has the Android signing rows: `ANDROID_UPLOAD_KEYSTORE_BASE64`, `ANDROID_UPLOAD_KEYSTORE_PASSWORD`, `ANDROID_UPLOAD_KEY_ALIAS` and `ANDROID_UPLOAD_KEY_PASSWORD` (secrets), each read by the Android build job.
 - R12. The Android rows state that the key in CI is an upload key and that Google holds the app signing key through Play App Signing (concern 6).
 - R13. The inventory has one row each for the APNs authentication key and the Firebase project with its Android app config, read by "the server (push ticket)", with no variable name yet (concern 5); the push ticket decides whether the Android build also reads the Firebase app config, and adds its place then.
-- R14. The external values list has one row per value that someone must supply, with the columns Value needed, Owner, Status (in hand or open) and Needed before, and covers the final app ids, both developer accounts, the iOS certificate and profile, the Android upload key, and the push credentials.
+- R14. The external values list has one row per value that someone must supply, with the columns Value needed, Owner, Status (in hand or open) and Needed before, and covers the final app ids, both developer accounts, the iOS certificate and profile, the Android upload key, the push credentials, and the backup holder of R17.
 - R15. Every row of the external values list names Huy Nguyen (product owner) as owner, or a role, and has the status `open` when this ticket merges unless the value is already in hand.
 - R16. "How mobile secrets are kept" states that every secret a CI build job reads is kept in the GitHub environment `mobile-signing`, and that MOB-06 limits that environment to the default branch and names it only in the jobs that sign a build, so a pull request build cannot read it; the account sign-ins and the push credentials, which no CI job reads yet, are kept in the team's password manager.
 - R17. "How mobile secrets are kept" states that each file secret (certificate, profile, keystore) is stored in `mobile-signing` as base64 text; that the original file and its password are also kept in the team's password manager, readable only by the product owner and one backup holder whom the product owner names in the external values list; and that no secret is written in a committed file, a ticket, a pull request, a log or a chat.
 - R18. "Adding a value" states that the ticket that needs a new mobile value adds its row in its own pull request, as `docs/environment-config.md` does for variables.
 - R19. `docs/environment-config.md` gains one sentence that names `docs/mobile-config.md` for the phone app's values, and no other line of it changes.
-- R20. No committed file holds a secret, a certificate, a key, a password or a real account email; a search of the diff for `BEGIN`, `-----`, `.p12`, `.p8` file contents, base64 runs over 40 characters and `@` addresses finds none outside the variable names.
+- R20. No committed file holds a secret, a certificate, a key, a password or a real account email; a search of the diff for `BEGIN`, `-----`, `.p12`, `.p8` file contents, base64 runs over 40 characters and `@` addresses has every match reviewed by a person, and none is a secret, a key or a real address.
 - R21. `pnpm format:check` exits 0.
+- R22. The iOS signing rows note that the distribution certificate and the provisioning profile expire one year after they are created, and name the product owner as the person who renews them and updates the secrets in `mobile-signing` before that date.
 
 ## Design
 ### Why a new file
@@ -64,7 +65,7 @@ A GitHub environment, `mobile-signing`, holds the signing secrets. A job reads a
 | Firebase project and Android app config | the server (push ticket) | config no, service account yes | password manager until then | yes |
 
 ## Testing
-- R1 to R18 are checked by reading `docs/mobile-config.md` against this spec.
+- R1 to R18 and R22 are checked by reading `docs/mobile-config.md` against this spec.
 - R19 is checked with `git diff main -- docs/environment-config.md`: one added sentence.
 - R20 is checked with `git diff main | grep -nE 'BEGIN|-----|[A-Za-z0-9+]{40,}={0,2}|@[a-z0-9-]+\.'`, which leaves out `/` so paths do not match; a person reviews each match, and none is a secret, a key or a real address.
 - R21 is checked by running `pnpm format:check`.
