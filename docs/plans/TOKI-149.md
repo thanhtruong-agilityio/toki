@@ -616,6 +616,14 @@ add `const online = useOnline();` and `const workspaceName = useConversationSele
 - Parity (task 7): Calm and Focus must show no new difference; if one appears, stop and report it, do not raise a limit or add a known difference.
 - TOKI-147 and TOKI-150 edit the same counts and files: re-check `main` before the PR (`dev-state drift`).
 
+## Changes made during the build (to approve)
+These differ from the tasks above and replace them where they disagree.
+- `docs/plans/TOKI-149.state.json` is committed with the plan: it is the record `dev-state` keeps.
+- Task 5: the rule `[data-look="classic"] .clhead .ib` also has `flex:none`. The browser test showed that a long workspace name shrank the two buttons from 28 px to 18 px. The style test and Table A of the list spec hold the same declaration. The style test counts 10 Classic rules.
+- Task 6: one more pane test, "the texts of the header follow the language"; the name test compares with "Acme".
+- Task 7: the browser test also runs R9 for Classic at 360 px. The left alignment of R2 is measured from the icon's position, because this Chromium computes `justify-content: flex-start` as `flow-start` even on a plain element.
+- Task 4: the ref of the search field is `useRef<HTMLInputElement>`, focused directly (the type the field asks for).
+
 ## Design
 
 ### Decisions confirmed by the Dev (2026-11-30)
