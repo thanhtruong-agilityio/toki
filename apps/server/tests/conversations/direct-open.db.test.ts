@@ -9,13 +9,19 @@ import type { DirectDeps } from "../../src/modules/conversations/deps.js";
 import { handleOpenDirect } from "../../src/modules/conversations/direct-routes.js";
 import { getAccountsByIds } from "../../src/modules/members/index.js";
 import { createHarness, type Harness } from "../auth/test-harness.js";
+import { listLastMessageTimes } from "../../src/modules/messages/index.js";
 import { secondConnection, waitForLock } from "./channel-helpers.js";
 
 let h: Harness;
 let deps: DirectDeps;
 beforeAll(async () => {
   h = await createHarness();
-  deps = { db: h.db, clock: h.clock, getAccountsByIds };
+  deps = {
+    db: h.db,
+    clock: h.clock,
+    getAccountsByIds,
+    listLastMessageTimes,
+  };
 });
 afterAll(async () => {
   await h?.close();
@@ -92,6 +98,7 @@ describe("create, R11 and R18", () => {
       isMuted: false,
       isStarred: false,
       memberIds: key.split(","),
+      lastMessageAt: null,
     });
     const [row] =
       await h.sql`select * from conversations where id = ${res.conversation.id}`;

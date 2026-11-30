@@ -16,7 +16,7 @@
 }
 
 @media (min-width: 720px) {
-  [data-eff="focus"] .ch {
+  :is([data-look="focus"], [data-look="classic"]) .ch {
     padding: 12px 14px 6px;
   }
 }
@@ -184,27 +184,61 @@
 }
 
 @media (min-width: 720px) {
-  [data-eff="calm"] .ch {
+  [data-look="calm"] .ch {
     padding: 8px 14px 4px 20px;
   }
 }
 
 @media (min-width: 720px) {
-  [data-eff="calm"] .cfilter {
+  [data-look="calm"] .cfilter {
     padding-bottom: 4px;
   }
 }
 
 @media (min-width: 720px) {
-  [data-eff="calm"] .cr {
+  [data-look="calm"] .cr {
     min-height: 32px;
     padding: 2px 10px;
   }
 }
 
 @media (min-width: 720px) {
-  [data-eff="calm"] .sec {
+  [data-look="calm"] .sec {
     padding: 8px 8px 2px;
+  }
+}
+
+/* The Classic rows (TOKI-144 R3, R4, R8): the colours of what the column holds come from the side
+   colours that shell.css gives to the names ink, muted, line, hover and surface inside .convs; these
+   rules are the few that are not a plain name, and the place of the Browse link. */
+@media (min-width: 720px) {
+  [data-look="classic"] .cfilter .field {
+    background: var(--side-hover);
+  }
+  [data-look="classic"] .cfilter .chip {
+    background: var(--side-hover);
+  }
+  [data-look="classic"] .cfilter .chip[aria-pressed="true"] {
+    background: var(--accent-soft);
+  }
+  [data-look="classic"] .cr[aria-current="page"] {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  [data-look="classic"] .cr[aria-current="page"] .gl,
+  [data-look="classic"] .cr[aria-current="page"] .nm,
+  [data-look="classic"] .cr[aria-current="page"] .star {
+    color: var(--on-accent);
+  }
+  [data-look="classic"] .cgroup[data-group="starred"],
+  [data-look="classic"] .cgroup[data-group="channels"] {
+    order: 0;
+  }
+  [data-look="classic"] .cr.browse {
+    order: 1;
+  }
+  [data-look="classic"] .cgroup[data-group="direct"] {
+    order: 2;
   }
 }
 
