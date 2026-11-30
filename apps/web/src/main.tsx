@@ -14,6 +14,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { AppProviders } from "./app-providers";
+import { bindRealtime } from "./realtime";
 import { router } from "./router";
 
 // The web build of platform, chosen once before anything is mounted. The sound
@@ -23,6 +24,10 @@ setPlatform(createWebPlatform());
 // The default look and scheme, before the app is mounted: Calm, in the scheme of the device.
 // TOKI-078 calls the same function with the values saved to the account (TOKI-143 R7).
 applyAppearance({ look: "calm", scheme: "device" });
+
+// The websocket follows the session and the conversation store from now on
+// (TOKI-039 R20).
+bindRealtime();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

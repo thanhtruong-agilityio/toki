@@ -19,7 +19,11 @@ function sentences(text: string): string[] {
   const code = text.replace(/^\s*\/\/.*$/gm, "").replace(/\s\/\/ .*$/gm, "");
   const strings = /(new Error\(\s*)?("(?:[^"\\\n]|\\.)*"|`(?:[^`\\]|\\.)*`)/g;
   return [...code.matchAll(strings)]
-    .filter((found) => !found[1] && /\s/.test(found[2]!.slice(1, -1)))
+    .filter((found) => {
+      // The code inside `${...}` is not part of the string.
+      const text = found[2]!.slice(1, -1).replace(/\$\{[^}]*\}/g, "");
+      return !found[1] && /\s/.test(text);
+    })
     .map((found) => found[2]!);
 }
 
@@ -50,6 +54,48 @@ describe("the sources of the connection", () => {
       '"Offline now"',
     ]);
     expect(sentences('new Error("no socket here"); // "a b"')).toEqual([]);
+    expect(sentences("`${a ? b : c}://host`")).toEqual([]);
     expect(files.flatMap(([, text]) => sentences(text))).toEqual([]);
+  });
+});
+
+describe("the one wiring of the connection (TOKI-039 R20, R21)", () => {
+  const src = join(import.meta.dirname, "../src");
+  const app = readdirSync(src, { recursive: true, encoding: "utf8" })
+    .filter((name) => /\.tsx?$/.test(name))
+    .map((name) => [name, readFileSync(join(src, name), "utf8")] as const);
+  const holding = (pattern: RegExp) =>
+    app.flatMap(([name, text]) =>
+      [...text.matchAll(new RegExp(pattern, "g"))].map(() => name),
+    );
+
+  it("R20: makes one connection, in realtime.ts", () => {
+    expect("createConnection({").toMatch(/\bcreateConnection\(/);
+    expect(holding(/\bcreateConnection\(/)).toEqual(["realtime.ts"]);
+  });
+
+  it("R20: subscribes to the live frames in no other file", () => {
+    expect("connection.subscribeLive(f)").toMatch(/subscribeLive\(/);
+    expect(
+      holding(/subscribeLive\(/).filter((name) => name !== "realtime.ts"),
+    ).toEqual([]);
+  });
+
+  it("R20: client.ts imports nothing from realtime.ts", () => {
+    const imports = /from\s+["']\.\/realtime["']/;
+    expect('import { connection } from "./realtime";').toMatch(imports);
+    expect(app.find(([name]) => name === "client.ts")![1]).not.toMatch(imports);
+  });
+
+  it("R20: binds before the app is mounted", () => {
+    const main = app.find(([name]) => name === "main.tsx")![1];
+    const call = main.indexOf("bindRealtime();");
+    expect(call).toBeGreaterThanOrEqual(0);
+    expect(call).toBeLessThan(main.indexOf("createRoot("));
+  });
+
+  it("R21: realtime.ts holds no sentence", () => {
+    const text = app.find(([name]) => name === "realtime.ts")![1];
+    expect(sentences(text)).toEqual([]);
   });
 });
