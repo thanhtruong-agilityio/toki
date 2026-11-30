@@ -1,0 +1,107 @@
+# Check the date and time rules on the phone's JavaScript engine design
+
+Date: 2026-11-30 · Status: draft for review
+Intent: docs/intents/mobile-datetime-hermes.md (Huy Nguyen)
+Ticket: TOKI-151
+
+## Goal
+The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` use `Intl` with a named IANA zone and the `en-GB` and `vi` languages. Their tests run only under Node, which ships full ICU data. The phone app runs the same code on Hermes, whose `Intl` depends on the platform. This work runs the same cases on Hermes in the development build on iOS and on Android, compares each result with Node's, records the outcome, and closes any gap with an `Intl` polyfill that only `apps/mobile` loads. Engineers then know, before MOB-08 to MOB-18 build screens, whether the app needs a polyfill and what it costs.
+
+## Scope
+- In:
+  - A fixed table of cases (functions, instants, zones, languages) that covers every requirement of the date and time rules that reads `Intl`, and `formatNumber` of `@toki/i18n`.
+  - A Node script that runs the cases and writes the expected results to a committed file.
+  - A development-only screen in `apps/mobile` that runs the same cases on Hermes and reports each difference.
+  - One run on an iOS simulator and one on an Android emulator, recorded in `docs/mobile-intl-check.md`.
+  - An `Intl` polyfill loaded only by `apps/mobile`, if a case fails, and its added size.
+- Out (not now):
+  - Running the Vitest files themselves on Hermes (concern 1). The test harness: MOB-07. Mobile CI: MOB-06.
+  - i18n on native (MOB-17) and any screen a member sees.
+  - Any change to `packages/shared`, `packages/i18n` or the web app, unless a case shows a bug that Node also has (concern 3).
+  - `Intl.Collator` in `packages/client-core/src/conversations/names.ts`: it is recorded as one extra case, but a gap there is left to MOB-21 (concern 6).
+
+## Requirements
+- R1. A case file `apps/mobile/src/dev/intl-cases.ts` lists the cases as data, each with an id, the function of `@toki/shared` or `@toki/i18n` it calls, and its arguments.
+- R2. The cases call each of `formatTime`, `formatDate`, `formatDay`, `formatDateTime`, `zonedParts`, `utcOffsetMinutes`, `atLocalTime`, `isValidTimeZone`, `validateDateTime`, `validateDateNotPast` and `quickTimeChoices` of `@toki/shared`, and `formatNumber` of `@toki/i18n` with `en` and `vi`.
+- R3. The cases use at least these zones: `Asia/Ho_Chi_Minh`, `Asia/Kolkata`, `Asia/Kathmandu`, `Europe/London`, `America/New_York`, `Australia/Lord_Howe`, `Pacific/Chatham`, `Etc/UTC`, and the bad names `Mars/Phobos`, `""` and `+07:00`.
+- R4. The cases use at least these instants in each good zone: the clock set forward and set back in 2026 in `Europe/London`, `America/New_York` and `Australia/Lord_Howe` (one minute before, at, and one minute after each change); 31 Dec 2026 23:59 and 1 Jan 2027 00:00 in the zone; 29 Feb 2028; `0`; a negative instant; and `MAX_INSTANT`.
+- R5. The cases of `formatNumber` use `0`, `999`, `1000`, `1234567`, `-42` and `3.5`, in `en` and in `vi`.
+- R6. One case calls `Intl.Collator("vi", { sensitivity: "accent" }).compare` on the pairs `"a"`/`"á"`, `"đ"`/`"d"` and `"Ánh"`/`"anh"`, so the result of `client-core` sorting is known.
+- R7. `pnpm --filter @toki/mobile intl:expected` runs the cases under Node 22 and writes `apps/mobile/src/dev/intl-expected.json`, one entry per case id with its result as JSON.
+- R8. `pnpm --filter @toki/mobile intl:expected --check` exits 0 when the committed file equals what the cases give under Node, 1 when it differs (and names each case id), and 2 on a wrong call.
+- R9. The script runs the cases with `TZ=UTC` and with `TZ=Pacific/Auckland` and exits 1 when the two runs differ, so no case reads the machine's zone (date-time-rules spec, R17).
+- R10. A route `apps/mobile/src/app/dev/intl-check.tsx` runs every case on Hermes and shows the number of cases, the number that match the expected file, and the id, expected value and actual value of each case that does not.
+- R11. The route logs one JSON line to the Metro console with the platform, its OS version, the Hermes version, the number of cases, and the list of failing case ids.
+- R12. The route is reachable only when `__DEV__` is true; in a release build it is not registered and its files are not in the bundle.
+- R13. The check is run once on an iOS simulator and once on an Android emulator, each with the SDK's default OS image, and `docs/mobile-intl-check.md` records for each: the date, the commit, the device, the OS version, the Hermes version, the console line of R11, and a screenshot of the route.
+- R14. When every case matches on both platforms, `docs/mobile-intl-check.md` states that no polyfill is needed, and the ticket adds no dependency.
+- R15. When a case fails, the fix is a polyfill from `@formatjs` that covers only the failing `Intl` feature (and its locale or zone data), added to `apps/mobile/package.json` alone and imported by a new entry file `apps/mobile/index.ts` before it imports `expo-router/entry`, so it loads before any code of `@toki/shared`, `@toki/i18n` or `@toki/client-core`.
+- R16. After a polyfill is added, the check of R13 is run again on both platforms and every case matches, except the `Intl.Collator` cases of R6, which are only recorded.
+- R17. When a polyfill is added, `docs/mobile-intl-check.md` records its packages and versions, and the size of the iOS and Android bundles from `npx expo export` before and after, in kilobytes.
+- R18. No file of `packages/shared`, `packages/i18n`, `packages/client-core` or `apps/web` changes, and `packages/shared/package.json` and `packages/i18n/package.json` gain no dependency.
+- R19. `pnpm typecheck`, `pnpm lint` and `pnpm format:check` exit 0 at the root.
+
+## Design
+### Why compare with Node rather than run the tests
+The Vitest files import `vitest` and run under Node. Running them on Hermes would need a test runner inside the app, which is MOB-07's work. The cases instead call the same exported functions with the inputs that the date-time-rules tests use, and compare the result with Node's, which the tests already prove right. A case that matches on Hermes therefore gives the result the tests require.
+
+### Files
+```
+apps/mobile/
+├─ package.json                  adds the script intl:expected
+├─ scripts/intl-expected.ts      runs the cases under Node; --check
+├─ src/dev/intl-cases.ts         the cases (R1 to R6)
+├─ src/dev/intl-expected.json    the expected results (R7)
+├─ src/dev/run-cases.ts          runs the cases and compares; used by the script and the route
+└─ src/app/dev/intl-check.tsx    the route (R10 to R12)
+docs/mobile-intl-check.md        the record (R13, R14, R17)
+```
+`run-cases.ts` imports only `@toki/shared`, `@toki/i18n` and the case file, so the same code runs under Node and on Hermes. Results are compared as JSON text; `null` and `undefined` are kept apart.
+
+### Where the check runs
+In the development build on a simulator and an emulator (concern 1). The cloud container has no Xcode and no Android emulator, so the runs happen on the product owner's Mac through Remote Control, as for TOKI-146 R10 and R11. The Mac's Xcode must be the version that Expo SDK 58 needs before the iOS run.
+
+### If a polyfill is needed
+`@formatjs/intl-getcanonicallocales`, `intl-locale`, `intl-pluralrules`, `intl-numberformat` and `intl-datetimeformat` load in that order, each only when its `shouldPolyfill` says so, with locale data for `en` and `vi` and the zone data `add-golden-tz`. Only the packages for the failing feature are added (R15). The skeleton's `"main"` is `expo-router/entry`; with a polyfill it becomes `./index.ts`, whose first line imports `src/polyfills.ts` and whose second imports `expo-router/entry`, so nothing runs before the polyfill.
+
+## Testing
+- R1 to R6 are checked by reading the case file against this spec.
+- R7 to R9 are checked by running the script, then changing one expected value by hand and seeing `--check` exit 1 and name the case, then a call with an unknown option exiting 2.
+- R10 to R13 are checked by the two runs on the Mac, recorded in `docs/mobile-intl-check.md`.
+- R12 is checked by `npx expo export --platform ios` with `NODE_ENV=production` and a search of the bundle for `intl-check`, which finds nothing.
+- R14 to R17 are checked by reading the record and `apps/mobile/package.json`.
+- R18 is checked with `git diff --stat main`.
+- R19 is checked by running the three commands.
+- No data of a member is used; the cases are fixed values.
+
+## Data safety
+- The cases and the record hold no secret and no personal data. Screenshots show only case ids and values.
+
+## How each constraint in the intent is met
+| Constraint | Met by |
+| :---- | :---- |
+| Blueprint ticket MOB-19: the shared date and time tests run on the phone's JavaScript engine; an `Intl` polyfill if one fails. Size S | R1 to R13 run the cases of the tests on Hermes; R15 to R17 add the polyfill when one fails. |
+| Milestone MM1, outcome IM02 | The record tells MOB-08 to MOB-18 whether a polyfill is in place before they build components. |
+| Start MM1 with a short spike on this ticket and on MOB-03 | Scope is one case table, one script, one route and one record. |
+| Needs TOKI-146 (MOB-03) | The route lives in the app TOKI-146 creates; the ticket is built after its code is merged. |
+| The rules read no clock and no ambient setting (R17 of the date-time-rules spec) | R9 runs the cases in two machine zones. |
+| No runtime dependency in `packages/shared`; no global outside the allow list | R15 adds the polyfill to `apps/mobile` only; R18. |
+| Times show as `HH:mm`; dates use the module's own name tables | R2 to R4 compare those results exactly. |
+| The web app's behaviour and its tests do not change | R18. |
+| The app runs as a development build, not in Expo Go | R13 runs the development build. |
+| Not in this ticket: MOB-07, MOB-06, MOB-17, any screen | Scope "Out"; the route is development-only (R12). |
+
+## Open questions from the intent
+- Where do the tests run on Hermes: inside the development build on a simulator and an emulator, or in the Hermes command-line engine? Not answered. See concern 1.
+- Which tests count? Not answered. See concern 2.
+- If a test fails, is the fix an `Intl` polyfill loaded only in `apps/mobile`, or a change in the shared module? Not answered. See concern 3.
+- Is a polyfill's added app size acceptable, and up to what size? Not answered. See concern 4.
+- Does the check stay as a test that later runs in mobile CI, or is it a one-time record? Not answered. See concern 5.
+
+## Areas of concern
+1. The Hermes command-line engine runs on Linux and could run in CI, but it is built without the platform `Intl` that the app uses on iOS and Android, so a pass there says nothing about a phone. Running the Vitest files on a phone needs a test runner in the app (MOB-07). Recommended: compare the exported functions with Node's results inside the development build, on an iOS simulator and an Android emulator (Design). Not decided. Owner: Huy Nguyen (product owner).
+2. A chosen subset could miss the case that fails, and the full set is cheap because each case is one call. Recommended: every function that reads `Intl` (R2), with the zones and instants of the date-time-rules tests plus the zones with half-hour, 45-minute and 30-minute daylight steps (R3, R4), and `formatNumber` in both languages (R5). Not decided. Owner: Huy Nguyen (product owner).
+3. Changing the shared module to avoid `Intl` would mean shipping zone rules inside `packages/shared`, a runtime dependency that its spec bans (R18 of the date-time-rules spec). Recommended: the fix is a `@formatjs` polyfill in `apps/mobile` only (R15); a change to shared code is made only for a bug that Node also shows, in its own ticket. Not decided. Owner: Huy Nguyen (product owner).
+4. The size a polyfill adds is not known until a case fails, and the zone data alone can add several hundred kilobytes. Recommended: no limit in this ticket; record the size (R17), and if it is over 500 KB per platform, ask the product owner before the ticket is merged. Not decided. Owner: Huy Nguyen (product owner).
+5. A one-time record goes stale when the Expo SDK, React Native or Hermes is upgraded. Recommended: keep the route and the script, so the check can be run again by hand after an upgrade; MOB-07 decides whether its simulator runner opens the route, and MOB-06 runs `intl:expected --check` on every pull request. Not decided. Owner: Huy Nguyen (product owner).
+6. `client-core` sorts names with `Intl.Collator("vi")`, which the intent does not name. Recommended: record its result as cases (R6) so the gap is known, and leave any fix to MOB-21 ("`client-core` for apps"). Not decided. Owner: Huy Nguyen (product owner).
