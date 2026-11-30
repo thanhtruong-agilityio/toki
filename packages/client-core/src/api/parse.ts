@@ -83,6 +83,12 @@ function walk(schema: AnySchema): AnySchema {
       ...def,
       innerType: walk(def.innerType as AnySchema),
     });
+  } else if (def.type === "record") {
+    // Every key of a record is data, so none is dropped (TOKI-039 R2).
+    result = cloneWith(schema, {
+      ...def,
+      valueType: walk(def.valueType as AnySchema),
+    });
   } else if (def.type === "union") {
     const options = (def.options as AnySchema[]).map(walk);
     const ordered = options

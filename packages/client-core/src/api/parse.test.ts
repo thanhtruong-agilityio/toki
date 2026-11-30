@@ -1,5 +1,6 @@
 import {
   AddMembersResponseSchema,
+  catchUpAnswerSchema,
   BootstrapResponse,
   BrowseChannelsResponseSchema,
   ChangeChannelResponseSchema,
@@ -174,6 +175,7 @@ describe("lenient: the schema types of the shared response schemas", () => {
       AddMembersResponseSchema,
       LeaveChannelResponseSchema,
       RemoveMemberResponseSchema,
+      catchUpAnswerSchema,
     ];
     const seen = new Set<string>();
     const visit = (schema: unknown): void => {
@@ -183,6 +185,7 @@ describe("lenient: the schema types of the shared response schemas", () => {
       if (def.type === "object")
         Object.values(def.shape as object).forEach(visit);
       if (def.type === "array") visit(def.element);
+      if (def.type === "record") visit(def.valueType);
       if (def.type === "union") (def.options as unknown[]).forEach(visit);
       if (["optional", "nullable"].includes(def.type as string))
         visit(def.innerType);
@@ -203,11 +206,30 @@ describe("lenient: the schema types of the shared response schemas", () => {
         "number",
         "object",
         "optional",
+        "record",
         "string",
         "union",
         "unknown",
       ].sort(),
     );
+  });
+});
+
+describe("lenient: a record (the data of an event, TOKI-039 R2)", () => {
+  const schema = z.object({
+    data: z.record(z.string(), z.object({ a: z.number() })),
+  });
+
+  it("keeps every key of the record and walks each value", () => {
+    const value = { data: { x: { a: 1, extra: 2 }, y: { a: 3 } } };
+    expect(parse(schema, value).data).toEqual({
+      data: { x: { a: 1 }, y: { a: 3 } },
+    });
+  });
+
+  it("refuses a value of the wrong type and a record that is not an object", () => {
+    expect(parse(schema, { data: { x: { a: "1" } } }).success).toBe(false);
+    expect(parse(schema, { data: [] }).success).toBe(false);
   });
 });
 
