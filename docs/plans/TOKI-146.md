@@ -36,7 +36,7 @@
 
 ## What can break
 
-- **The device builds (R10, R11)** need a Mac with Xcode and Android Studio. The cloud environment has neither (and no KVM for an emulator), so the bundles are checked there with `npx expo export --platform ios|android`, and the device runs are done on the engineer's Mac.
+- **The device builds (R10, R11)** need a Mac with Xcode 26 (on macOS 15.6 or later) and, for R11, Android Studio. The cloud environment has neither (and no KVM for an emulator), so the bundles are checked there with `npx expo export --platform ios|android`, and the device runs are done on the engineer's Mac.
 - **`npx expo install --check` (R4)** calls `api.expo.dev`, which the cloud network refuses; there it runs with `EXPO_OFFLINE=1`, which checks against the local `bundledNativeModules.json`. It is run again online on the Mac.
 - **Vitest projects** glob `apps/*`; a project with no test file must not change the count (R19).
 
@@ -72,4 +72,6 @@
 - [ ] `pnpm lint`, `pnpm format:check`, `pnpm test` (counts against `main`), `pnpm build`, `pnpm size`, `git status --porcelain` after a prebuild.
 
 ### Task 4: the devices (R10, R11)
-- [ ] On a Mac: `pnpm --filter @toki/mobile ios`, then `android`; a screenshot of each, showing the three lines of R7, attached to the pull request.
+- [ ] On a Mac: `pnpm --filter @toki/mobile ios`; a screenshot showing the three lines of R7, attached to the pull request (R10).
+- R11 (Android) is deferred: on 2026-11-30 the owner decided that, for now, the app is verified on iOS only, and Android is verified later. Until then, `npx expo export --platform android` and the Android package name of R5 stand in for it.
+- R10 is blocked on the Mac: SDK 58 needs Swift 6.2 (Xcode 26), and Xcode 26 needs macOS 15.6 or later. The Mac has macOS 15.3.1 and Xcode 16.4, where the build stops at `ExpoModulesJSI` (`package 'apple' is using Swift tools version 6.2.0 but the installed version is 6.1.0`).
