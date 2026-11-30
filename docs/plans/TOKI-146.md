@@ -19,6 +19,7 @@
 - Pinned exactly (no `^` or `~`): `expo` 58.1.0, `expo-router` 58.0.33, `expo-dev-client` 58.0.22, `expo-constants` 58.0.16, `expo-linking` 58.0.17, `expo-status-bar` 58.0.5, `react` 19.3.0, `react-dom` 19.3.0, `react-native` 0.88.1, `react-native-safe-area-context` 5.11.1, `react-native-screens` 4.30.1, `@types/react` 19.3.3.
 - `react-dom` 19.3.0 is listed because `@expo/metro-runtime` peer-depends on it; without it pnpm brings the web app's 19.3.1, which asks for `react` ^19.3.1, and `pnpm peers check` fails.
 - iOS builds of SDK 58 need Xcode 26 (Swift 6.2), which needs macOS 15.6 or later.
+- `experiments.typedRoutes` is on in `app.config.ts`. Without it, Expo removes `expo-env.d.ts` and `.expo/types/**/*.ts` from the `include` of `tsconfig.json` (R14) and rewrites the file each time Metro starts, so `git status` is not clean after a run (R13). With it, Expo writes `expo-env.d.ts`, `.expo/types` and its own `apps/mobile/.gitignore` (which ignores `expo-env.d.ts`); that `.gitignore` is committed as Expo writes it.
 
 ## Global constraints
 
@@ -72,6 +73,5 @@
 - [ ] `pnpm lint`, `pnpm format:check`, `pnpm test` (counts against `main`), `pnpm build`, `pnpm size`, `git status --porcelain` after a prebuild.
 
 ### Task 4: the devices (R10, R11)
-- [ ] On a Mac: `pnpm --filter @toki/mobile ios`; a screenshot showing the three lines of R7, attached to the pull request (R10).
-- R11 (Android) is deferred: on 2026-11-30 the owner decided that, for now, the app is verified on iOS only, and Android is verified later. Until then, `npx expo export --platform android` and the Android package name of R5 stand in for it.
-- R10 is blocked on the Mac: SDK 58 needs Swift 6.2 (Xcode 26), and Xcode 26 needs macOS 15.6 or later. The Mac has macOS 15.3.1 and Xcode 16.4, where the build stops at `ExpoModulesJSI` (`package 'apple' is using Swift tools version 6.2.0 but the installed version is 6.1.0`).
+- [x] On the Mac: `pnpm --filter @toki/mobile android` on a Pixel 7 emulator (API 36, arm64; JDK 17 and the Android command-line tools from Homebrew, no Android Studio). Gradle `BUILD SUCCESSFUL`; the development build (`dev.toki.mobile`, not Expo Go) shows the three lines of R7 with no red screen. Screenshot attached to the pull request (R11).
+- R10 (iOS) is deferred: SDK 58 needs Swift 6.2 (Xcode 26), Xcode 26 needs macOS 15.6 or later, and the Mac (macOS 15.3.1, Xcode 16.4) has no disk room for the update, Xcode 26 and the iOS 26 simulator. On 2026-11-30 the owner chose the Android emulator for now; iOS is verified when a Mac with room is available. Until then, `npx expo export --platform ios` and the bundle identifier of R5 stand in for it.

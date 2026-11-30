@@ -10,6 +10,10 @@ const config: ExpoConfig = {
   ios: { bundleIdentifier: "dev.toki.mobile" },
   android: { package: "dev.toki.mobile" },
   plugins: ["expo-router"],
+  // Typed routes make Expo write expo-env.d.ts and .expo/types (both ignored
+  // by git), which the tsconfig include list of R14 names; without them Expo
+  // rewrites tsconfig.json each time Metro starts.
+  experiments: { typedRoutes: true },
 };
 
 export default config;
