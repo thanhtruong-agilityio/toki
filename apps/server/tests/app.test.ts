@@ -96,9 +96,11 @@ describe("prefix (R10)", () => {
     expect((await app.inject({ url: "/ok" })).statusCode).toBe(404);
   });
 
-  it("refuses to register a route outside /api/v1 other than /healthz", () => {
+  // The websocket is the second path outside the prefix (TOKI-038 R1).
+  it("refuses to register a route outside /api/v1 other than /healthz and /ws", () => {
     const app = buildApp({ config, mail: fakeMail().layer });
     expect(() => app.get("/outside", async () => ({}))).toThrow(/\/api\/v1/);
+    expect(() => app.get("/ws", async () => ({}))).not.toThrow();
   });
 });
 
