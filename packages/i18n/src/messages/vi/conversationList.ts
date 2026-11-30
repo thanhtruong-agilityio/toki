@@ -19,6 +19,11 @@ export const conversationList = {
   direct: {
     add: "Tin nhắn mới",
   },
+  header: {
+    find: "Tìm một hội thoại",
+    online: "Trực tuyến",
+    offline: "Ngoại tuyến",
+  },
   empty: {
     title: "Không có hội thoại phù hợp",
     description: "Thử bộ lọc khác.",

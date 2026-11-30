@@ -179,9 +179,10 @@ for (const scheme of ["light", "dark"] as const) {
       await expect(chips).toHaveCount(3);
       await expect(chips.nth(1)).toHaveCSS("background-color", HOVER);
       await expect(chips.nth(1)).toHaveCSS("color", rgb(side.muted));
-      await expect(page.locator(".convs .ch h2")).toHaveCSS(
+      // The heading of the column is the workspace name of the Classic header (TOKI-149 R8).
+      await expect(page.locator(".convs .wsname")).toHaveCSS(
         "color",
-        rgb(side.muted),
+        rgb(side.ink),
       );
     });
 

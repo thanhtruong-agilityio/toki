@@ -37,6 +37,10 @@
   color: var(--danger);
 }
 
+.menu button .mck {
+  margin-left: auto;
+}
+
 .menu button[aria-disabled="true"] {
   opacity: 0.5;
   cursor: not-allowed;
