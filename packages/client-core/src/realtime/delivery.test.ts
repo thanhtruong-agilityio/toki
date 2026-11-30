@@ -446,24 +446,6 @@ describe("the hand-offs during a catch-up (R19)", () => {
   });
 });
 
-describe("a reload and the stores (R16)", () => {
-  it("R16: touches no store: the app's reload alone does", async () => {
-    const c = made(0);
-    const stores = { windows: ["general"], waiting: ["draft"], cache: [1] };
-    const seen: string[] = [];
-    c.catchUp.mockRejectedValueOnce(expired());
-    c.reload.mockImplementationOnce(async () => {
-      seen.push(JSON.stringify(stores));
-      return 10;
-    });
-    const before = JSON.stringify(stores);
-    await c.ready(10);
-    expect(seen).toEqual([before]);
-    expect(JSON.stringify(stores)).toBe(before);
-    expect(c.reload.mock.calls).toEqual([[]]);
-  });
-});
-
 describe("a request that fails (R17)", () => {
   it.each([
     ["network", failure({ kind: "network" })],

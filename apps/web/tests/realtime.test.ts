@@ -10,6 +10,7 @@ import {
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { fakeTimers } from "../../../packages/client-core/src/api/test-support";
 import { FakeSocket } from "../../../packages/client-core/src/realtime/test-support";
+import { conversations } from "../src/client";
 import {
   bindRealtime,
   connection as appConnection,
@@ -143,6 +144,7 @@ const flush = async () => {
 afterEach(() => {
   appConnection.stop();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe("start and stop with the session (R20)", () => {
@@ -359,6 +361,52 @@ describe("the parts of the app (R19, R20)", () => {
     expect(asked).toEqual(["/api/v1/events?after=0&limit=500"]);
     sockets[0]!.event(6);
     await vi.waitFor(() => expect(appConnection.getState().cursor).toBe(6));
+  });
+
+  it("R16: a reload of the app calls the store's refresh and reads, nothing else", async () => {
+    // Every method of the one conversation store, watched.
+    const spies = Object.keys(conversations).map(
+      (name) =>
+        [
+          name,
+          vi.spyOn(conversations, name as keyof typeof conversations),
+        ] as const,
+    );
+    const spy = (name: string) => spies.find(([n]) => n === name)![1];
+    spy("refresh").mockImplementation((async () => {}) as never);
+    spy("getEventNumber").mockImplementation((() => 12) as never);
+    const sockets: FakeSocket[] = [];
+    vi.stubGlobal(
+      "WebSocket",
+      class extends FakeSocket {
+        constructor(url: string) {
+          super(url);
+          sockets.push(this);
+        }
+      },
+    );
+    vi.stubGlobal("fetch", async () => {
+      const error = { code: "events_expired", message: "Expired." };
+      return new Response(JSON.stringify({ error }), {
+        status: 410,
+        headers: { "content-type": "application/json" },
+      });
+    });
+    appConnection.start(0);
+    sockets[0]!.ready(12);
+    await vi.waitFor(() =>
+      expect(appConnection.getState()).toMatchObject({
+        cursor: 12,
+        catchingUp: false,
+      }),
+    );
+    const called = spies.filter(([, s]) => s.mock.calls.length > 0);
+    expect(called.map(([name]) => name).sort()).toEqual([
+      "getEventNumber",
+      "getState",
+      "refresh",
+    ]);
+    expect(spy("refresh")).toHaveBeenCalledTimes(1);
   });
 
   it("R20: binds the app's connection", () => {
