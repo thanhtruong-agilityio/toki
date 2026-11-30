@@ -172,7 +172,13 @@ describe("the dialogs of TOKI-034 (R30)", () => {
       await screen.findByRole("dialog", { name: "Browse channels" }),
     ).toBeTruthy();
     await user.keyboard("{Escape}");
-    await user.click(screen.getByRole("button", { name: "New message" }));
+    // The list's "+"; the rail has a button of the same name (TOKI-147 R4).
+    await user.click(
+      within(document.querySelector<HTMLElement>("aside.convs")!).getByRole(
+        "button",
+        { name: "New message" },
+      ),
+    );
     expect(
       await screen.findByRole("dialog", { name: "New message" }),
     ).toBeTruthy();

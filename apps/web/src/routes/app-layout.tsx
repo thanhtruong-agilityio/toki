@@ -27,8 +27,10 @@ import { ConversationStarters } from "../features/ConversationStarters";
 import { useConversationSelector } from "../conversation-list/use-conversations";
 import { personHue } from "../people/person-hue";
 import { useSession } from "../useSession";
+import { RailActions } from "../layout/RailActions";
 import {
   currentSectionId,
+  railSections,
   visibleSections,
   type Role,
   type SectionRow,
@@ -167,14 +169,17 @@ function ShellBody({
     role ?? (user?.role as Role | undefined),
     list,
   );
-  const navSections: NavSection[] = visible.map((row) => ({
-    id: row.id,
-    icon: row.icon,
-    label: t(row.labelKey),
-    href: row.to,
-    tab: row.tab,
-    more: row.more,
-  }));
+  const navSections: NavSection[] = railSections(visible, narrow).map(
+    (row) => ({
+      id: row.id,
+      icon: row.icon,
+      label: t(row.labelKey),
+      href: row.to,
+      tab: row.tab,
+      more: row.more,
+      disabled: row.disabled,
+    }),
+  );
 
   // The card of the signed-in person (TOKI-099 R1); with none, the shell draws no card.
   const account: UserCardAccount | undefined = user
@@ -182,6 +187,9 @@ function ShellBody({
         label: t("account.menu.label"),
         name: user.displayName,
         hue: personHue(user.id),
+        // A fixed dot until presence exists (TOKI-147 R5).
+        presence: "active",
+        presenceLabel: t("account.presenceActive"),
         detail: signingOut ? t("account.signingOut") : accountDetail(user, t),
         triggerProps: {
           ...trigger.triggerProps,
@@ -195,6 +203,7 @@ function ShellBody({
       <AppShell
         account={account}
         sections={navSections}
+        navFooter={<RailActions />}
         currentSection={currentSectionId(visible, pathname) ?? ""}
         list={<ConversationListPane />}
         chatOpen={pathname.startsWith("/c/")}
