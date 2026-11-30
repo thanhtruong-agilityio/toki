@@ -5,7 +5,7 @@ import {
   type MouseEvent,
 } from "react";
 import { cx } from "../../internal/cx";
-import { Icon, type IconName } from "../../icons";
+import { CheckIcon, Icon, type IconName } from "../../icons";
 import { MenuContext } from "./Menu";
 
 export const menuItemVariants = ["default", "danger"] as const;
@@ -13,12 +13,14 @@ export type MenuItemVariant = (typeof menuItemVariants)[number];
 
 export type MenuItemProps = Omit<
   ComponentPropsWithoutRef<"button">,
-  "type" | "role" | "tabIndex" | "disabled"
+  "type" | "role" | "tabIndex" | "disabled" | "aria-checked"
 > & {
   icon?: IconName;
   variant?: MenuItemVariant;
   // Sets aria-disabled, not the attribute: the item stays focusable (R18).
   disabled?: boolean;
+  // Makes the item one choice of a set: role menuitemradio, with the check mark when true.
+  checked?: boolean;
 };
 
 export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
@@ -27,6 +29,7 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
       icon,
       variant = "default",
       disabled,
+      checked,
       className,
       onClick,
       children,
@@ -46,7 +49,8 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
         {...rest}
         ref={ref}
         type="button"
-        role="menuitem"
+        role={checked === undefined ? "menuitem" : "menuitemradio"}
+        aria-checked={checked}
         tabIndex={-1}
         aria-disabled={disabled ? true : undefined}
         className={cx(variant === "danger" && "dng", className) || undefined}
@@ -54,6 +58,7 @@ export const MenuItem = forwardRef<HTMLButtonElement, MenuItemProps>(
       >
         {icon ? <Icon name={icon} /> : null}
         <span>{children}</span>
+        {checked === true ? <CheckIcon className="mck" /> : null}
       </button>
     );
   },

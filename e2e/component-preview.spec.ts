@@ -589,19 +589,19 @@ test.describe("section order, icons, tokens (R5, R9, R11)", () => {
     expect(faces.map((face) => face.status)).toEqual(Array(7).fill("loaded"));
   });
 
-  test("R9: 43 icon cells, each captioned with its name, and a row of four sizes", async ({
+  test("R9: 44 icon cells, each captioned with its name, and a row of four sizes", async ({
     page,
   }) => {
     await page.goto("/preview.html");
     const section = page.locator('section[data-section="icons"]');
     const cells = section.locator("[data-icon]");
-    await expect(cells).toHaveCount(43);
-    await expect(section).toHaveAttribute("data-count", "43");
+    await expect(cells).toHaveCount(44);
+    await expect(section).toHaveAttribute("data-count", "44");
     const names = await cells.evaluateAll((nodes) =>
       nodes.map((node) => node.getAttribute("data-icon")),
     );
-    expect(new Set(names).size).toBe(43);
-    for (let i = 0; i < 43; i++) {
+    expect(new Set(names).size).toBe(44);
+    for (let i = 0; i < 44; i++) {
       const cell = cells.nth(i);
       await expect(cell.locator("svg.ic")).toHaveCount(1);
       await expect(cell.locator("figcaption, .pv-icon-name")).toHaveText(

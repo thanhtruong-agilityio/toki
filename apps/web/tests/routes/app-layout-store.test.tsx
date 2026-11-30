@@ -172,7 +172,10 @@ describe("the dialogs of TOKI-034 (R30)", () => {
       await screen.findByRole("dialog", { name: "Browse channels" }),
     ).toBeTruthy();
     await user.keyboard("{Escape}");
-    await user.click(screen.getByRole("button", { name: "New message" }));
+    // The last of the two is the '+'; the first is the compose button of Classic (TOKI-149).
+    await user.click(
+      screen.getAllByRole("button", { name: "New message" }).at(-1)!,
+    );
     expect(
       await screen.findByRole("dialog", { name: "New message" }),
     ).toBeTruthy();
