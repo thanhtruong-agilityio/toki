@@ -40,6 +40,9 @@ test.describe("R24: the screenshots of the six views match the committed images"
           // Tighter than the 0.01 that R24 allows: on a page this tall, 0.01
           // lets a change of the accent colour pass.
           maxDiffPixelRatio: 0.001,
+          // A pixel counts from half of Playwright's default colour distance: at
+          // 0.2, teal turned into indigo counts as the same pixel.
+          threshold: 0.1,
           timeout: 20_000,
         });
       });
