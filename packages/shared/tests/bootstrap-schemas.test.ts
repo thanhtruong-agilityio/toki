@@ -47,6 +47,7 @@ const dm = {
   isMuted: false,
   isStarred: true,
   memberIds: [id(1), id(2)],
+  lastMessageAt: null,
 };
 const group = {
   ...dm,

@@ -9,6 +9,7 @@
     "db:generate": "drizzle-kit generate",
     "emergency:link": "tsx --env-file-if-exists=../../.env src/cli/emergency-link.ts",
     "db:migrate": "tsx --env-file-if-exists=../../.env src/db/migrate-cli.ts",
+    "backfill:join-lines": "tsx --env-file-if-exists=../../.env src/cli/backfill-join-lines.ts",
     "test:unit": "vitest run --config vitest.config.ts"
   },
   "dependencies": {

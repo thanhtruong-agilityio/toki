@@ -76,6 +76,7 @@ export function bootstrapBody(): BootstrapResponse {
         isMuted: false,
         isStarred: true,
         memberIds: [ME, id(2)],
+        lastMessageAt: null,
       },
       {
         id: id(21),
@@ -88,6 +89,7 @@ export function bootstrapBody(): BootstrapResponse {
         isMuted: false,
         isStarred: false,
         memberIds: [ME, id(4)],
+        lastMessageAt: null,
       },
       {
         id: id(22),
@@ -100,6 +102,7 @@ export function bootstrapBody(): BootstrapResponse {
         isMuted: false,
         isStarred: false,
         memberIds: [ME, id(2), id(3)],
+        lastMessageAt: null,
       },
     ],
     eventNumber: 41,

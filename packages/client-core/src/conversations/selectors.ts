@@ -9,9 +9,23 @@ import type {
   Unread,
 } from "./types";
 
-// Direct conversations are ordered by name until the latest message of a
-// conversation exists (TOKI-032 R18; TOKI-037 changes this one function).
-export const compareDirect = compareByName;
+type Item = { row: ListRow; entry: BootstrapConversation };
+
+// The time the server gave; the store never computes it (TOKI-037 R21).
+const lastOf = (entry: BootstrapConversation) =>
+  entry.kind === "channel" ? null : entry.lastMessageAt;
+
+// Direct messages and groups (F09): the one with the newest message first, one
+// with no message after those that have one, and by name when the times are
+// equal. The times are ISO 8601 UTC of one shape, so they compare as text.
+export function compareDirect(a: Item, b: Item): number {
+  const x = lastOf(a.entry);
+  const y = lastOf(b.entry);
+  if (x === y) return compareByName(a.row, b.row);
+  if (x === null) return 1;
+  if (y === null) return -1;
+  return x < y ? 1 : -1;
+}
 
 const NO_UNREAD: Unread = { count: 0, mention: false };
 
@@ -25,7 +39,7 @@ export function buildList(
   query: string,
   filter: ListFilter,
 ): ConversationList {
-  const rows: { row: ListRow; entry: BootstrapConversation }[] = [];
+  const rows: Item[] = [];
   const userId = state.user?.id;
   for (const entry of Object.values(state.conversations)) {
     const name = nameOf(entry.id);
@@ -54,13 +68,14 @@ export function buildList(
     });
   }
   const pick = (keep: (entry: BootstrapConversation) => boolean) =>
-    rows.filter((r) => keep(r.entry)).map((r) => r.row);
-  const starred = pick((e) => e.isStarred).sort(compareByName);
-  const channels = pick((e) => !e.isStarred && e.kind === "channel").sort(
-    compareByName,
-  );
-  const direct = pick((e) => !e.isStarred && e.kind !== "channel").sort(
-    compareDirect,
+    rows.filter((r) => keep(r.entry));
+  const rowsOf = (items: Item[]) => items.map((item) => item.row);
+  const starred = rowsOf(pick((e) => e.isStarred)).sort(compareByName);
+  const channels = rowsOf(
+    pick((e) => !e.isStarred && e.kind === "channel"),
+  ).sort(compareByName);
+  const direct = rowsOf(
+    pick((e) => !e.isStarred && e.kind !== "channel").sort(compareDirect),
   );
   return {
     starred,

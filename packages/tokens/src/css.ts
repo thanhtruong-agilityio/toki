@@ -1,15 +1,18 @@
-import { getTheme, type Theme } from "./theme";
+import { getSideColours, getTheme, type Theme } from "./theme";
 import {
   accents,
   densityValues,
   looks,
+  schemes,
   type Density,
   type Look,
+  type Scheme,
 } from "./tokens";
 
 // Builds the text of tokens.css from the token objects. Pure: no file access.
-// The order of the blocks is fixed (see the spec, Design): Calm, the device
-// block, Focus, the six accent blocks, the two density blocks.
+// The order of the blocks is fixed (see the spec, Design): the six pairs of a
+// look and a scheme (Calm light first), the device block, the eighteen accent
+// blocks, the two density blocks.
 
 type Kind = "color" | "px" | "pct" | "shadow";
 
@@ -86,13 +89,28 @@ const accentNames = [
   "--accent-text",
 ];
 
-function lookLines(look: Look, indent: string): string[] {
-  const scheme = look === "calm" ? "light" : "dark";
-  return [
+function pairLines(look: Look, scheme: Scheme, indent: string): string[] {
+  const lines = [
     `${indent}color-scheme: ${scheme};`,
-    ...declarations(getTheme(look, "teal"), allNames, indent),
+    ...declarations(getTheme(look, scheme, "teal"), allNames, indent),
   ];
+  // The six sidebar colours: in the two Classic blocks only (TOKI-144 R1).
+  if (look === "classic") {
+    const side = getSideColours(scheme);
+    lines.push(
+      `${indent}--side-rail: ${side.rail};`,
+      `${indent}--side-bg: ${side.sideBg};`,
+      `${indent}--side-ink: ${side.ink};`,
+      `${indent}--side-muted: ${side.muted};`,
+      `${indent}--side-line: ${side.line};`,
+      `${indent}--side-hover: ${side.hover};`,
+    );
+  }
+  return lines;
 }
+
+const pairSelector = (look: Look, scheme: Scheme) =>
+  `:root[data-look="${look}"][data-scheme="${scheme}"]`;
 
 function densityLines(density: Density, indent: string): string[] {
   const v = densityValues[density];
@@ -107,27 +125,51 @@ export function toCss(): string {
   const parts: string[] = [
     "/* Generated from src/tokens.ts. Do not edit by hand.\n   Rewrite it with: pnpm --filter @toki/tokens generate */",
   ];
-  parts.push(block(':root, :root[data-eff="calm"]', lookLines("calm", "  ")));
   parts.push(
-    block("@media (prefers-color-scheme: dark)", [
-      block(":root:not([data-eff])", lookLines("focus", "    "), "  "),
-    ]),
+    block(
+      `:root, ${pairSelector("calm", "light")}`,
+      pairLines("calm", "light", "  "),
+    ),
   );
-  parts.push(block(':root[data-eff="focus"]', lookLines("focus", "  ")));
   for (const look of looks) {
-    for (const accent of accents) {
-      if (accent === "teal") continue;
+    for (const scheme of schemes) {
+      if (look === "calm" && scheme === "light") continue;
       parts.push(
-        block(
-          `:root[data-eff="${look}"][data-accent="${accent}"]`,
-          declarations(getTheme(look, accent), accentNames, "  "),
-        ),
+        block(pairSelector(look, scheme), pairLines(look, scheme, "  ")),
       );
     }
   }
+  // A page that has not set data-scheme yet: Calm in the scheme of the device.
+  parts.push(
+    block("@media (prefers-color-scheme: dark)", [
+      block(
+        ":root:not([data-scheme])",
+        pairLines("calm", "dark", "    "),
+        "  ",
+      ),
+    ]),
+  );
+  for (const look of looks) {
+    for (const scheme of schemes) {
+      for (const accent of accents) {
+        if (accent === "teal") continue;
+        parts.push(
+          block(
+            `${pairSelector(look, scheme)}[data-accent="${accent}"]`,
+            declarations(getTheme(look, scheme, accent), accentNames, "  "),
+          ),
+        );
+      }
+    }
+  }
+  // Three attributes strong, like a pair block, and after it: a chosen density
+  // wins over the density of the look in every look and scheme.
   for (const density of ["compact", "comfortable"] as const) {
     parts.push(
-      block(`:root[data-density="${density}"]`, densityLines(density, "  ")),
+      block(
+        `:root:root[data-density="${density}"]`,
+        densityLines(density, "  "),
+      ),
     );
   }
   return parts.join("\n\n") + "\n";

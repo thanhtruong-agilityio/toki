@@ -14,6 +14,10 @@ const NARROW = "(max-width:719px)";
 const OVERLAY = "(min-width:720px)and(max-width:1099px)";
 const BESIDE = "(min-width:956px)and(max-width:1099px)";
 const MONO = '"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace';
+// The selector lists of the looks that share the frame (TOKI-145) and of the two dense looks.
+const FRAME =
+  ':is([data-look="calm"], [data-look="focus"], [data-look="classic"])';
+const DENSE = ':is([data-look="focus"], [data-look="classic"])';
 
 type Row = { media: string | null; selector: string; decl: string };
 const C = (selector: string, decl: string): Row => ({
@@ -81,6 +85,9 @@ const tables: Row[] = [
     "font-size:12px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:18px 0 8px; font-weight:600",
   ),
   C(".sb h3:first-child", "margin-top:0"),
+  // TOKI-139: each heading is the first child of its own `section`, so the rule above would take the
+  // space off every heading; a `section` after a `section` has the prototype's 18 px above it.
+  C(".sb section + section", "margin-top:18px"),
   C(
     ".sechead",
     "display:flex; align-items:center; gap:12px; padding:18px 24px 10px; flex-wrap:wrap",
@@ -151,7 +158,7 @@ const tables: Row[] = [
   C(".ucard .un", "font-weight:600; line-height:1.2; display:block"),
   C(".ucard .us", "font-size:12px; color:var(--muted); display:block"),
   C(".ucard .uct", "flex:1; min-width:0"),
-  C(".app", "--shell-panel:360px; --shell-convs-min:240px"),
+  C(".app", "--shell-panel:360px"),
   C(
     ".convs:focus-visible, .main:focus-visible, .side:focus-visible",
     "outline:none",
@@ -163,107 +170,92 @@ const tables: Row[] = [
   ),
   D(".sidebar", "grid-area:sidebar; display:grid"),
   D(".sh .back-side", "display:none"),
-  // Table E (Calm)
+  // Table E (Calm): the cards (its frame is that of Table F, TOKI-145)
   D(
-    '[data-eff="calm"] .sidebar',
-    'width:272px; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; grid-template-areas:"nav" "user"',
-  ),
-  D(
-    '[data-eff="calm"] .sidebar[data-has-list]',
-    'grid-template-rows:minmax(0,max-content) minmax(var(--shell-convs-min),1fr) auto; grid-template-areas:"nav" "convs" "user"',
-  ),
-  D(
-    '[data-eff="calm"] .nav',
-    "grid-area:nav; display:flex; flex-direction:column; gap:2px; padding:10px 12px 4px; min-height:0",
-  ),
-  D('[data-eff="calm"] .ws', "padding:2px 8px 8px"),
-  D('[data-eff="calm"] .srch', "height:34px; margin-bottom:6px"),
-  D('[data-eff="calm"] .ni', "height:30px; font-size:13.5px"),
-  D('[data-eff="calm"] .ni[data-calm-hidden]', "display:none"),
-  D('[data-eff="calm"] .ni .ic', "width:17px; height:17px"),
-  D(
-    '[data-eff="calm"] .usercard',
-    "padding:4px 0 10px; margin:0 12px; border-top:1px solid var(--line)",
-  ),
-  D(
-    '[data-eff="calm"] .main',
+    '[data-look="calm"] .main',
     "margin:12px 12px 12px 0; border-radius:var(--radius); box-shadow:var(--shadow)",
   ),
   D(
-    '[data-eff="calm"] .side',
+    '[data-look="calm"] .side',
     "margin:12px 12px 12px 0; border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden",
   ),
-  D('[data-eff="calm"] .toast-anchor', "margin:12px 12px 12px 0"),
-  // Table F, Focus rows
+  D('[data-look="calm"] .toast-anchor', "margin:12px 12px 12px 0"),
+  // Table F, the frame of the three looks, then what Focus and Classic have alone
   D(
-    '[data-eff="focus"] .sidebar',
+    `${FRAME} .sidebar`,
     'width:68px; grid-template-columns:68px; grid-template-rows:minmax(0,1fr) auto; grid-template-areas:"nav" "user"',
   ),
   D(
-    '[data-eff="focus"] .app[data-section="home"] .sidebar[data-has-list]',
+    `${FRAME} .app[data-section="home"] .sidebar[data-has-list]`,
     'width:356px; grid-template-columns:68px 288px; grid-template-areas:"nav convs" "user convs"',
   ),
+  D(`${FRAME} .app:not([data-section="home"]) .convs`, "display:none"),
   D(
-    '[data-eff="focus"] .app:not([data-section="home"]) .convs',
-    "display:none",
-  ),
-  D(
-    '[data-eff="focus"] .nav',
+    `${FRAME} .nav`,
     "grid-area:nav; display:flex; flex-direction:column; gap:4px; padding:10px 8px 0; background:var(--bg); border-right:1px solid var(--line); align-items:stretch; min-height:0; overflow:hidden",
   ),
-  D('[data-eff="focus"] .nav-items', "flex:1 1 auto; min-height:0"),
+  D(`${FRAME} .nav-items`, "flex:1 1 auto; min-height:0"),
+  D(`${FRAME} .ws`, "padding:0; justify-content:center; margin-bottom:6px"),
+  D(`${FRAME} .wst`, "display:none"),
   D(
-    '[data-eff="focus"] .ws',
-    "padding:0; justify-content:center; margin-bottom:6px",
-  ),
-  D('[data-eff="focus"] .wst', "display:none"),
-  D(
-    '[data-eff="focus"] .srch',
+    `${FRAME} .srch`,
     "height:36px; justify-content:center; padding:0; background:transparent; border-color:transparent; margin-bottom:6px",
   ),
-  D('[data-eff="focus"] .srch:hover', "background:var(--hover)"),
+  D(`${FRAME} .srch:hover`, "background:var(--hover)"),
+  D(`${FRAME} .srch .t, ${FRAME} .srch .kbd`, "display:none"),
   D(
-    '[data-eff="focus"] .srch .t, [data-eff="focus"] .srch .kbd',
-    "display:none",
-  ),
-  D(
-    '[data-eff="focus"] .ni',
+    `${FRAME} .ni`,
     "flex-direction:column; justify-content:center; gap:3px; height:50px; padding:0; font-size:10.5px; font-weight:500",
   ),
-  D('[data-eff="focus"] .ni .ic', "width:20px; height:20px"),
+  D(`${FRAME} .ni .ic`, "width:20px; height:20px"),
   D(
-    '[data-eff="focus"] .ni .cnt',
+    `${FRAME} .ni .cnt`,
     "position:absolute; top:4px; right:auto; left:calc(50% + 5px); margin:0; min-width:16px; height:16px; font-size:10px; box-shadow:0 0 0 2px var(--bg)",
   ),
   D(
-    '[data-eff="focus"] .ni .cnt.mute',
+    `${FRAME} .ni .cnt.mute`,
     "background:var(--accent); color:var(--on-accent)",
   ),
   D(
-    '[data-eff="focus"] .usercard',
+    `${FRAME} .usercard`,
     "grid-area:user; padding:6px 8px 10px; background:var(--bg); border-right:1px solid var(--line)",
   ),
-  D('[data-eff="focus"] .ucard', "justify-content:center; padding:6px"),
-  D('[data-eff="focus"] .ucard .uct', "display:none"),
+  D(`${FRAME} .ucard`, "justify-content:center; padding:6px"),
+  D(`${FRAME} .ucard .uct`, "display:none"),
   D(
-    '[data-eff="focus"] .convs',
+    `${FRAME} .convs`,
     "border-right:1px solid var(--line); background:var(--bg)",
   ),
-  D('[data-eff="focus"] .side', "border-left:1px solid var(--line)"),
-  D('[data-eff="focus"] .sechead', "padding:14px 20px 8px"),
-  D('[data-eff="focus"] .secbody', "padding:0 20px 20px"),
-  D('[data-eff="focus"] .toolbar', "padding:0 20px 10px"),
+  D('[data-look="calm"] .convs', "border-right:0"),
+  D(`${DENSE} .side`, "border-left:1px solid var(--line)"),
+  D(`${DENSE} .sechead`, "padding:14px 20px 8px"),
+  D(`${DENSE} .secbody`, "padding:0 20px 20px"),
+  D(`${DENSE} .toolbar`, "padding:0 20px 10px"),
+  // Table K, the Classic rows (TOKI-144 R2): a dark rail and a dark column; inside them the colour
+  // names ink, muted, line, hover, bg and surface mean the side colours.
+  D(
+    '[data-look="classic"] .nav, [data-look="classic"] .usercard',
+    "background:var(--side-rail); border-right:1px solid var(--side-line); --bg:var(--side-rail); --surface:var(--side-rail); --ink:var(--side-ink); --ink-2:var(--side-muted); --muted:var(--side-muted); --line:var(--side-line); --hover:var(--side-hover)",
+  ),
+  D(
+    '[data-look="classic"] .convs',
+    "background:var(--side-bg); border-right:1px solid var(--side-line); --bg:var(--side-bg); --surface:var(--side-bg); --ink:var(--side-ink); --ink-2:var(--side-muted); --muted:var(--side-muted); --line:var(--side-line); --hover:var(--side-hover)",
+  ),
+  D(
+    '[data-look="classic"] .ni[aria-current="page"]',
+    "background:var(--side-hover); color:var(--side-ink)",
+  ),
   // Table F, the overlay and the toast anchor beside it
   O(
     ".app[data-panel] .side",
     "grid-area:auto; position:absolute; top:0; right:0; bottom:0; z-index:6; width:min(var(--shell-panel),100%); box-shadow:var(--pop)",
   ),
   B(
-    '[data-eff="calm"] .app[data-panel] .toast-anchor',
+    '[data-look="calm"] .app[data-panel] .toast-anchor',
     "margin-right:calc(var(--shell-panel) + 12px)",
   ),
   B(
-    '[data-eff="focus"] .app[data-panel] .toast-anchor',
+    ':is([data-look="focus"], [data-look="classic"]) .app[data-panel] .toast-anchor',
     "margin-right:var(--shell-panel)",
   ),
   // Table G
@@ -391,9 +383,9 @@ describe("shell.css uses the design system's names (R17)", () => {
       ...readFileSync(tokensCss, "utf8").matchAll(/^\s*(--[a-z0-9-]+)\s*:/gm),
     ].map((m) => m[1]),
   );
-  const own = new Set(["--tabh", "--shell-panel", "--shell-convs-min"]);
+  const own = new Set(["--tabh", "--shell-panel"]);
 
-  test("every var() names a token or one of the three own properties", () => {
+  test("every var() names a token or one of the two own properties", () => {
     const text = readFileSync(file, "utf8");
     for (const m of text.matchAll(/var\(\s*(--[a-z0-9-]+)/g)) {
       expect(tokenNames.has(m[1]!) || own.has(m[1]!), m[1]).toBe(true);
@@ -433,9 +425,9 @@ describe("shell.css uses the design system's names (R17)", () => {
     ]);
   });
 
-  test("no selector names data-look, data-accent or data-density", () => {
+  test("no selector names data-scheme, data-accent or data-density (the shell names the look only)", () => {
     for (const r of rules)
-      expect(r.selector).not.toMatch(/data-(look|accent|density)/);
+      expect(r.selector).not.toMatch(/data-(scheme|accent|density)/);
   });
 
   test("no :hover rule hides an element (D-067)", () => {
@@ -503,6 +495,6 @@ describe("shell.css uses the design system's names (R17)", () => {
 
   test("the narrow rules never name a look (R17)", () => {
     for (const r of rules.filter((x) => x.media === NARROW))
-      expect(r.selector).not.toMatch(/data-eff/);
+      expect(r.selector).not.toMatch(/data-look|data-scheme/);
   });
 });

@@ -1,5 +1,7 @@
-import { and, eq, sql } from "drizzle-orm";
+import { and, asc, eq, sql } from "drizzle-orm";
 import { uuidv7 } from "uuidv7";
+import type { DbClient } from "../../db/client.js";
+import type { RecordChange } from "./changes.js";
 import type { Db } from "./facts.js";
 import { conversationMembers, conversations } from "./schema.js";
 
@@ -54,11 +56,55 @@ export async function getGeneralConversationId(
   return general.id;
 }
 
+// The member rows of the workspace's #general, oldest first, each with the time
+// the person joined and the creator of the channel (TOKI-037 R26). Empty when
+// the workspace has no #general.
+export async function listGeneralMemberJoins(
+  tx: DbClient,
+  workspaceId: string,
+): Promise<
+  {
+    conversationId: string;
+    userId: string;
+    joinedAt: Date;
+    createdBy: string;
+  }[]
+> {
+  return tx
+    .select({
+      conversationId: conversations.id,
+      userId: conversationMembers.userId,
+      joinedAt: conversationMembers.createdAt,
+      createdBy: conversations.createdBy,
+    })
+    .from(conversationMembers)
+    .innerJoin(
+      conversations,
+      eq(conversations.id, conversationMembers.conversationId),
+    )
+    .where(
+      and(
+        eq(conversations.workspaceId, workspaceId),
+        eq(conversations.isGeneral, true),
+      ),
+    )
+    .orderBy(
+      asc(conversationMembers.createdAt),
+      asc(conversationMembers.userId),
+    );
+}
+
 // True when the row was added, false when the person already was a member (the
 // row that exists is not changed). Throws when the workspace has no #general.
+// A row that was added is recorded as the newcomer joining (TOKI-037 R17).
 export async function addMemberToGeneral(
   tx: Db,
-  input: { workspaceId: string; userId: string; createdAt: Date },
+  input: {
+    workspaceId: string;
+    userId: string;
+    createdAt: Date;
+    recordChange?: RecordChange;
+  },
 ): Promise<boolean> {
   const generalId = await getGeneralConversationId(tx, input.workspaceId);
   const added = await tx
@@ -76,5 +122,15 @@ export async function addMemberToGeneral(
       target: [conversationMembers.conversationId, conversationMembers.userId],
     })
     .returning({ userId: conversationMembers.userId });
-  return added.length === 1;
+  if (added.length !== 1) return false;
+  // `tx` keeps the type of the other writes of this file; the caller passes a
+  // database client or a transaction of it.
+  await input.recordChange?.(tx as DbClient, {
+    type: "member_joined",
+    actorId: input.userId,
+    conversationId: generalId,
+    userIds: [input.userId],
+    at: input.createdAt,
+  });
+  return true;
 }

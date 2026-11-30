@@ -6,6 +6,7 @@ import { endSessionsOfUser } from "../auth/index.js";
 import {
   addMemberToGeneral,
   getGeneralConversationId,
+  type RecordChange,
 } from "../conversations/index.js";
 import type { Account } from "./accounts.js";
 import {
@@ -51,6 +52,8 @@ const accountColumns = {
 export async function acceptInvitation(
   tx: Tx,
   input: { token: string; now: Date },
+  // Records the newcomer joining #general (TOKI-037 R17); nothing without it.
+  deps: { recordChange?: RecordChange } = {},
 ): Promise<AcceptedInvitation> {
   const { now } = input;
   const seen = await readAddress(tx, input.token);
@@ -144,6 +147,7 @@ export async function acceptInvitation(
     workspaceId: invitation.workspaceId,
     userId: accepted.id,
     createdAt: now,
+    recordChange: deps.recordChange,
   });
   return {
     ok: true,
