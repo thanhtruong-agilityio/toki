@@ -162,7 +162,7 @@ for (const look of LOOKS) {
               return { height: box.height, width: box.width };
             };
             return [
-              make(document.querySelector(".ch")!),
+              make(document.querySelector(".ch:not(.clhead)")!),
               make(document.querySelector(".sech")!),
             ];
           });
@@ -176,7 +176,8 @@ for (const look of LOOKS) {
         if (width === 360) {
           // R14: the heading takes the narrow padding in both looks, and nothing scrolls sideways.
           const paddings = await page.evaluate(() => ({
-            ch: getComputedStyle(document.querySelector(".ch")!).paddingLeft,
+            ch: getComputedStyle(document.querySelector(".ch:not(.clhead)")!)
+              .paddingLeft,
             filter: getComputedStyle(document.querySelector(".cfilter")!)
               .paddingLeft,
           }));

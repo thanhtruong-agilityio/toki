@@ -14,7 +14,7 @@ import { iconPaths } from "../../src/icons/paths";
 // The folder this file sat in before the tests moved to tests/: its relative paths still start here.
 const SRC_DIR = `${import.meta.dirname}/../../src/icons`;
 
-// The 43 icons of the spec (Table A), in order.
+// The 44 icons of the spec (Table A), in order.
 const KEPT = [
   "at",
   "bell",
@@ -30,6 +30,7 @@ const KEPT = [
   "edit",
   "external",
   "file",
+  "filter",
   "folder",
   "globe",
   "grid",
@@ -114,16 +115,16 @@ const named = (name: string) => {
 };
 
 describe("names and exports (R1, R2, R9, R10, R16)", () => {
-  it("lists the 43 and the 32 names", () => {
-    expect(KEPT).toHaveLength(43);
+  it("lists the 44 and the 32 names", () => {
+    expect(KEPT).toHaveLength(44);
     expect(LEFT_OUT).toHaveLength(32);
   });
 
-  it("iconNames equals the 43 names in order", () => {
+  it("iconNames equals the 44 names in order", () => {
     expect([...iconNames]).toEqual(KEPT);
   });
 
-  it("exports exactly the 43 components, Icon and iconNames", () => {
+  it("exports exactly the 44 components, Icon and iconNames", () => {
     const expected = [...KEPT.map(pascal), "Icon", "iconNames"].sort();
     expect(Object.keys(icons).sort()).toEqual(expected);
   });

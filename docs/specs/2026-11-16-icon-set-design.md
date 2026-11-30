@@ -5,11 +5,11 @@ Intent: docs/intents/icon-set.md (Thanh Truong)
 Ticket: TOKI-011
 
 ## Goal
-The builder (Thanh and Claude) needs the icons of the prototype as components before the base components and screens are built. Today `packages/ui-web` exports nothing, and the drawings exist only as one table inside the prototype's HTML file. After this change `ui-web` exports 43 icon components, drawn as in the prototype, coloured by the text around them and usable in any size.
+The builder (Thanh and Claude) needs the icons of the prototype as components before the base components and screens are built. Today `packages/ui-web` exports nothing, and the drawings exist only as one table inside the prototype's HTML file. After this change `ui-web` exports 44 icon components, drawn as in the prototype, coloured by the text around them and usable in any size.
 The plan says "roughly 60 icons". The real numbers are in Scope.
 
 ## Scope
-- In: the 43 icons of Table A as React components; one component that draws an icon by its name; the list of names, the `IconName` and `IconProps` types; the files, dependencies and test setup of `packages/ui-web` that these need; tests.
+- In: the 44 icons of Table A as React components; one component that draws an icon by its name; the list of names, the `IconName` and `IconProps` types; the files, dependencies and test setup of `packages/ui-web` that these need; tests.
 - What the prototype holds, counted by script (see Design, "How the list was made"): its icon table has 78 entries, which are 75 names (`left`, `right` and `play` are each written twice; the later entry wins in the prototype, and it is the one used here). Two names, `bolt` and `zap`, have the same drawing. The prototype draws 68 of the 75 names on screen; 7 are never drawn.
 - Left out, 32 names, none of them invented away:
   - 7 are never drawn anywhere in the prototype: `chart`, `dot`, `minus`, `square`, `up`, `video-off`, `wave`. `dot` is only the prototype's fallback for an unknown name, which cannot happen here (R2).
@@ -25,17 +25,17 @@ The plan says "roughly 60 icons". The real numbers are in Scope.
   - Text: an icon has no text and no `title`, so nothing here goes through i18n.
 
 ## Requirements
-- R1. `@toki/ui-web` exports exactly 43 icon components, one for each name of Table A, named `<Name>Icon` where `<Name>` is the table name in PascalCase (`bell-off` gives `BellOffIcon`, `x` gives `XIcon`), and exports no other component, type or value from `src/icons` besides those named in R2, R3 and R15 (`IconProps`).
-- R2. `@toki/ui-web` exports the type `IconName`, which is the union of the 43 names of Table A, and `iconNames`, an array holding those 43 names in the order of Table A. A name outside `IconName` is a type error at `pnpm typecheck`; no run-time check exists.
-- R3. `@toki/ui-web` exports a component `Icon` that takes a required `name` of type `IconName`. `Icon` takes the same props as a named icon (R15) plus `name`. `<Icon name="bell" />` renders the same markup as `<BellIcon />`, for each of the 43 names.
+- R1. `@toki/ui-web` exports exactly 44 icon components, one for each name of Table A, named `<Name>Icon` where `<Name>` is the table name in PascalCase (`bell-off` gives `BellOffIcon`, `x` gives `XIcon`), and exports no other component, type or value from `src/icons` besides those named in R2, R3 and R15 (`IconProps`).
+- R2. `@toki/ui-web` exports the type `IconName`, which is the union of the 44 names of Table A, and `iconNames`, an array holding those 44 names in the order of Table A. A name outside `IconName` is a type error at `pnpm typecheck`; no run-time check exists.
+- R3. `@toki/ui-web` exports a component `Icon` that takes a required `name` of type `IconName`. `Icon` takes the same props as a named icon (R15) plus `name`. `<Icon name="bell" />` renders the same markup as `<BellIcon />`, for each of the 44 names.
 - R4. Each icon renders one `svg` element with exactly these attributes: `class="ic"`, `viewBox="0 0 24 24"`, `width="18"`, `height="18"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="1.75"`, `stroke-linecap="round"`, `stroke-linejoin="round"` and `aria-hidden="true"`, with one `path` child whose `d` is the path of that name in Table A. These are the attributes of the prototype's `icon()` function.
 - R5. Props. `size` (a number) sets both `width` and `height`; without it they are 18. `strokeWidth` sets `stroke-width`; without it, 1.75. `className` is added after `ic` (`class="ic active"`). Any other attribute of an `svg` element passes through (for example `data-testid`, `style`, `focusable`), except those that the icon owns (R15). The attributes of R4 are applied after the spread, so a caller cannot override them even by a cast.
 - R6. Colour comes only from `currentColor`: no non-test source file of `src/icons` (every file except `*.test.ts` and `*.test.tsx`, which must contain these strings to search for them) contains a colour literal (`#`, `rgb(`, `hsl(`) or imports `@toki/tokens`, so an icon follows the colour that its parent sets, in both looks.
 - R7. An icon never gets its own name. `aria-hidden` is always `"true"` and cannot be changed (it is applied after the spread, R5), and the props type does not accept `aria-label`, `aria-labelledby`, `aria-hidden`, `title` or `children`; passing one is a type error at `pnpm typecheck`. The name of an icon-only button comes from the button (D-075).
 - R8. Every path in `packages/ui-web/src/icons/paths.ts` equals the path of the same name in the prototype's icon table (the later entry for `left`, `right` and `play`), character for character.
 - R9. None of the 32 left-out names (Scope) is in `iconNames`, has an export, or has an entry in `paths.ts`.
-- R10. Adding an icon takes one entry in `paths.ts`, one export, and an edit of the two name lists in the test (the 43 kept names; and, for a name that is now left out, its removal from the 32 left-out names). The test of R1 fails when a name is in `iconNames` without its export, or an export is not in `iconNames`, and the test of R9 fails when a left-out name appears, so the person adding an icon is told by a red test what to change.
-- R11. `packages/ui-web/package.json` sets `"sideEffects": ["**/*.css"]`, so a bundler may skip a module of the package that nothing imports but keeps any CSS file that a later ticket adds. Each icon is its own named export; a module of `src/icons` has no statement that runs when it is imported other than creating the components. The `exports` entry stays `".": "./src/index.ts"` (TOKI-001 R4) at the time of this change and `src/index.ts` re-exports `./icons`. This does not promise that a bundle with one icon drops the other 42 (Design).
+- R10. Adding an icon takes one entry in `paths.ts`, one export, and an edit of the two name lists in the test (the 44 kept names; and, for a name that is now left out, its removal from the 32 left-out names). The test of R1 fails when a name is in `iconNames` without its export, or an export is not in `iconNames`, and the test of R9 fails when a left-out name appears, so the person adding an icon is told by a red test what to change.
+- R11. `packages/ui-web/package.json` sets `"sideEffects": ["**/*.css"]`, so a bundler may skip a module of the package that nothing imports but keeps any CSS file that a later ticket adds. Each icon is its own named export; a module of `src/icons` has no statement that runs when it is imported other than creating the components. The `exports` entry stays `".": "./src/index.ts"` (TOKI-001 R4) at the time of this change and `src/index.ts` re-exports `./icons`. This does not promise that a bundle with one icon drops the other 43 (Design).
 - R12. `pnpm install` exits 0 with the dependencies of Layout declared. `pnpm typecheck` at the root exits 0 with `jsx` and the DOM library set in `packages/ui-web/tsconfig.json` only. `pnpm --filter @toki/ui-web test` runs the tests of this package and exits 0.
 - R13. With the new files, `pnpm lint`, `pnpm format:check` exit 0 (TOKI-002), and no file of `packages/ui-web/src` uses a banned platform API.
 - R14. This change adds no import of `@toki/ui-web` to `apps/web` and no dependency on it to `apps/web/package.json`. This holds for this change only: the first ticket that uses an icon in the app adds both, as intended.
@@ -47,10 +47,10 @@ The plan says "roughly 60 icons". The real numbers are in Scope.
 The list was extracted from the prototype (`docs/blueprint/prototype/index.html`) by script, not by eye:
 - The prototype defines its icons in one object, `const ICONS={...}`, and draws one with `icon(name, className)`, which returns an `svg` of 24 by 24 units with one `path`. A script read the object with a regular expression and counted entries, names and distinct drawings.
 - To find which names are drawn, the script read every call of `icon(...)` and of every helper that passes a name on to it (`emptyHtml`, the menu item function, the call control button function, the palette `add` function), including calls whose argument is a condition such as `c.priv?'lock':'hash'`, and every `[key, icon, label]` row that is drawn later (the navigation rows, the More sheet rows, the add-a-tab rows). Names that are only passed through as a parameter were followed to the place that writes them. Every name found is defined, and no call was left unresolved.
-- Result: 78 entries, 75 names, 74 distinct drawings, 68 names drawn, 7 never drawn. After Table B, 43 remain.
+- Result: 78 entries, 75 names, 74 distinct drawings, 68 names drawn, 7 never drawn. After Table B, 43 remain. `filter`, which the Classic header of the prototype draws since TOKI-149, was added as the 44th by R10.
 - A second pass read the CSS: the prototype gives the `ic` class sizes of 12, 13, 14, 15, 16, 17, 20, 26 and 30 pixels in different places, and a stroke width of 2.2 for the active bottom tab; every other icon is 18 pixels with stroke width 1.75.
 
-### Table A. The 43 icons
+### Table A. The 44 icons
 `Drawn by` names the prototype functions that draw the icon, so that the place can be found. The path is the `d` attribute, copied from the prototype.
 
 | # | Name | Component | Drawn by (prototype function) | Path data (`d`) |
@@ -69,35 +69,36 @@ The list was extracted from the prototype (`docs/blueprint/prototype/index.html`
 | 12 | `edit` | `EditIcon` | `autoRow`, `convsHtml`, `mailHtml`, `menuHtml` | `M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z` |
 | 13 | `external` | `ExternalIcon` | `attHtml`, `chatHtml` | `M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3` |
 | 14 | `file` | `FileIcon` | `attHtml`, `composerHtml`, `fileRow`, `filesHtml`, `modalHtml` | `M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h6` |
-| 15 | `folder` | `FolderIcon` | `SECTIONS`, `chatHtml`, `filesHtml`, `guestHtml`, `menuHtml`, `modalHtml` | `M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z` |
-| 16 | `globe` | `GlobeIcon` | `chromeHtml`, `profileHtml` | `M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z` |
-| 17 | `grid` | `GridIcon` | `filesHtml` | `M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z` |
-| 18 | `hash` | `HashIcon` | `adminHtml`, `chatHtml`, `convGlyph`, `convRow`, `convsHtml`, `detailsHtml`, `mailHtml`, `meetHtml`, `menuHtml`, `modalHtml`, `paletteItems` | `M4 9h16M4 15h16M10 3L8 21M16 3l-2 18` |
-| 19 | `home` | `HomeIcon` | `SECTIONS`, `chatHtml`, `ctrlsHtml`, `msgsHtml`, `navHtml`, `paletteItems`, `profileHtml` | `M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z` |
-| 20 | `image` | `ImageIcon` | `fileRow`, `filesHtml` | `M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5L5 21` |
-| 21 | `italic` | `ItalicIcon` | `composerHtml` | `M19 4h-9M14 20H5M15 4L9 20` |
-| 22 | `left` | `LeftIcon` | `chatHtml`, `chromeHtml`, `guestHtml`, `mailHtml`, `sideHead` | `M15 18l-6-6 6-6` |
-| 23 | `link` | `LinkIcon` | `calendarHtml`, `chatHtml`, `fileRow`, `filesHtml`, `menuHtml`, `modalHtml`, `paletteItems` | `M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71` |
-| 24 | `list` | `ListIcon` | `filesHtml` | `M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01` |
-| 25 | `lock` | `LockIcon` | `adminHtml`, `chatHtml`, `chromeHtml`, `convGlyph`, `convRow`, `detailsHtml`, `guestHtml`, `inviteHtml`, `menuHtml`, `modalHtml`, `paletteItems` | `M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4` |
-| 26 | `menu` | `MenuIcon` | `navHtml` | `M3 12h18M3 6h18M3 18h18` |
-| 27 | `moon` | `MoonIcon` | `paletteItems` | `M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z` |
-| 28 | `more` | `MoreIcon` | `msgHtml` | `M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z` |
-| 29 | `paperclip` | `PaperclipIcon` | `composerHtml` | `M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48` |
-| 30 | `pin` | `PinIcon` | `chatHtml`, `menuHtml`, `msgHtml` | `M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z` |
-| 31 | `plus` | `PlusIcon` | `autoGalleryHtml`, `calendarHtml`, `chatHtml`, `composerHtml`, `convsHtml` | `M12 5v14M5 12h14` |
-| 32 | `reply` | `ReplyIcon` | `mailHtml`, `msgHtml` | `M9 17l-5-5 5-5M20 18v-2a4 4 0 0 0-4-4H4` |
-| 33 | `search` | `SearchIcon` | `chatHtml`, `convsHtml`, `filesHtml`, `msgsHtml`, `navHtml`, `paletteHtml`, `peopleHtml` | `M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35` |
-| 34 | `send` | `SendIcon` | `composerHtml`, `mailHtml`, `modalHtml` | `M22 2L11 13M22 2l-7 20-4-9-9-4z` |
-| 35 | `settings` | `SettingsIcon` | `SECTIONS`, `menuHtml`, `modalHtml` | `M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6` |
-| 36 | `shield` | `ShieldIcon` | `SECTIONS`, `modalHtml` | `M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z` |
-| 37 | `smile` | `SmileIcon` | `composerHtml`, `ctrlsHtml`, `menuHtml`, `msgHtml`, `paletteItems` | `M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01` |
-| 38 | `star` | `StarIcon` | `chatHtml` | `M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z` |
-| 39 | `trash` | `TrashIcon` | `menuHtml` | `M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6` |
-| 40 | `user` | `UserIcon` | `paletteItems` | `M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z` |
-| 41 | `users` | `UsersIcon` | `SECTIONS`, `chatHtml`, `convRow`, `ctrlsHtml`, `modalHtml`, `paletteItems`, `peopleHtml` | `M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75` |
-| 42 | `wifi-off` | `WifiOffIcon` | `convsHtml`, `paletteItems`, `protoHtml`, `stripsHtml` | `M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.2-1.6M12 20h.01M1.4 9a15 15 0 0 1 4.3-2.6M10.7 5.1A15 15 0 0 1 22.6 9` |
-| 43 | `x` | `XIcon` | `attHtml`, `callHtml`, `chatHtml`, `composerHtml`, `guideHtml`, `menuHtml`, `mhd`, `sideHead` | `M18 6L6 18M6 6l12 12` |
+| 15 | `filter` | `FilterIcon` | `classicHead` | `M4 6h16M7 12h10M10 18h4` |
+| 16 | `folder` | `FolderIcon` | `SECTIONS`, `chatHtml`, `filesHtml`, `guestHtml`, `menuHtml`, `modalHtml` | `M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z` |
+| 17 | `globe` | `GlobeIcon` | `chromeHtml`, `profileHtml` | `M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z` |
+| 18 | `grid` | `GridIcon` | `filesHtml` | `M3 3h7v7H3zM14 3h7v7h-7zM14 14h7v7h-7zM3 14h7v7H3z` |
+| 19 | `hash` | `HashIcon` | `adminHtml`, `chatHtml`, `convGlyph`, `convRow`, `convsHtml`, `detailsHtml`, `mailHtml`, `meetHtml`, `menuHtml`, `modalHtml`, `paletteItems` | `M4 9h16M4 15h16M10 3L8 21M16 3l-2 18` |
+| 20 | `home` | `HomeIcon` | `SECTIONS`, `chatHtml`, `ctrlsHtml`, `msgsHtml`, `navHtml`, `paletteItems`, `profileHtml` | `M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z` |
+| 21 | `image` | `ImageIcon` | `fileRow`, `filesHtml` | `M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8.5 10a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM21 15l-5-5L5 21` |
+| 22 | `italic` | `ItalicIcon` | `composerHtml` | `M19 4h-9M14 20H5M15 4L9 20` |
+| 23 | `left` | `LeftIcon` | `chatHtml`, `chromeHtml`, `guestHtml`, `mailHtml`, `sideHead` | `M15 18l-6-6 6-6` |
+| 24 | `link` | `LinkIcon` | `calendarHtml`, `chatHtml`, `fileRow`, `filesHtml`, `menuHtml`, `modalHtml`, `paletteItems` | `M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71` |
+| 25 | `list` | `ListIcon` | `filesHtml` | `M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01` |
+| 26 | `lock` | `LockIcon` | `adminHtml`, `chatHtml`, `chromeHtml`, `convGlyph`, `convRow`, `detailsHtml`, `guestHtml`, `inviteHtml`, `menuHtml`, `modalHtml`, `paletteItems` | `M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4` |
+| 27 | `menu` | `MenuIcon` | `navHtml` | `M3 12h18M3 6h18M3 18h18` |
+| 28 | `moon` | `MoonIcon` | `paletteItems` | `M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z` |
+| 29 | `more` | `MoreIcon` | `msgHtml` | `M12 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM5 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2zM19 13a1 1 0 1 0 0-2 1 1 0 0 0 0 2z` |
+| 30 | `paperclip` | `PaperclipIcon` | `composerHtml` | `M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48` |
+| 31 | `pin` | `PinIcon` | `chatHtml`, `menuHtml`, `msgHtml` | `M12 17v5M9 3h6l-1 7 3 3v2H7v-2l3-3z` |
+| 32 | `plus` | `PlusIcon` | `autoGalleryHtml`, `calendarHtml`, `chatHtml`, `composerHtml`, `convsHtml` | `M12 5v14M5 12h14` |
+| 33 | `reply` | `ReplyIcon` | `mailHtml`, `msgHtml` | `M9 17l-5-5 5-5M20 18v-2a4 4 0 0 0-4-4H4` |
+| 34 | `search` | `SearchIcon` | `chatHtml`, `convsHtml`, `filesHtml`, `msgsHtml`, `navHtml`, `paletteHtml`, `peopleHtml` | `M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.35-4.35` |
+| 35 | `send` | `SendIcon` | `composerHtml`, `mailHtml`, `modalHtml` | `M22 2L11 13M22 2l-7 20-4-9-9-4z` |
+| 36 | `settings` | `SettingsIcon` | `SECTIONS`, `menuHtml`, `modalHtml` | `M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6` |
+| 37 | `shield` | `ShieldIcon` | `SECTIONS`, `modalHtml` | `M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z` |
+| 38 | `smile` | `SmileIcon` | `composerHtml`, `ctrlsHtml`, `menuHtml`, `msgHtml`, `paletteItems` | `M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01` |
+| 39 | `star` | `StarIcon` | `chatHtml` | `M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z` |
+| 40 | `trash` | `TrashIcon` | `menuHtml` | `M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6` |
+| 41 | `user` | `UserIcon` | `paletteItems` | `M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z` |
+| 42 | `users` | `UsersIcon` | `SECTIONS`, `chatHtml`, `convRow`, `ctrlsHtml`, `modalHtml`, `paletteItems`, `peopleHtml` | `M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75` |
+| 43 | `wifi-off` | `WifiOffIcon` | `convsHtml`, `paletteItems`, `protoHtml`, `stripsHtml` | `M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.2-1.6M12 20h.01M1.4 9a15 15 0 0 1 4.3-2.6M10.7 5.1A15 15 0 0 1 22.6 9` |
+| 44 | `x` | `XIcon` | `attHtml`, `callHtml`, `chatHtml`, `composerHtml`, `guideHtml`, `menuHtml`, `mhd`, `sideHead` | `M18 6L6 18M6 6l12 12` |
 
 ### Table B. Drawn by the prototype but left out (25 names)
 A name is left out only when every function that draws it belongs to a feature that the decision log or the Blueprint scope puts outside phase 1, or to demo tooling that never ships. Where one place is in phase 1, the icon is kept. The same rule is applied to every name. `Source` names the decision where one says it, and otherwise the Blueprint (context.md): its Scope tab, whose "Later phases" and "Dropped" lists, and the written journeys with their phase in brackets (accepted as the baseline in D-091).
@@ -146,14 +147,14 @@ packages/ui-web/
 └─ src/
    ├─ index.ts           export * from "./icons"
    └─ icons/
-      ├─ paths.ts        iconPaths: the 43 names and their path data; IconName, iconNames
+      ├─ paths.ts        iconPaths: the 44 names and their path data; IconName, iconNames
       ├─ icon-base.tsx   the svg of R4 and R5, one function; IconProps (R15)
-      ├─ icons.tsx       the 43 named components and Icon
+      ├─ icons.tsx       the 44 named components and Icon
       ├─ index.ts        re-exports
       └─ icons.test.tsx  the tests
 ```
 - Decided in this spec: the path data sits in `paths.ts`, a file with no React in it, so that the phone app can move or share it in phase 3 without touching the components (concern 7).
-- Decided in this spec: each named icon is made by one function, `createIcon(name)`, from the path of that name, and given a `displayName`; `Icon` looks the name up in a map. Decided in this spec: tree shaking is not promised. The 43 icons are top-level calls in one module, which a bundler may keep when only one is imported, and `Icon` holds a map of all of them. The 43 paths total about 3,000 characters, so the cost is small and no test measures it. `sideEffects` lists only CSS files (R11), so that a stylesheet added to `ui-web` later is never dropped from a production build.
+- Decided in this spec: each named icon is made by one function, `createIcon(name)`, from the path of that name, and given a `displayName`; `Icon` looks the name up in a map. Decided in this spec: tree shaking is not promised. The 44 icons are top-level calls in one module, which a bundler may keep when only one is imported, and `Icon` holds a map of all of them. The 44 paths total about 3,000 characters, so the cost is small and no test measures it. `sideEffects` lists only CSS files (R11), so that a stylesheet added to `ui-web` later is never dropped from a production build.
 - Decided in this spec: the prototype's names are kept, even where the drawing does not match the word: `home` is a speech bubble, `more` is three dots, `bolt` is the lightning bolt that `zap` also draws (only `bolt` is kept). Later tickets then match the prototype's code by name.
 - Decided in this spec: the size is a prop, not a token. The prototype sets the size from the CSS of each place, so the component that draws the place passes `size` or sets it in its own CSS; `ic` is on the element so that carried-over prototype CSS still applies, for example `.ic{flex:none}` and the rules that colour an icon inside a note or a banner (`className` and `style` pass through, R5). Decided in this spec: the global rule `.ic{flex:none}` is owned by TOKI-012 (Base components, group 1), the first ticket that puts icons in flex rows and the first to write component CSS in `ui-web`; without the rule an icon shrinks inside a flex row. This ticket adds no CSS.
 - Decided in this spec: `React` is declared as a peer dependency and also as a dev dependency of `ui-web`, at the same version as `apps/web` (TOKI-006 pins it in the lockfile and leaves the number to the build). `react-dom` is a dev dependency for `renderToStaticMarkup` in the tests, which needs no DOM. Vitest is added to `ui-web` itself the way TOKI-009 does for `tokens`: if the root or any other workspace project already has Vitest when this work is built, `ui-web` uses the same exact version; otherwise it pins the stable release of that day. `@types/react` and `@types/react-dom` are the versions for the same major of React; `@types/node` (the test reads files) follows the rule of TOKI-009 (the latest release of the Node major version in the root `engines` field, or the version already in the repository). `react` is a peer dependency with the range of the same major as `apps/web` (for example `^19.0.0` when `apps/web` has React 19), and also a dev dependency. All pinned versions are exact. The test run of TOKI-008 is expected to pick the test file up with no change (its R12); if TOKI-008 keeps a list of packages that have tests (its Layout), `ui-web` must be added to it there (hand-off below).
@@ -172,9 +173,9 @@ This ticket cannot test these; each names its reader.
 
 ## Testing
 - Tests are written first and seen to fail on the empty package, then made to pass. They live in `packages/ui-web/src/icons/icons.test.tsx` and run with `pnpm --filter @toki/ui-web test`. They render with `renderToStaticMarkup`; no browser and no DOM global is used.
-- R1, R2, R9, R10: the test holds the list of the 43 names as a literal and the list of the 32 left-out names. It checks that `iconNames` equals the 43 in order, that the exports of the icons module equal the 43 component names plus `Icon` and `iconNames` (types are not run-time exports, so `IconProps` is not in this list), and that none of the 32 appears.
-- R3: for each of the 43 names, the markup of `<Icon name=... />` equals the markup of the named component.
-- R4: for each of the 43, the markup is parsed and one `svg` with exactly the ten attributes of R4 and one `path` with a `d` is found. The value of `d` is checked against `iconPaths`, and three paths (`bell`, `x`, `wifi-off`) are also written out in the test as literals from Table A.
+- R1, R2, R9, R10: the test holds the list of the 44 names as a literal and the list of the 32 left-out names. It checks that `iconNames` equals the 44 in order, that the exports of the icons module equal the 44 component names plus `Icon` and `iconNames` (types are not run-time exports, so `IconProps` is not in this list), and that none of the 32 appears.
+- R3: for each of the 44 names, the markup of `<Icon name=... />` equals the markup of the named component.
+- R4: for each of the 44, the markup is parsed and one `svg` with exactly the ten attributes of R4 and one `path` with a `d` is found. The value of `d` is checked against `iconPaths`, and three paths (`bell`, `x`, `wifi-off`) are also written out in the test as literals from Table A.
 - R5: renders with `size={14}`, `strokeWidth={2.2}`, `className="active"` and `data-testid`; the markup shows `width="14" height="14"`, `stroke-width="2.2"`, `class="ic active"` and the test id. A render with `stroke`, `fill`, `viewBox` and `role` passed through a cast (`as never`) still shows `stroke="currentColor"`, `fill="none"`, `viewBox="0 0 24 24"` and no `role`.
 - R6: a test reads the non-test source files under `src/icons` (every file whose name does not end in `.test.ts` or `.test.tsx`) and fails on `#`, `rgb(`, `hsl(` or `@toki/tokens`. The test file itself is excluded because it must contain these strings.
 - R7, R15: the markup always has `aria-hidden="true"`; lines marked `// @ts-expect-error` pass `aria-label`, `title`, `children`, `aria-hidden={false}`, `stroke`, `viewBox` and `role`; `pnpm typecheck` fails if any of them is accepted (an unused `@ts-expect-error` is itself an error). A line that passes `size`, `strokeWidth`, `className` and `data-testid` must typecheck.
@@ -191,9 +192,9 @@ This ticket cannot test these; each names its reader.
 | Blueprint work area: Design system | The change is the icon part of `ui-web`; Scope and Layout |
 | Belongs to intent I02 design-system | The drawings, attributes and names of the prototype are kept (R4, R8), so components built on them can match it |
 | Milestone: M1 | Planning fact; no design impact |
-| Size: S, about half a working session with Claude | One small package change: 43 entries in a table, one factory, one test file; no component CSS, no preview page |
+| Size: S, about half a working session with Claude | One small package change: 44 entries in a table, one factory, one test file; no component CSS, no preview page |
 | Needs: TOKI-006 (Web app skeleton) | Uses the React version that TOKI-006 pins for `apps/web` (Design). This work does not touch `apps/web` (R14). TOKI-006 and TOKI-009 name icons as out of their scope; this work covers them |
-| Agreed scope: "roughly 60 icons as components" | 43 components (R1), after the counts and the 32 left-out names in Scope; concern 1 |
+| Agreed scope: "roughly 60 icons as components" | 44 components (R1), after the counts and the 32 left-out names in Scope; concern 1 |
 | The drawings come from the prototype; none is invented | R4, R8; the list in Table A is taken from the prototype's own table by script |
 | Every icon-only button has a name (D-075, NFR-03) | The icon is hidden from screen readers and cannot be named (R7), and its component names can be matched by a lint rule (R16), so the button's own name is the only name. IconButton and the lint rule are TOKI-012 (Hand-offs) |
 | Components live in `ui-web`; `ui-native` in phase 3 | Layout: all code in `packages/ui-web`; the path data is kept apart (concern 7) |
