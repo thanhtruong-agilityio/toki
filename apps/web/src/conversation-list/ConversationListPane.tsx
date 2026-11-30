@@ -6,8 +6,10 @@ import {
   ConversationList,
   conversationGroupIds,
   isCount,
+  useToasts,
   type ConversationGroup,
   type ConversationGroupId,
+  type ConversationQuickLinks,
   type ConversationRowData,
 } from "@toki/ui-web";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -47,6 +49,16 @@ const currentIdOf = (pathname: string): string | null => {
 const press = (open: ListAction) => (event: { currentTarget: HTMLElement }) =>
   open({ returnFocusRef: { current: event.currentTarget } });
 
+// The six quick links of the look Classic, in the order of the spec's Table A (TOKI-150 R1).
+const quickLinkRows = [
+  ["unreads", "inbox"],
+  ["threads", "reply"],
+  ["meet", "video"],
+  ["drafts", "edit"],
+  ["saved", "bookmark"],
+  ["dirs", "users"],
+] as const;
+
 type Choice = {
   userId: string | null;
   filter?: ListFilter;
@@ -63,6 +75,7 @@ export function ConversationListPane() {
     select: (s) => s.location.state.opening === true,
   });
   const { browseChannels, startDirect } = useListActions();
+  const toasts = useToasts();
   const currentId = currentIdOf(pathname);
 
   const userId = useConversationSelector((s) => s.getUser()?.id ?? null);
@@ -239,6 +252,35 @@ export function ConversationListPane() {
     [t],
   );
 
+  // TOKI-150 R5: the unread messages of every conversation that is not muted, whatever the
+  // search and the filter keep.
+  const unreadTotal = conversationGroupIds.reduce(
+    (total, id) => total + collapsedTotal(everyRow[id]),
+    0,
+  );
+  const quickLinks: ConversationQuickLinks = {
+    label: t("conversationList.quickLinks.label"),
+    notBuiltLabel: t("conversationList.quickLinks.notAvailable"),
+    rows: quickLinkRows.map(([id, icon]) => ({
+      id,
+      icon,
+      label: t(`conversationList.quickLinks.${id}`),
+      ...(id === "unreads" && {
+        pressed: filter === "unread",
+        count: unreadTotal,
+        countLabel: t("conversationList.row.unread", { count: unreadTotal }),
+      }),
+    })),
+    onToggleUnread: () =>
+      choose({ filter: filter === "unread" ? "all" : "unread" }),
+    onNotBuilt: (id) =>
+      void toasts.show({
+        text: t("conversationList.quickLinks.notBuilt", {
+          label: t(`conversationList.quickLinks.${id}`),
+        }),
+      }),
+  };
+
   return (
     <ConversationList
       title={t("nav.conversations")}
@@ -255,6 +297,7 @@ export function ConversationListPane() {
           onCompose: press(startDirect),
         }),
       }}
+      quickLinks={quickLinks}
       aria-busy={status === "idle" || status === "loading" ? true : undefined}
       browse={
         browseChannels

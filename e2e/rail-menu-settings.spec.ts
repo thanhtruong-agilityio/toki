@@ -299,7 +299,9 @@ for (const look of LOOKS) {
         page.getByRole("textbox", { name: "Display name" }),
       ).toHaveValue("Ada");
       await expect(page.getByText("ada@example.com")).toBeVisible();
-      await expect(page.getByRole("button", { name: "Save" })).toBeDisabled();
+      await expect(
+        page.getByRole("button", { name: "Save", exact: true }),
+      ).toBeDisabled();
       await page.waitForLoadState("networkidle");
       expect(requests.slice(sent)).toEqual([]);
     });

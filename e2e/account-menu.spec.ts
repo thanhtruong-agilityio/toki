@@ -177,7 +177,7 @@ for (const name of LOOKS) {
       await page.goto("/");
       await page.getByTestId("shell").waitFor();
       await expect(
-        page.getByRole("navigation").getByText("Preferences"),
+        page.getByRole("navigation", { name: "Main" }).getByText("Preferences"),
       ).toHaveCount(0);
       await page.getByRole("button", { name: "Your account menu" }).click();
       await expect(

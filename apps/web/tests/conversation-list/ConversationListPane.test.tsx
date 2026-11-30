@@ -441,6 +441,8 @@ describe("the controls that need an opener (R25, R33)", () => {
       /^BUTTON:button:ib:Filter conversations$/, // the filter menu of Classic
       /^BUTTON:button:srch:Find a conversation$/, // the box of Classic
       /^A:[a-z]*:cr:/, // a row
+      /^BUTTON:button:cr:All unreads$/, // the quick links of Classic (TOKI-150)
+      /^BUTTON:button:cr:(Threads|Meet|Drafts|Saved|Directories) not available yet$/,
       /^BUTTON:[a-z]*:[a-z-]*:Clear filter$/,
     ];
     for (const c of member) {
@@ -449,6 +451,17 @@ describe("the controls that need an opener (R25, R33)", () => {
         c,
       ).toBe(true);
     }
+    // TOKI-150 R10: the six quick links are in the set, each by its name.
+    expect(member).toEqual(
+      expect.arrayContaining(
+        [
+          "All unreads",
+          ...["Threads", "Meet", "Drafts", "Saved", "Directories"].map(
+            (label) => `${label} not available yet`,
+          ),
+        ].map((name) => `BUTTON:button:cr:${name}`),
+      ),
+    );
     expect(member.some((c) => /create/i.test(c))).toBe(false);
   });
 });

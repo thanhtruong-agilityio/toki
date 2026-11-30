@@ -10,6 +10,7 @@ import { act, render } from "@testing-library/react";
 import { I18nProvider } from "@toki/i18n/react";
 import type { Language } from "@toki/i18n";
 import { setPlatform, type StorageArea } from "@toki/platform";
+import { ToastProvider } from "@toki/ui-web";
 import { Profiler, type ReactNode } from "react";
 import { vi } from "vitest";
 import { ConversationListPane } from "../../src/conversation-list/ConversationListPane";
@@ -60,14 +61,16 @@ export async function mountPane(
   const root = createRootRoute({
     component: () => (
       <I18nProvider language={options.language ?? "en"}>
-        <ListActionsProvider>
-          <Registrar actions={options.actions ?? null} />
-          <Profiler id="pane" onRender={onRender}>
-            <ConversationListPane />
-          </Profiler>
-          {options.extra}
-          <Outlet />
-        </ListActionsProvider>
+        <ToastProvider>
+          <ListActionsProvider>
+            <Registrar actions={options.actions ?? null} />
+            <Profiler id="pane" onRender={onRender}>
+              <ConversationListPane />
+            </Profiler>
+            {options.extra}
+            <Outlet />
+          </ListActionsProvider>
+        </ToastProvider>
       </I18nProvider>
     ),
   });

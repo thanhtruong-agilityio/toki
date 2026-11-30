@@ -29,7 +29,6 @@ import { Providers } from "../support/providers";
 afterEach(() => {
   setConnectionCheck(null);
   vi.useRealTimers();
-  vi.unstubAllGlobals();
 });
 
 function Host({ reload }: { reload: () => Promise<void> }) {

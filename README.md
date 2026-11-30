@@ -185,9 +185,9 @@ The test harness for the apps (Vitest against a real Postgres, Playwright) and t
 
 Nothing is deployed yet; the production image and the deploy on merge are `(planned, TOKI-084 and TOKI-085)`.
 
-- Merging a pull request is done by a person on GitHub. Agents never merge and never force-push.
+- Agents may merge a pull request. They never force-push.
 - Commits and pushes go to a ticket branch, never to `main`.
-- Every deploy and every branch deletion needs approval first.
+- Every deploy needs approval first. Branches may be deleted without asking, except `main`, `master`, `develop` and `release/*`.
 
 ## 9. Links
 

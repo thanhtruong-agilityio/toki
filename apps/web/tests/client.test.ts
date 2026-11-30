@@ -4,7 +4,6 @@ import { fileURLToPath } from "node:url";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
 afterEach(() => {
-  vi.unstubAllGlobals();
   vi.resetModules();
 });
 

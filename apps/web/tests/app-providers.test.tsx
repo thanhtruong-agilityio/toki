@@ -69,7 +69,9 @@ async function mountApp() {
 describe("the providers of main.tsx (plan decision 5)", () => {
   test("with no language on the device the shell of TOKI-015 reads in English", async () => {
     await mountApp();
-    expect(screen.getByRole("navigation")).toHaveAccessibleName("Main");
+    expect(
+      screen.getByRole("navigation", { name: "Main" }),
+    ).toHaveAccessibleName("Main");
     expect(document.querySelector("a.ni")?.textContent).toBe("Home");
     expect(screen.queryByTestId("app-root")).toBeNull();
   });
@@ -77,15 +79,17 @@ describe("the providers of main.tsx (plan decision 5)", () => {
   test("a language that is not one of ours is English", async () => {
     getStorage().device.set(LANGUAGE_KEY, "fr");
     await mountApp();
-    expect(screen.getByRole("navigation")).toHaveAccessibleName("Main");
+    expect(
+      screen.getByRole("navigation", { name: "Main" }),
+    ).toHaveAccessibleName("Main");
   });
 
   test("the language last used on the device is used", async () => {
     getStorage().device.set(LANGUAGE_KEY, "vi");
     await mountApp();
-    expect(screen.getByRole("navigation")).toHaveAccessibleName(
-      "Điều hướng chính",
-    );
+    expect(
+      screen.getByRole("navigation", { name: "Điều hướng chính" }),
+    ).toHaveAccessibleName("Điều hướng chính");
   });
 });
 

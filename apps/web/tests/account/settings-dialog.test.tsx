@@ -38,7 +38,6 @@ beforeEach(() => markSignedIn(SAM));
 afterEach(() => {
   markSignedOut();
   vi.restoreAllMocks();
-  vi.unstubAllGlobals();
 });
 
 const closed = vi.fn();

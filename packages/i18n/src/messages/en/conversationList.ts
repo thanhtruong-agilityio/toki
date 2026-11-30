@@ -26,6 +26,17 @@ export const conversationList = {
     online: "Online",
     offline: "Offline",
   },
+  quickLinks: {
+    label: "Quick links",
+    unreads: "All unreads",
+    threads: "Threads",
+    meet: "Meet",
+    drafts: "Drafts",
+    saved: "Saved",
+    dirs: "Directories",
+    notAvailable: "not available yet",
+    notBuilt: "Proposed for a later phase: {label}",
+  },
   empty: {
     title: "No conversations match",
     description: "Try another filter.",

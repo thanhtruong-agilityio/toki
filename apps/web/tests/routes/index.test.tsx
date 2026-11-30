@@ -8,7 +8,7 @@ import {
   RouterProvider,
 } from "@tanstack/react-router";
 import { act, render } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "vitest";
 import { IndexRedirect } from "../../src/routes/index";
 import {
   channel,
@@ -88,7 +88,6 @@ beforeEach(() => {
   fakeDevice();
   h = useFakeStore(body());
 });
-afterEach(() => vi.unstubAllGlobals());
 
 describe("the index route (R23)", () => {
   test("a wide window replaces `/` with #general once the store is ready, with state opening", async () => {
