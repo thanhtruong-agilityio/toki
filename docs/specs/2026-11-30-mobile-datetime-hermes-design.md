@@ -35,7 +35,7 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
 - R12. The route file renders the screen only when `__DEV__` is true and otherwise redirects to `/`, and it reaches the screen through `if (__DEV__) require(...)`, so a release bundle, where `__DEV__` is `false` and the branch is removed, holds no code of the screen, the case file or the expected file.
 - R13. The check is run once on an iOS simulator and once on an Android emulator, each with the SDK's default OS image, and `docs/mobile-intl-check.md` records for each: the date, the commit, the device, the OS version, the Hermes version, the console line of R11, and a screenshot of the route.
 - R14. When every case matches on both platforms, `docs/mobile-intl-check.md` states that no polyfill is needed, and the ticket adds no dependency.
-- R15. When a case fails, the fix is a polyfill from `@formatjs` that covers only the failing `Intl` feature (and its locale or zone data), added to `apps/mobile/package.json` alone and imported by a new entry file `apps/mobile/index.ts` before it imports `expo-router/entry`, so it loads before any code of `@toki/shared`, `@toki/i18n` or `@toki/client-core`.
+- R15. When a case fails, the fix is a polyfill from `@formatjs` that covers only the failing `Intl` feature (and its locale or zone data), added to `apps/mobile/package.json` alone and loaded from `apps/mobile/src/polyfills.ts`, which a new entry file `apps/mobile/index.ts` imports on its first line before it imports `expo-router/entry`, with `"main"` of `apps/mobile/package.json` changed from `expo-router/entry` to `./index.ts`, so it loads before any code of `@toki/shared`, `@toki/i18n` or `@toki/client-core`.
 - R16. After a polyfill is added, the check of R13 is run again on both platforms and every case matches, except the `Intl.Collator` cases of R6, which are only recorded.
 - R17. When a polyfill is added, `docs/mobile-intl-check.md` records its packages and versions, and the size of the iOS and Android bundles from `npx expo export` before and after, in kilobytes.
 - R18. No file of `packages/shared`, `packages/i18n`, `packages/client-core` or `apps/web` changes, and `packages/shared/package.json` and `packages/i18n/package.json` gain no dependency.
@@ -48,7 +48,9 @@ The Vitest files import `vitest` and run under Node. Running them on Hermes woul
 ### Files
 ```
 apps/mobile/
-├─ package.json                  adds the script intl:expected
+├─ package.json                  adds the script intl:expected; "main" becomes ./index.ts only with a polyfill (R15)
+├─ index.ts                      only with a polyfill: imports src/polyfills.ts, then expo-router/entry (R15)
+├─ src/polyfills.ts              only with a polyfill: the @formatjs imports (R15)
 ├─ scripts/intl-expected.ts      runs the cases under Node; --check
 ├─ src/dev/intl-cases.ts         the cases (R1 to R6)
 ├─ src/dev/intl-expected.json    the expected results (R7)
