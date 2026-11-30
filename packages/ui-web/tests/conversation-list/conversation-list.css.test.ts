@@ -159,6 +159,10 @@ const table: Row[] = [
     "display:flex; justify-content:flex-start; width:auto; height:34px; margin:0 12px 8px; padding:0 10px; background:var(--side-hover); border-color:var(--side-line); color:var(--side-muted)",
   ),
   D('[data-look="classic"] .clsrch ~ .ch', "display:none"),
+  // The Classic quick links (TOKI-150 R2, R7, R9).
+  C(".qlinks", "display:none"),
+  D('[data-look="classic"] .qlinks', "display:block; padding:0 8px 6px"),
+  D('[data-look="classic"] .qlinks .cr.dim > :not(.sr)', "opacity:.5"),
   G(
     ".ch",
     "padding-left:max(16px,env(safe-area-inset-left,0px)); padding-right:max(16px,env(safe-area-inset-right,0px)); padding-top:max(14px,env(safe-area-inset-top,0px))",
@@ -214,7 +218,7 @@ describe("conversation-list.css (R12, Table A)", () => {
 });
 
 describe("the '+' is never hidden (R13)", () => {
-  test("only the Classic header hides anything, and the '+' is faded on a hovering pointer alone", () => {
+  test("only the Classic header and the quick links hide anything, and the '+' alone fades on a hovering pointer", () => {
     expect(
       rules
         .filter((r) => r.declarations.display === "none")
@@ -222,11 +226,19 @@ describe("the '+' is never hidden (R13)", () => {
     ).toEqual([
       ".ch.clhead, .srch.clsrch",
       '[data-look="classic"] .clsrch ~ .ch',
+      ".qlinks",
     ]);
     for (const r of rules)
       expect(r.declarations.visibility, r.selector).toBeUndefined();
     const fade = rules.filter((r) => r.declarations.opacity !== undefined);
-    expect(fade.map((r) => r.media)).toEqual([HOVER, HOVER]);
+    expect(fade.map((r) => [r.media === HOVER, r.selector])).toEqual([
+      [false, '[data-look="classic"] .qlinks .cr.dim > :not(.sr)'],
+      [true, ".sech .sec-add"],
+      [
+        true,
+        ".sech:hover .sec-add, .sech:focus-within .sec-add, .sech .sec-add:focus-visible",
+      ],
+    ]);
   });
 
   test("every other :hover rule changes only background or color", () => {
@@ -261,6 +273,20 @@ describe("the Classic header leaves the other looks alone (TOKI-149 R9)", () => 
         expect(part.trim().startsWith('[data-look="classic"] '), part).toBe(
           true,
         );
+    }
+  });
+});
+
+describe("the quick links leave the other looks alone (TOKI-150 R9)", () => {
+  test("every rule of the block names Classic in the wide block, but for the one that hides it", () => {
+    const [hide, ...shown] = rules.filter((r) => /qlinks/.test(r.selector));
+    expect([hide!.media, hide!.selector]).toEqual([null, ".qlinks"]);
+    expect(shown).toHaveLength(2);
+    for (const r of shown) {
+      expect(r.media?.replace(/\s/g, ""), r.selector).toBe(WIDE);
+      expect(r.selector.startsWith('[data-look="classic"] '), r.selector).toBe(
+        true,
+      );
     }
   });
 });
