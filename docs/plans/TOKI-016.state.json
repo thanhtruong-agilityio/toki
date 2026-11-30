@@ -41,6 +41,10 @@
     {
       "at": "2026-11-30T04:08:11Z",
       "stage": "build"
+    },
+    {
+      "at": "2026-11-30T04:12:08Z",
+      "stage": "check"
     }
   ],
   "key": "TOKI-016",
@@ -54,7 +58,7 @@
     "docs/specs/2026-11-16-component-preview-design.md",
     "docs/specs/2026-11-16-app-shell-design.md"
   ],
-  "stage": "build",
+  "stage": "check",
   "tier": "M",
   "verifier": {
     "result": "FAIL",
