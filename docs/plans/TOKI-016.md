@@ -351,6 +351,18 @@ test.describe("screenshots of the six views (R24)", () => {
 4. **Conflicts.** Open work on the app shell may change `e2e/app-shell.spec.ts` and `shell-fixture.html`; merge the base branch before the pull request and rerun both files.
 5. **Repository size.** Six images, about 3 MB, and again at each deliberate change of the page.
 
+## Changes approved after verifier round 1 (2026-11-30)
+
+Approved by Thanh Truong in chat. Where a step above says otherwise, this section holds.
+
+1. `docs/plans/TOKI-016.state.json` is part of the diff: `dev-state` writes it at every stage, and it is committed with the work.
+2. The screenshot test uses `maxDiffPixelRatio: 0.001`, not `0.01`. Measured on macOS: a change of the teal accent moved about 11,000 pixels and passed all six views at `0.01`; at `0.001` the three Calm views fail. Step 6 measures it again on Linux x64.
+3. The screenshot test waits until the last section, `live-toasts`, is visible before it loads the fonts and takes the picture.
+4. `open()` in `e2e/app-shell.spec.ts` loads every declared face before a measurement, and the R32 browser test requires all seven faces to be loaded.
+5. The test titles are those that `docs/qa/TOKI-016.checks.sh` selects: "R5, R10: the fonts section comes between tokens and icons, with seven rows and seven loaded faces" (it now checks that order too), "R20: seven .woff2 responses come from the page's own address", and the describe "R24: the screenshots of the six views match the committed images". Row T61 still needs a script change, because the screenshot test is in its own file.
+
+While the work was built, the base branch gained a 44th icon (R9 of the spec). It is merged in and changes no step.
+
 ---
 
 # First delivery (2026-11-18)

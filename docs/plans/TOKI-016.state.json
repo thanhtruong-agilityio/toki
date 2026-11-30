@@ -28,6 +28,19 @@
     {
       "at": "2026-11-30T03:20:19Z",
       "stage": "build"
+    },
+    {
+      "at": "2026-11-30T03:59:18Z",
+      "stage": "check"
+    },
+    {
+      "at": "2026-11-30T04:08:11Z",
+      "auto": false,
+      "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T04:08:11Z",
+      "stage": "build"
     }
   ],
   "key": "TOKI-016",
@@ -35,7 +48,7 @@
   "metrics": {},
   "mode": "auto-to-check",
   "plan_approved": true,
-  "plan_hash": "6ff1f16aba235f21b834ef4bd98fb0c34b6f759da2f65f49eb3ac3a32708c568",
+  "plan_hash": "7ac9326709fb8824ab1f54f87e299e47e802609ccbcf42e07e634a4bb7df9b3a",
   "spec_commit": "539bb3379fd9bc62979644085efc0111657ae3ad",
   "spec_paths": [
     "docs/specs/2026-11-16-component-preview-design.md",
@@ -44,7 +57,7 @@
   "stage": "build",
   "tier": "M",
   "verifier": {
-    "result": null,
-    "round": 0
+    "result": "FAIL",
+    "round": 1
   }
 }
