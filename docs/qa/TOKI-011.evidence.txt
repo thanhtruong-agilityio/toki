@@ -1,0 +1,87 @@
+# Evidence for docs/qa/TOKI-011.md
+Version: 5d8f49a. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=5d8f49a QA_CACHE=<folder> bash docs/qa/TOKI-011.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1 43 0
+T1X 47 0 0
+T2 43 43
+T2T 0 2 2 0
+T2N 4 0 1
+T3 43 43
+T3T 0 1 1 0
+T4 43 43 43
+T4D 43 43
+T4M Blocked: the look of the 43 icons next to the prototype is a by-eye comparison; the prototype file is not in the tree at 5d8f49a; the QA runs GALLERY and pastes the result
+T5S 43 43 43
+T5W 43 43 43
+T5C 43 43 43
+T5P 43 43
+T5O 43 43 43 43
+T5B 43 43 43 43 43
+T6 4 0 0 4
+T6B 43 43 43 43 43 1
+T7 43 43 43
+T7T 0 5 5 0
+T8 Blocked: the prototype's icon table is not in the tree at 5d8f49a (git cat-file exit 128), so the 43 paths of paths.ts are not compared with it
+T9 32 0 0 0 43
+T10 0 1 1 1
+T11S 1 1
+T11E 1 0
+T11M 46 2 44 0 1
+T12I 0 1 6
+T12T 0 1 0
+T12U 0 1 54 0
+T13L 0 1
+T13F 0 1
+T13B 0 1
+T13A 4 0 1 1
+T14 5 0 0 0 1
+T15 0 11 11 0
+T16 45 44 0 0
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1 43 0
+T1X 47 0 0
+T2 43 43
+T2T 0 2 2 0
+T2N 4 0 1
+T3 43 43
+T3T 0 1 1 0
+T4 43 43 43
+T4D 43 43
+T4M Blocked: the look of the 43 icons next to the prototype is a by-eye comparison; the prototype file is not in the tree at 5d8f49a; the QA runs GALLERY and pastes the result
+T5S 43 43 43
+T5W 43 43 43
+T5C 43 43 43
+T5P 43 43
+T5O 43 43 43 43
+T5B 43 43 43 43 43
+T6 4 0 0 4
+T6B 43 43 43 43 43 1
+T7 43 43 43
+T7T 0 5 5 0
+T8 Blocked: the prototype's icon table is not in the tree at 5d8f49a (git cat-file exit 128), so the 43 paths of paths.ts are not compared with it
+T9 32 0 0 0 43
+T10 0 1 1 1
+T11S 1 1
+T11E 1 0
+T11M 46 2 44 0 1
+T12I 0 1 6
+T12T 0 1 0
+T12U 0 1 54 0
+T13L 0 1
+T13F 0 1
+T13B 0 1
+T13A 4 0 1 1
+T14 5 0 0 0 1
+T15 0 11 11 0
+T16 45 44 0 0
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 5d8f49a..github/main -- apps/web packages/ui-web: 202
+git diff --shortstat 5d8f49a github/main -- apps/web packages/ui-web: 520 files changed, 61214 insertions(+), 25 deletions(-)
