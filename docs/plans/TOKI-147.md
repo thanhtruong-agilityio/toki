@@ -404,19 +404,21 @@ export function SettingsDialog({ open, onClose, returnFocusRef }: Props) {
 
 ## Reopen 1 (2026-11-30)
 
-QA failed TM-39 (R17): R12 of the Preferences screen spec still lists the old Pause choices with no note (Repro report on #454; QA record in #518). Tier S: two notes in two specs, no code.
+QA failed TM-39 (R17): R12 of the Preferences screen spec still lists the old Pause choices with no note (Repro report on #454; QA record in #518). Tier S: notes in two specs, no code.
 
 Decided by Thanh Truong on 2026-11-30:
 
 - The note also goes on R23 of the Pause and Focus time spec, which lists the menu texts of the old choices only. The notification decision engine spec (it calls "Until tomorrow 08:00" the longest Pause) is not changed.
 - The cut rail label in Vietnamese on a low window (D1) is not fixed here: TOKI-154 changes the same rail. This replaces the first form of the OBS-1 decision.
+- After the second verifier round failed on three further lines (Preferences screen spec R17 and R21, and the testing part of the Pause spec): one general note in each of the two specs covers them, in place of a note on every line.
 
 | AC | Step | Test |
 | :---- | :---- | :---- |
 | R17, Preferences screen spec | Append a `Changed by TOKI-147` note to R12 | the line of R12 holds `TOKI-147` (it does not before the change) |
 | R17, Pause and Focus time spec | Append a `Changed by TOKI-147` note to R23 | the line of R23 holds `TOKI-147` (it does not before the change) |
-| Both specs stay ready | no other line changes | `spec-ready.sh` gives the same output and exit code before and after; the diff changes two spec lines |
+| R17, both specs as a whole | Add one `Changed by TOKI-147` note before `## Scope` that covers every mention of an old choice in the file | each of the two files holds the note before `## Scope` (neither does before the change) |
+| Both specs keep their readiness | no other line changes | `spec-ready.sh` gives the same output and exit code before and after; each spec diff is one changed line and one added note |
 
 What can break: `spec-ready.sh` reads the wording of a spec, so the notes use no open marker.
 
-Files changed: `docs/specs/2026-11-26-preferences-screen-design.md` and `docs/specs/2026-11-25-pause-focus-time-design.md` (one line each), this plan, and the state file `docs/plans/TOKI-147.state.json` that `dev-state` writes for this reopen.
+Files changed: `docs/specs/2026-11-26-preferences-screen-design.md` and `docs/specs/2026-11-25-pause-focus-time-design.md` (one changed line and one added note each), this plan, and the state file `docs/plans/TOKI-147.state.json` that `dev-state` writes for this reopen.
