@@ -78,5 +78,5 @@ Each row runs `V=081dcdc9 bash docs/qa/TOKI-017.checks.sh <ID>` (called `checks`
 ## Result notes
 - 60 rows at `081dcdc9`: 59 Pass, 1 Blocked. Each output line was compared with the first code span of Expected; run 2 gave the same lines as run 1 (both are in the evidence file). The `CLEAN` line of each run shows that the worktree list and status of the repository were as they were, no process was left and the temporary folder was removed. Runs made while the script was written were not kept and are not evidence.
 - Blocked rows (never counted as Pass). The reason is the script's own line in the evidence file:
-  - T20C: 0 0 no run of ci.yml up to 2026-11-25T09:00:00Z shows the i18n job failed, so no red run is shown by the history; the red exit of the check itself is row T19B (Blocked)
+  - T20C: 0 0 no run of ci.yml up to 2026-11-25T09:00:00Z shows the i18n job failed, so no red run is shown by the history; the red exit of the check itself is row T19B, which is Pass in this record (the "(Blocked)" in the script line is the script's own wording)
 - The Version is the ticket as delivered. The last section of the evidence file counts the later commits and the diff to `main` for the folders this ticket names; they are not judged here. Nothing in this record judges the acceptance of I02 (TOKI-133).
