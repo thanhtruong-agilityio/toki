@@ -39,6 +39,7 @@ Test files: **QL** = `packages/ui-web/tests/conversation-list/QuickLinks.test.ts
 - No new library, no network call.
 - Commits: Conventional Commits, lowercase subject, ending `(TOKI-150)`. No attribution lines.
 - Before every commit: `corepack pnpm exec prettier --write <the files of the task>` (the snippets below are not all in Prettier's shape), then run the task's tests once more.
+- `docs/plans/TOKI-150.state.json`, the state file that `dev-state` writes, is committed on this branch with the plan, as earlier tickets do. It is part of the diff and is never edited by hand.
 - Work in `/Users/thanhtruong/asnet-project/project/ai-project/toki-150`. Prefix commands with `export PATH="$HOME/.nvm/versions/node/v22.23.5/bin:$PATH"` and call `corepack pnpm`.
 
 ## Decisions confirmed for development (2026-11-30)
