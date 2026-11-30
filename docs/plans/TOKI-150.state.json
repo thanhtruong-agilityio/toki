@@ -1,0 +1,44 @@
+{
+  "approved_auto": false,
+  "base": "github/main",
+  "branch": "feat/toki-150-classic-quick-links",
+  "deployed_sha": null,
+  "history": [
+    {
+      "at": "2026-11-30T03:54:46Z",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-11-30T03:54:47Z",
+      "stage": "tier"
+    },
+    {
+      "at": "2026-11-30T03:54:47Z",
+      "stage": "explore"
+    },
+    {
+      "at": "2026-11-30T03:59:51Z",
+      "stage": "design"
+    },
+    {
+      "at": "2026-11-30T04:11:04Z",
+      "stage": "plan"
+    }
+  ],
+  "key": "TOKI-150",
+  "main_sha": "d9ac21ad14fe956ddb5567f989fc3211cee4235c",
+  "metrics": {},
+  "mode": null,
+  "plan_approved": false,
+  "plan_hash": null,
+  "spec_commit": "554c8fb936cf432e714b744f3bf56463b49790b2",
+  "spec_paths": [
+    "docs/specs/2026-11-27-classic-quick-links-design.md"
+  ],
+  "stage": "plan",
+  "tier": "L",
+  "verifier": {
+    "result": null,
+    "round": 0
+  }
+}
