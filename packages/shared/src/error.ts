@@ -53,6 +53,8 @@ export const ErrorCodes = {
   directWithSelf: "direct_with_self",
   groupTooLarge: "group_too_large",
   personDeactivated: "person_deactivated",
+  messageIdInUse: "message_id_in_use",
+  conversationReadOnly: "conversation_read_only",
 } as const;
 
 export type ErrorCode = (typeof ErrorCodes)[keyof typeof ErrorCodes];

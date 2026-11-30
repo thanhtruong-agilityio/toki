@@ -52,6 +52,15 @@ describe("lenient (R3): unknown keys are dropped at every level", () => {
     expect(JSON.stringify(result.data)).not.toContain("extra");
   });
 
+  it("R21 (TOKI-037): keeps lastMessageAt of a direct entry, a time or null", () => {
+    const body = bootstrapBody();
+    const entry = body.conversations[3]!;
+    if (entry.kind === "channel") throw new Error("not a direct entry");
+    entry.lastMessageAt = "2026-01-05T08:00:00.000Z";
+    const result = parse(BootstrapResponse, body);
+    expect(result.data).toEqual(body);
+  });
+
   it("still fails on a missing key, a wrong type and a value outside an enum", () => {
     const missing = bootstrapBody() as unknown as Record<string, unknown>;
     delete missing.eventNumber;

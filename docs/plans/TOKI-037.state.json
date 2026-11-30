@@ -1,0 +1,72 @@
+{
+  "approved_auto": false,
+  "base": "github/main",
+  "branch": "feat/toki-037-message-api",
+  "deployed_sha": null,
+  "history": [
+    {
+      "at": "2026-11-27T11:06:08Z",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-11-27T11:06:08Z",
+      "stage": "explore"
+    },
+    {
+      "at": "2026-11-27T11:11:54Z",
+      "stage": "design"
+    },
+    {
+      "at": "2026-11-27T11:16:46Z",
+      "stage": "plan"
+    },
+    {
+      "at": "2026-11-27T11:40:01Z",
+      "auto": false,
+      "stage": "approve"
+    },
+    {
+      "at": "2026-11-27T11:40:01Z",
+      "stage": "build"
+    },
+    {
+      "at": "2026-11-27T12:30:26Z",
+      "stage": "check"
+    },
+    {
+      "at": "2026-11-30T00:47:00Z",
+      "stage": "drift"
+    },
+    {
+      "at": "2026-11-30T00:47:09Z",
+      "stage": "ship"
+    }
+  ],
+  "key": "TOKI-037",
+  "main_sha": "554c8fb936cf432e714b744f3bf56463b49790b2",
+  "metrics": {},
+  "mode": "Auto to PR",
+  "plan_approved": true,
+  "plan_hash": "fcc48848253cef9350fae3cf02dd3399a1dfd28cd7e17471efbb4a493142a35d",
+  "spec_commit": "8ff1102372b692c9bf6cf48096ef6109e25495e3",
+  "spec_paths": [
+    "docs/specs/2026-11-20-message-api-design.md"
+  ],
+  "stage": "ship",
+  "tier": "L",
+  "verifier": {
+    "accepted": {
+      "by": "developer",
+      "items": [
+        "state file not named in the plan",
+        "history-index.db.test.ts not named in the plan",
+        "races.ts not named in the plan",
+        "R18: handler order shown only indirectly",
+        "R19: lateral join in place of the grouped max() of the spec wording and plan code"
+      ],
+      "on": "2026-11-30"
+    },
+    "result": "PASS",
+    "round": 4
+  }
+}
