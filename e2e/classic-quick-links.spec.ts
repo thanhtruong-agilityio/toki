@@ -185,6 +185,20 @@ for (const scheme of ["light", "dark"] as const) {
       ).toBeVisible();
     });
 
+    test("R9: the six buttons are in the Tab order at 720 px", async ({
+      page,
+    }) => {
+      await open(page, "classic", scheme, 720);
+      const { box, rows, field } = parts(page);
+      await box.focus();
+      for (let i = 0; i < 6; i++) {
+        await page.keyboard.press("Tab");
+        await expect(rows.nth(i)).toBeFocused();
+      }
+      await page.keyboard.press("Tab");
+      await expect(field).toBeFocused();
+    });
+
     test("R8: Tab goes box, six rows, search field; the ring is whole; Enter and Space work", async ({
       page,
     }) => {

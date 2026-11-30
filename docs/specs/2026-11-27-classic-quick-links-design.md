@@ -39,7 +39,8 @@ With the look Classic the column has a dark frame (TOKI-144) and a header (TOKI-
 
 ### Layout
 ```
-packages/ui-web/src/conversation-list/ConversationList.tsx, conversation-list.css
+packages/ui-web/src/conversation-list/ConversationList.tsx, QuickLinks.tsx, is-count.ts, conversation-list.css
+packages/ui-web/src/icons/ (inbox, video)
 packages/ui-web/tests/conversation-list/*.test.tsx, conversation-list.css.test.ts
 apps/web/src/conversation-list/ConversationListPane.tsx, translations, its tests
 e2e/classic-quick-links.spec.ts

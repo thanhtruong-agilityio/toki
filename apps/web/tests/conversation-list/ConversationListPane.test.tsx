@@ -451,8 +451,17 @@ describe("the controls that need an opener (R25, R33)", () => {
         c,
       ).toBe(true);
     }
-    const quick = [...document.querySelectorAll(".qlinks button")];
-    expect(quick).toHaveLength(6);
+    // TOKI-150 R10: the six quick links are in the set, each by its name.
+    expect(member).toEqual(
+      expect.arrayContaining(
+        [
+          "All unreads",
+          ...["Threads", "Meet", "Drafts", "Saved", "Directories"].map(
+            (label) => `${label} not available yet`,
+          ),
+        ].map((name) => `BUTTON:button:cr:${name}`),
+      ),
+    );
     expect(member.some((c) => /create/i.test(c))).toBe(false);
   });
 });
