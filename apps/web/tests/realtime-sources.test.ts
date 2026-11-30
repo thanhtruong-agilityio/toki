@@ -27,6 +27,20 @@ function sentences(text: string): string[] {
     .map((found) => found[2]!);
 }
 
+// R7 asks for the whole package.
+const packageSrc = join(
+  import.meta.dirname,
+  "../../../packages/client-core/src",
+);
+const packageFiles = readdirSync(packageSrc, {
+  recursive: true,
+  encoding: "utf8",
+})
+  .filter(
+    (name) => /\.ts$/.test(name) && !/(\.test|test-support)\.ts$/.test(name),
+  )
+  .map((name) => [name, readFileSync(join(packageSrc, name), "utf8")] as const);
+
 describe("the sources of the connection", () => {
   it("R7: are read", () => {
     expect(files.map(([name]) => name).sort()).toEqual([
@@ -35,6 +49,13 @@ describe("the sources of the connection", () => {
       "delivery.ts",
       "types.ts",
     ]);
+  });
+
+  it("R7: the search reads the whole package", () => {
+    const names = packageFiles.map(([name]) => name);
+    expect(names).toContain("api/client.ts");
+    expect(names).toContain("conversations/store.ts");
+    expect(names).toContain("realtime/connection.ts");
   });
 
   it.each([
@@ -46,7 +67,9 @@ describe("the sources of the connection", () => {
     ["new Date(", /new Date\(/],
   ])("R7: never name %s", (word, pattern) => {
     expect(`const x = ${word});`).toMatch(pattern);
-    expect(files.filter(([, text]) => pattern.test(text))).toEqual([]);
+    expect(
+      packageFiles.filter(([, text]) => pattern.test(text)).map(([n]) => n),
+    ).toEqual([]);
   });
 
   it("R21: hold no sentence", () => {

@@ -2,6 +2,8 @@
 // serve (TOKI-039 R1, R5, R6).
 import { catchUpAnswerSchema, EVENT_RETENTION_DAYS } from "@toki/shared";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { inReadSnapshot } from "../../src/bootstrap/index.js";
+import { readMissedEvents } from "../../src/modules/realtime/missed-events.js";
 import { pruneEvents } from "../../src/modules/realtime/index.js";
 import { bearer, makeSession } from "../auth/session-fixtures.js";
 import { createHarness, type Harness } from "../auth/test-harness.js";
@@ -188,6 +190,28 @@ describe("the pages (R5)", () => {
       through: 200,
       hasMore: true,
     });
+  });
+});
+
+describe("an event committed while a request reads (R5)", () => {
+  it("R5: is in no page of it and is returned by the next request", async () => {
+    await write(3);
+    // The reads of the route, with a commit between the counter and the page.
+    const during = await inReadSnapshot(h.db, (tx) =>
+      readMissedEvents(
+        tx,
+        { workspaceId: h.workspaceId, userId: me.id, after: 0, limit: 200 },
+        {
+          listConversationIdsOfUser: async () => {
+            await write(1);
+            return [];
+          },
+        },
+      ),
+    );
+    expect(during!.events.map((e) => e.number)).toEqual([1, 2, 3]);
+    expect(during).toMatchObject({ through: 3, hasMore: false });
+    expect((await page("?after=3")).numbers).toEqual([4]);
   });
 });
 
