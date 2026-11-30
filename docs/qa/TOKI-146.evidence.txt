@@ -1,0 +1,131 @@
+# Evidence for docs/qa/TOKI-146.md
+
+Version: 70f5a51 (the merge commit of PR #461). Run on 2026-11-30 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat on 2026-11-30.
+Rows T1, T2, T4 to T9 and T12 to T15: a clean clone of the repository at the Version on Linux (Node 22, pnpm 12.21.0), `pnpm install --frozen-lockfile`, `EXPO_OFFLINE=1` for the Expo commands (this environment cannot reach api.expo.dev). The test baseline for T13 is cad9884, `main` just before the merge, in a second clean clone.
+Rows T3 and T11: the Mac mini, a worktree at the Version, Node 22.23.5, pnpm 12.21.0 through corepack, online; T11 on the Android emulator (AVD Pixel 7, Android 36, arm64).
+
+## T1
+toki <clone> (PRIVATE)
+@toki/mobile <clone>/apps/mobile (PRIVATE)
+@toki/server <clone>/apps/server (PRIVATE)
+@toki/web <clone>/apps/web (PRIVATE)
+@toki/client-core <clone>/packages/client-core (PRIVATE)
+@toki/i18n <clone>/packages/i18n (PRIVATE)
+@toki/platform <clone>/packages/platform (PRIVATE)
+@toki/shared <clone>/packages/shared (PRIVATE)
+@toki/tokens <clone>/packages/tokens (PRIVATE)
+@toki/ui-web <clone>/packages/ui-web (PRIVATE)
+projects: 10
+ls: cannot access '.npmrc': No such file or directory
+install exit 0 (frozen lockfile, clean clone)
+
+## T2
+ranges: 0
+9:**Extends order (R14):** SDK 58's `expo/tsconfig.base` sets `module: preserve`, `moduleResolution: bundler`, `noEmit`, `jsx: react-jsx`, `target: ESNext` and the `react-native` custom condition; the root base then sets `strict`, `target: ES2022`, `module: ESNext`, `moduleResolution: Bundler` and `noEmit`. `ESNext` with `Bundler` is a valid pair, the custom condition is kept, and `pnpm typecheck` passes, so the order undoes nothing Expo needs. `include` and `exclude` are those of R14.
+11:**Tech stack:** Expo SDK 58 (`expo` 58.1.0), React Native 0.88.1, React 19.3.0, Expo Router 58.0.33, TypeScript from the root.
+17:- Expo SDK 58, `expo` 58.1.0 (published 2026-11-26), the newest stable release when the ticket was built.
+
+## T3
+cd apps/mobile && npx expo install --check   (online, no EXPO_OFFLINE)
+Dependencies are up to date
+exit 0
+
+## T4
+{"name":"Toki","slug":"toki","scheme":"toki","ios":"dev.toki.mobile","android":"dev.toki.mobile"}
+
+## T5
+_layout.tsx
+index.tsx
+main: expo-router/entry | @toki/shared: workspace:* | @toki/i18n: workspace:*
+ls: cannot access '../../packages/shared/dist': No such file or directory
+ls: cannot access '../../packages/i18n/dist': No such file or directory
+
+## T6
+../../node_modules/.pnpm/expo-router@58.0.33_0393927c2b35ae54912baaf638434078/node_modules/expo-router/assets/error.png (469B)
+_expo/static/js/ios/entry-0a6cecc2d9b353a59efb2cdd79cc42d1.hbc (3.2MB)
+Exported: dist
+exit ios: 0
+../../node_modules/.pnpm/expo-router@58.0.33_0393927c2b35ae54912baaf638434078/node_modules/expo-router/assets/error.png (469B)
+_expo/static/js/android/entry-41b6d2809756a70c289863b4df12b12b.hbc (3.2MB)
+Exported: dist
+exit android: 0
+
+## T7
+1
+Unable to resolve "./error.js" from "packages/shared/src/index.ts"
+> 1 | export * from "./error.js";
+exit: 1
+Updated 1 path from the index
+status: []
+
+## T8
+✔ Updated package.json | no changes
+- Running prebuild
+✔ Finished prebuild
+prebuild exit: 0
+apps/mobile/android
+apps/mobile/ios
+typecheck exit: 0
+lint exit: 0
+status: []
+
+## T9
+{
+  "extends": ["expo/tsconfig.base", "../../tsconfig.base.json"],
+  "include": ["src", "app.config.ts", "expo-env.d.ts", ".expo/types/**/*.ts"],
+  "exclude": ["ios", "android", "node_modules"]
+}
+compiler overrides: 0
+typecheck exit: 0
+apps/mobile typecheck: src/app/index.tsx(22,7): error TS2322: Type 'string' is not assignable to type 'number'.
+typecheck exit: 1
+status: []
+
+## T11
+pnpm --filter @toki/mobile android   (AVD toki_pixel, headless)
+Gradle: BUILD SUCCESSFUL in 21s; the APK installed; Metro: Android Bundled 1004ms (1429 modules); exit 0
+Development build, not Expo Go: the activity in front is dev.toki.mobile/.MainActivity, opened through the dev-client link exp+toki://; Expo Go (host.exp.exponent) is not installed on the emulator
+Text on the screen: Toki / English · Tiếng Việt / member@example.com
+No red error screen; no runtime error in the Metro log
+Screenshot: docs/qa/TOKI-146-android.png (adb exec-out screencap -p)
+git status --porcelain afterwards: empty
+
+## T12
+lint exit: 0
+format:check exit: 0
+eslint.config.js:187:      "apps/mobile/ios/",
+eslint.config.js:188:      "apps/mobile/android/",
+eslint.config.js:189:      "apps/mobile/.expo/",
+.prettierignore:21:apps/mobile/ios/
+.prettierignore:22:apps/mobile/android/
+.prettierignore:23:apps/mobile/.expo/
+
+## T13
+pnpm test at cad9884 (main before the merge): Test Files 126 failed | 334 passed (460)
+pnpm test at 70f5a51: Test Files 126 failed | 334 passed (460)
+failing files: 126 on both, all in project server-db (no Postgres in this environment), identical lists
+scripts: start ios android typecheck
+Metro is running in CI mode, reloads are disabled. Remove CI=true to enable watch mode.
+Starting Metro Bundler
+Waiting on http://localhost:8081
+
+## T14
+diff stat cad9884..70f5a51 -- apps/web packages: []
+build exit: 0
+$ node scripts/check-fonts.mjs
+check:fonts: OK, the seven fonts, the CSS and the build hold.
+OK: size 197343 bytes, limit 200000 bytes, difference -2657 bytes
+size exit: 0
+
+## T15
+12:│  ├─ mobile/        Expo + React Native (phone app)
+97:pnpm --filter @toki/mobile start
+98:pnpm --filter @toki/mobile ios
+99:pnpm --filter @toki/mobile android
+4:  "type": "module",
+12:import path from "node:path";
+13:import expoMetroConfig from "expo/metro-config";
+44:export default config;
+ls: cannot access 'apps/mobile/*.cjs': No such file or directory
+0
+
