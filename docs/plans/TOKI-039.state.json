@@ -36,6 +36,10 @@
     {
       "at": "2026-11-30T09:00:55Z",
       "stage": "check"
+    },
+    {
+      "at": "2026-11-30T10:22:32Z",
+      "stage": "ship"
     }
   ],
   "key": "TOKI-039",
@@ -48,7 +52,7 @@
   "spec_paths": [
     "docs/specs/2026-11-23-reconnect-recovery-design.md"
   ],
-  "stage": "check",
+  "stage": "ship",
   "tier": "L",
   "verifier": {
     "result": "PASS",
