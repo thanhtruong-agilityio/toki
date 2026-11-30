@@ -59,6 +59,19 @@ Made by Thanh Truong where the spec left room. The spec lines they refine are ed
 | D9 | Row gap and icon cell | The prototype's lines 832 and 833 override lines 218 and 221: it draws a gap of 10 px and a 24 by 24 px icon cell, as the app's rows do. Use those and edit R2. |
 | D10 | Dim and focus ring | The half strength goes on the icon and the label (`.cr.dim > :not(.sr)`), so the focus ring keeps its full colour. The hover ground is then not dimmed, unlike the prototype. |
 
+## Changes during the build
+
+Where the work differs from the tasks below, this section wins.
+
+| # | Task | As written | As done, and why |
+| :-- | :-- | :-- | :-- |
+| C1 | 8 step 1; "What can break" 3 | Rebase on `github/main`. | `github/main` is merged into the branch. A rebase rewrites the claim commit that is already pushed and would need a force-push, which the repository denies. |
+| C2 | 6 | Narrows four browser test files. | Also `e2e/rail-menu-settings.spec.ts`, which TOKI-147 brought: its query for the button "Save" also matched "Saved not available yet" in Classic, so it now says `exact: true`. The expected values are unchanged. |
+| C3 | 1; D1 | 46 icons, 30 left-out names, 23 rows in Table B. | TOKI-147 merged first and added seven icons: 53 icons (46 in Table A, 7 in Table C), 28 left-out names, 21 rows in Table B. The icon spec, the component preview spec, `icons.test.tsx` and `component-preview.spec.ts` say so. The "Drawn by" cells of `inbox` and `video` also name `classicHead` and the other functions that draw them. |
+| C4 | 5 step 7 | The R33 test counts the six buttons. | It requires the six role-and-name entries in the set of controls, and still counts none as creating a channel. |
+| C5 | 6 | The browser test checks the Tab order at 1100 px. | It also checks it at 720 px, as R9 asks. |
+| C6 | 7 | Edits four specs where listed. | The "Layout" block of the quick links spec also names `QuickLinks.tsx`, `is-count.ts` and the two icons. |
+
 ## Design
 
 A small presentational component, `QuickLinks`, in its own file beside `ClassicHeader`, which it mirrors. Not chosen: markup inside `ConversationList.tsx` (it already holds rows and groups), and a generic "extra rows" prop (no second user).
