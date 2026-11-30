@@ -1,0 +1,129 @@
+# Evidence for docs/qa/TOKI-009.md
+Version: 1367785. Run on 2026-11-30 by Claude for the QA, Thanh Truong (the rows were approved on 2026-11-26). Each line is the output of: V=1367785 QA_CACHE=<folder> bash docs/qa/TOKI-009.checks.sh, with no ID (all rows), run twice in a row from a worktree of the branch of this record.
+
+## Run 1 (this is the evidence of the rows)
+T1 3 0 1
+T2 17 4 17 4
+T2B 42 0
+T3 8 8
+T3B 32 0
+T4 6 0
+T4B 2 0
+T5 4 0
+T6 4 6 30 0
+T6B 1 0
+T7 24 32 0
+T7B 24 96 0
+T7C 8 24 0
+T7D 24 672 0
+T8 442 0
+T8B 648 0
+T8C 104 0
+T8D 658 0 4
+T9 2 2
+T9B 2 2
+T9C 1 1 1
+T9D 1 1
+T10 32 32 0 0
+T11 1 1
+T11B 32 0 32 0
+T11C 64 0
+T11D 2 0
+T12 1 1
+T12B 33 33 0
+T12C 2 2
+T13 6 0
+T13B 6 24 0
+T13C 0 6
+T14 2 0
+T14B 2 6 0
+T14C 3 0
+T15 21 0
+T15B 12 0
+T15C 87 0 0
+T15D 6 0 0
+T15E 5 5
+T16 24 768 0 1
+T16B 6 192 0 1
+T16C 24 768 0 1
+T16D 1 1 1 1
+T17 1 166
+T17B 1 0 1
+T17C 1 1 1
+T17D 0 1 1
+T18 6 8 0 6
+T19 4 0 6
+T19B 4 0 6
+T19C 4 0 4
+T19D 0 3
+T20 0 59 0
+T20B 0
+T20C 1 1 1 1 1 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Run 2 (the same lines as run 1, the CLEAN line included)
+T1 3 0 1
+T2 17 4 17 4
+T2B 42 0
+T3 8 8
+T3B 32 0
+T4 6 0
+T4B 2 0
+T5 4 0
+T6 4 6 30 0
+T6B 1 0
+T7 24 32 0
+T7B 24 96 0
+T7C 8 24 0
+T7D 24 672 0
+T8 442 0
+T8B 648 0
+T8C 104 0
+T8D 658 0 4
+T9 2 2
+T9B 2 2
+T9C 1 1 1
+T9D 1 1
+T10 32 32 0 0
+T11 1 1
+T11B 32 0 32 0
+T11C 64 0
+T11D 2 0
+T12 1 1
+T12B 33 33 0
+T12C 2 2
+T13 6 0
+T13B 6 24 0
+T13C 0 6
+T14 2 0
+T14B 2 6 0
+T14C 3 0
+T15 21 0
+T15B 12 0
+T15C 87 0 0
+T15D 6 0 0
+T15E 5 5
+T16 24 768 0 1
+T16B 6 192 0 1
+T16C 24 768 0 1
+T16D 1 1 1 1
+T17 1 166
+T17B 1 0 1
+T17C 1 1 1
+T17D 0 1 1
+T18 6 8 0 6
+T19 4 0 6
+T19B 4 0 6
+T19C 4 0 4
+T19D 0 3
+T20 0 59 0
+T20B 0
+T20C 1 1 1 1 1 1
+CLEAN worktrees same status same processes 0 temporary-folder removed
+
+## Discarded runs
+None of the official runs. Runs made while the script was written are not kept.
+
+## Compare with main (not judged)
+git rev-list --count 1367785..github/main -- packages/tokens apps/web: 162
+git diff --shortstat 1367785 github/main -- packages/tokens apps/web: 340 files changed, 42309 insertions(+), 410 deletions(-)
