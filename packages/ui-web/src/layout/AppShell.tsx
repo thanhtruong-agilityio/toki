@@ -40,6 +40,9 @@ export type AppShellProps = Omit<ComponentPropsWithoutRef<"div">, Owned> & {
   // The conversation list, drawn as the sidebar's `aside.convs`.
   list?: ReactNode;
   chatOpen?: boolean;
+  // Buttons at the foot of the rail, above the account card; not displayed under 720 px
+  // (TOKI-147 R4, R11).
+  navFooter?: ReactNode;
   // The More button of the bottom bar; with none the bar has no More tab (R6).
   moreTab?: MoreTab;
   children?: ReactNode;
@@ -86,6 +89,7 @@ function Shell(
     account,
     list,
     chatOpen = false,
+    navFooter,
     moreTab,
     panel,
     panelLabel,
@@ -161,6 +165,7 @@ function Shell(
               />
             ))}
           </div>
+          {navFooter ? <div className="nav-foot">{navFooter}</div> : null}
           <BottomTabs
             sections={sections}
             currentSection={currentSection}

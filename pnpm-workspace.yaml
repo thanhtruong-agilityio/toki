@@ -7,3 +7,8 @@ packages:
 # script is not needed and stays off.
 allowBuilds:
   esbuild: false
+
+# The websocket plugin takes the `ws` that the server pins: a newer patch was
+# only 3 days old when it came in (TOKI-038).
+overrides:
+  "@fastify/websocket>ws": 8.23.0

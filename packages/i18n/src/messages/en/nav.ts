@@ -13,4 +13,10 @@ export const nav = {
   search: "Search",
   admin: "Admin",
   mainLabel: "Main",
+  dms: "DMs",
+  tasks: "Tasks",
+  calendar: "Calendar",
+  newMessage: "New message",
+  toLight: "Switch to light",
+  toDark: "Switch to dark",
 };

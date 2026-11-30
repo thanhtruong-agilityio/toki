@@ -5,15 +5,15 @@ Intent: docs/intents/icon-set.md (Thanh Truong)
 Ticket: TOKI-011
 
 ## Goal
-The builder (Thanh and Claude) needs the icons of the prototype as components before the base components and screens are built. Today `packages/ui-web` exports nothing, and the drawings exist only as one table inside the prototype's HTML file. After this change `ui-web` exports 46 icon components, drawn as in the prototype, coloured by the text around them and usable in any size.
+The builder (Thanh and Claude) needs the icons of the prototype as components before the base components and screens are built. Today `packages/ui-web` exports nothing, and the drawings exist only as one table inside the prototype's HTML file. After this change `ui-web` exports 44 icon components (53 since TOKI-147, Table C, and TOKI-150), drawn as in the prototype, coloured by the text around them and usable in any size.
 The plan says "roughly 60 icons". The real numbers are in Scope.
 
 ## Scope
-- In: the 46 icons of Table A as React components; one component that draws an icon by its name; the list of names, the `IconName` and `IconProps` types; the files, dependencies and test setup of `packages/ui-web` that these need; tests.
+- In: the 53 icons of Table A and Table C (was: the 44 of Table A; TOKI-147 and TOKI-150) as React components; one component that draws an icon by its name; the list of names, the `IconName` and `IconProps` types; the files, dependencies and test setup of `packages/ui-web` that these need; tests.
 - What the prototype holds, counted by script (see Design, "How the list was made"): its icon table has 78 entries, which are 75 names (`left`, `right` and `play` are each written twice; the later entry wins in the prototype, and it is the one used here). Two names, `bolt` and `zap`, have the same drawing. The prototype draws 68 of the 75 names on screen; 7 are never drawn.
-- Left out, 30 names, none of them invented away:
+- Left out, 28 names (was: 32; TOKI-147 and TOKI-150), none of them invented away:
   - 7 are never drawn anywhere in the prototype: `chart`, `dot`, `minus`, `square`, `up`, `video-off`, `wave`. `dot` is only the prototype's fallback for an unknown name, which cannot happen here (R2).
-  - 23 are drawn only by features that phase 1 does not build or by demo tooling that never ships. Table B lists each with its source. One rule is applied to every name: a name is left out when every place in the prototype that draws it belongs to a feature that the decision log or the Blueprint scope puts outside phase 1, or to demo tooling.
+  - 21 are drawn only by features that phase 1 does not build or by demo tooling that never ships. Table B lists each with its source. One rule is applied to every name: a name is left out when every place in the prototype that draws it belongs to a feature that the decision log or the Blueprint scope puts outside phase 1, or to demo tooling.
 - Out (not now):
   - Colours, light and dark values and sizes of components: TOKI-009 (colours) and the component tickets. An icon takes its colour from the text around it and its size from its caller (R5, R6); the pixel sizes that the prototype's CSS gives to each place (12 to 30) belong to the component that draws the place.
   - IconButton, menu items, empty states and every other component that uses an icon, and the lint rule that an icon-only button has a name (D-075): TOKI-012 and the tickets after it. This work only guarantees that an icon is not itself named (R7).
@@ -25,17 +25,17 @@ The plan says "roughly 60 icons". The real numbers are in Scope.
   - Text: an icon has no text and no `title`, so nothing here goes through i18n.
 
 ## Requirements
-- R1. `@toki/ui-web` exports exactly 46 icon components, one for each name of Table A, named `<Name>Icon` where `<Name>` is the table name in PascalCase (`bell-off` gives `BellOffIcon`, `x` gives `XIcon`), and exports no other component, type or value from `src/icons` besides those named in R2, R3 and R15 (`IconProps`).
-- R2. `@toki/ui-web` exports the type `IconName`, which is the union of the 46 names of Table A, and `iconNames`, an array holding those 46 names in the order of Table A. A name outside `IconName` is a type error at `pnpm typecheck`; no run-time check exists.
-- R3. `@toki/ui-web` exports a component `Icon` that takes a required `name` of type `IconName`. `Icon` takes the same props as a named icon (R15) plus `name`. `<Icon name="bell" />` renders the same markup as `<BellIcon />`, for each of the 46 names.
+- R1. `@toki/ui-web` exports exactly 53 icon components, one for each name of Table A and Table C (was: 44; TOKI-147 and TOKI-150), named `<Name>Icon` where `<Name>` is the table name in PascalCase (`bell-off` gives `BellOffIcon`, `x` gives `XIcon`), and exports no other component, type or value from `src/icons` besides those named in R2, R3 and R15 (`IconProps`).
+- R2. `@toki/ui-web` exports the type `IconName`, which is the union of the 53 names of Table A and Table C, and `iconNames`, an array holding those 53 names in alphabetical order. A name outside `IconName` is a type error at `pnpm typecheck`; no run-time check exists.
+- R3. `@toki/ui-web` exports a component `Icon` that takes a required `name` of type `IconName`. `Icon` takes the same props as a named icon (R15) plus `name`. `<Icon name="bell" />` renders the same markup as `<BellIcon />`, for each of the 53 names.
 - R4. Each icon renders one `svg` element with exactly these attributes: `class="ic"`, `viewBox="0 0 24 24"`, `width="18"`, `height="18"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="1.75"`, `stroke-linecap="round"`, `stroke-linejoin="round"` and `aria-hidden="true"`, with one `path` child whose `d` is the path of that name in Table A. These are the attributes of the prototype's `icon()` function.
 - R5. Props. `size` (a number) sets both `width` and `height`; without it they are 18. `strokeWidth` sets `stroke-width`; without it, 1.75. `className` is added after `ic` (`class="ic active"`). Any other attribute of an `svg` element passes through (for example `data-testid`, `style`, `focusable`), except those that the icon owns (R15). The attributes of R4 are applied after the spread, so a caller cannot override them even by a cast.
 - R6. Colour comes only from `currentColor`: no non-test source file of `src/icons` (every file except `*.test.ts` and `*.test.tsx`, which must contain these strings to search for them) contains a colour literal (`#`, `rgb(`, `hsl(`) or imports `@toki/tokens`, so an icon follows the colour that its parent sets, in both looks.
 - R7. An icon never gets its own name. `aria-hidden` is always `"true"` and cannot be changed (it is applied after the spread, R5), and the props type does not accept `aria-label`, `aria-labelledby`, `aria-hidden`, `title` or `children`; passing one is a type error at `pnpm typecheck`. The name of an icon-only button comes from the button (D-075).
 - R8. Every path in `packages/ui-web/src/icons/paths.ts` equals the path of the same name in the prototype's icon table (the later entry for `left`, `right` and `play`), character for character.
-- R9. None of the 30 left-out names (Scope) is in `iconNames`, has an export, or has an entry in `paths.ts`.
-- R10. Adding an icon takes one entry in `paths.ts`, one export, and an edit of the two name lists in the test (the 46 kept names; and, for a name that is now left out, its removal from the 30 left-out names). The test of R1 fails when a name is in `iconNames` without its export, or an export is not in `iconNames`, and the test of R9 fails when a left-out name appears, so the person adding an icon is told by a red test what to change.
-- R11. `packages/ui-web/package.json` sets `"sideEffects": ["**/*.css"]`, so a bundler may skip a module of the package that nothing imports but keeps any CSS file that a later ticket adds. Each icon is its own named export; a module of `src/icons` has no statement that runs when it is imported other than creating the components. The `exports` entry stays `".": "./src/index.ts"` (TOKI-001 R4) at the time of this change and `src/index.ts` re-exports `./icons`. This does not promise that a bundle with one icon drops the other 45 (Design).
+- R9. None of the 28 left-out names (Scope) is in `iconNames`, has an export, or has an entry in `paths.ts`.
+- R10. Adding an icon takes one entry in `paths.ts`, one export, and an edit of the two name lists in the test (the kept names; and, for a name that is now left out, its removal from the left-out names). The test of R1 fails when a name is in `iconNames` without its export, or an export is not in `iconNames`, and the test of R9 fails when a left-out name appears, so the person adding an icon is told by a red test what to change.
+- R11. `packages/ui-web/package.json` sets `"sideEffects": ["**/*.css"]`, so a bundler may skip a module of the package that nothing imports but keeps any CSS file that a later ticket adds. Each icon is its own named export; a module of `src/icons` has no statement that runs when it is imported other than creating the components. The `exports` entry stays `".": "./src/index.ts"` (TOKI-001 R4) at the time of this change and `src/index.ts` re-exports `./icons`. This does not promise that a bundle with one icon drops the other 52 (Design).
 - R12. `pnpm install` exits 0 with the dependencies of Layout declared. `pnpm typecheck` at the root exits 0 with `jsx` and the DOM library set in `packages/ui-web/tsconfig.json` only. `pnpm --filter @toki/ui-web test` runs the tests of this package and exits 0.
 - R13. With the new files, `pnpm lint`, `pnpm format:check` exit 0 (TOKI-002), and no file of `packages/ui-web/src` uses a banned platform API.
 - R14. This change adds no import of `@toki/ui-web` to `apps/web` and no dependency on it to `apps/web/package.json`. This holds for this change only: the first ticket that uses an icon in the app adds both, as intended.
@@ -102,14 +102,26 @@ The list was extracted from the prototype (`docs/blueprint/prototype/index.html`
 | 45 | `wifi-off` | `WifiOffIcon` | `convsHtml`, `paletteItems`, `protoHtml`, `stripsHtml` | `M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.2-1.6M12 20h.01M1.4 9a15 15 0 0 1 4.3-2.6M10.7 5.1A15 15 0 0 1 22.6 9` |
 | 46 | `x` | `XIcon` | `attHtml`, `callHtml`, `chatHtml`, `composerHtml`, `guideHtml`, `menuHtml`, `mhd`, `sideHead` | `M18 6L6 18M6 6l12 12` |
 
-### Table B. Drawn by the prototype but left out (23 names)
+### Table C. The seven icons of TOKI-147
+Added by TOKI-147 R14 for the rail, the account menu and the Settings entry. Each path is the same in the prototype's icon table.
+
+| Name | Component | Used by | Path data (`d`) |
+| :-- | :-- | :-- | :-- |
+| `calendar` | `CalendarIcon` | the rail's Calendar | `M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM16 2v4M8 2v4M3 10h18` |
+| `chats` | `ChatsIcon` | the rail's DMs | `M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2zM18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1` |
+| `gear` | `GearIcon` | the menu's Settings | `M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z` |
+| `house` | `HouseIcon` | the rail's Home (the bottom bar keeps `home`) | `M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z` |
+| `sun` | `SunIcon` | the rail's light and dark button | `M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z` |
+| `tasks` | `TasksIcon` | the rail's Tasks | `M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11` |
+| `timer` | `TimerIcon` | the menu's Focus time items | `M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 10v4l2 2M9 2h6` |
+
+### Table B. Drawn by the prototype but left out (21 names; was 25, less `calendar` and `tasks`, TOKI-147, and `inbox` and `video`, TOKI-150)
 A name is left out only when every function that draws it belongs to a feature that the decision log or the Blueprint scope puts outside phase 1, or to demo tooling that never ships. Where one place is in phase 1, the icon is kept. The same rule is applied to every name. `Source` names the decision where one says it, and otherwise the Blueprint (context.md): its Scope tab, whose "Later phases" and "Dropped" lists, and the written journeys with their phase in brackets (accepted as the baseline in D-091).
 
 | Name | Drawn by (prototype function) | Feature | Source |
 | :-- | :-- | :-- | :-- |
 | `approve` | `attHtml`, `menuHtml` | Approval requests | Blueprint Scope, "approval requests" (later phases); F47 [2] |
 | `archive` | `adminHtml`, `mailHtml` | Mail; the analytics CSV download | D-007; Blueprint F49 [5] (Analytics) |
-| `calendar` | `SECTIONS`, `attHtml`, `meetHtml`, `modalHtml`, `paletteItems`, `schedFormHtml`, `tasksHtml` | Calendar, Meet and Tasks | Blueprint Scope, "Calendar, Meet, ICS feed" and "Tasks, Notes"; F48 [4]; D-002, D-006 |
 | `captions` | `ctrlsHtml` | Meet | D-006 |
 | `drag` | `tasksHtml` | Tasks | Blueprint Scope, "Tasks, Notes"; D-002 |
 | `hand` | `ctrlsHtml`, `tileHtml` | Meet | D-006 |
@@ -127,7 +139,6 @@ A name is left out only when every function that draws it belongs to a feature t
 | `right` | `autoGalleryHtml`, `chromeHtml` | The automation gallery; the simulated browser bar | D-090, D-145 |
 | `screen` | `ctrlsHtml`, `stageHtml` | Meet | D-006 |
 | `sparkles` | `activityHtml`, `catchAllHtml`, `catchupHtml`, `msgsHtml`, `paletteItems`, `threadHtml`, `threadSumHtml` | AI summaries | D-008, D-053 |
-| `tasks` | `SECTIONS`, `chatHtml`, `menuHtml`, `modalHtml`, `msgHtml` | Tasks | Blueprint Scope, "Tasks, Notes"; D-002 |
 | `user-plus` | `autoGalleryHtml`, `chatHtml`, `detailsHtml`, `inviteHtml`, `paletteItems` | Guest invitations; automations; "View as guest" | D-152 (Guest phase 5), D-090; Blueprint Scope, "Guest portal"; D-145. Undecided for F02 and F22, concern 2 |
 | `zap` | `adminHtml`, `autoGalleryHtml`, `detailsHtml`, `paletteItems` | Automations | D-090 |
 
@@ -147,14 +158,14 @@ packages/ui-web/
 └─ src/
    ├─ index.ts           export * from "./icons"
    └─ icons/
-      ├─ paths.ts        iconPaths: the 46 names and their path data; IconName, iconNames
+      ├─ paths.ts        iconPaths: the names and their path data; IconName, iconNames
       ├─ icon-base.tsx   the svg of R4 and R5, one function; IconProps (R15)
-      ├─ icons.tsx       the 46 named components and Icon
+      ├─ icons.tsx       the named components and Icon
       ├─ index.ts        re-exports
       └─ icons.test.tsx  the tests
 ```
 - Decided in this spec: the path data sits in `paths.ts`, a file with no React in it, so that the phone app can move or share it in phase 3 without touching the components (concern 7).
-- Decided in this spec: each named icon is made by one function, `createIcon(name)`, from the path of that name, and given a `displayName`; `Icon` looks the name up in a map. Decided in this spec: tree shaking is not promised. The 46 icons are top-level calls in one module, which a bundler may keep when only one is imported, and `Icon` holds a map of all of them. The 46 paths total about 3,000 characters, so the cost is small and no test measures it. `sideEffects` lists only CSS files (R11), so that a stylesheet added to `ui-web` later is never dropped from a production build.
+- Decided in this spec: each named icon is made by one function, `createIcon(name)`, from the path of that name, and given a `displayName`; `Icon` looks the name up in a map. Decided in this spec: tree shaking is not promised. The icons are top-level calls in one module, which a bundler may keep when only one is imported, and `Icon` holds a map of all of them. The 53 paths total about 3,000 characters, so the cost is small and no test measures it. `sideEffects` lists only CSS files (R11), so that a stylesheet added to `ui-web` later is never dropped from a production build.
 - Decided in this spec: the prototype's names are kept, even where the drawing does not match the word: `home` is a speech bubble, `more` is three dots, `bolt` is the lightning bolt that `zap` also draws (only `bolt` is kept). Later tickets then match the prototype's code by name.
 - Decided in this spec: the size is a prop, not a token. The prototype sets the size from the CSS of each place, so the component that draws the place passes `size` or sets it in its own CSS; `ic` is on the element so that carried-over prototype CSS still applies, for example `.ic{flex:none}` and the rules that colour an icon inside a note or a banner (`className` and `style` pass through, R5). Decided in this spec: the global rule `.ic{flex:none}` is owned by TOKI-012 (Base components, group 1), the first ticket that puts icons in flex rows and the first to write component CSS in `ui-web`; without the rule an icon shrinks inside a flex row. This ticket adds no CSS.
 - Decided in this spec: `React` is declared as a peer dependency and also as a dev dependency of `ui-web`, at the same version as `apps/web` (TOKI-006 pins it in the lockfile and leaves the number to the build). `react-dom` is a dev dependency for `renderToStaticMarkup` in the tests, which needs no DOM. Vitest is added to `ui-web` itself the way TOKI-009 does for `tokens`: if the root or any other workspace project already has Vitest when this work is built, `ui-web` uses the same exact version; otherwise it pins the stable release of that day. `@types/react` and `@types/react-dom` are the versions for the same major of React; `@types/node` (the test reads files) follows the rule of TOKI-009 (the latest release of the Node major version in the root `engines` field, or the version already in the repository). `react` is a peer dependency with the range of the same major as `apps/web` (for example `^19.0.0` when `apps/web` has React 19), and also a dev dependency. All pinned versions are exact. The test run of TOKI-008 is expected to pick the test file up with no change (its R12); if TOKI-008 keeps a list of packages that have tests (its Layout), `ui-web` must be added to it there (hand-off below).
@@ -173,9 +184,9 @@ This ticket cannot test these; each names its reader.
 
 ## Testing
 - Tests are written first and seen to fail on the empty package, then made to pass. They live in `packages/ui-web/src/icons/icons.test.tsx` and run with `pnpm --filter @toki/ui-web test`. They render with `renderToStaticMarkup`; no browser and no DOM global is used.
-- R1, R2, R9, R10: the test holds the list of the 46 names as a literal and the list of the 30 left-out names. It checks that `iconNames` equals the 46 in order, that the exports of the icons module equal the 46 component names plus `Icon` and `iconNames` (types are not run-time exports, so `IconProps` is not in this list), and that none of the 30 appears.
-- R3: for each of the 46 names, the markup of `<Icon name=... />` equals the markup of the named component.
-- R4: for each of the 46, the markup is parsed and one `svg` with exactly the ten attributes of R4 and one `path` with a `d` is found. The value of `d` is checked against `iconPaths`, and three paths (`bell`, `x`, `wifi-off`) are also written out in the test as literals from Table A.
+- R1, R2, R9, R10: the test holds the list of the 53 names as a literal and the list of the 28 left-out names. It checks that `iconNames` equals the 53 in order, that the exports of the icons module equal the 53 component names plus `Icon` and `iconNames` (types are not run-time exports, so `IconProps` is not in this list), and that none of the 28 appears.
+- R3: for each of the 53 names, the markup of `<Icon name=... />` equals the markup of the named component.
+- R4: for each of the 53, the markup is parsed and one `svg` with exactly the ten attributes of R4 and one `path` with a `d` is found. The value of `d` is checked against `iconPaths`, and three paths (`bell`, `x`, `wifi-off`) are also written out in the test as literals from Table A.
 - R5: renders with `size={14}`, `strokeWidth={2.2}`, `className="active"` and `data-testid`; the markup shows `width="14" height="14"`, `stroke-width="2.2"`, `class="ic active"` and the test id. A render with `stroke`, `fill`, `viewBox` and `role` passed through a cast (`as never`) still shows `stroke="currentColor"`, `fill="none"`, `viewBox="0 0 24 24"` and no `role`.
 - R6: a test reads the non-test source files under `src/icons` (every file whose name does not end in `.test.ts` or `.test.tsx`) and fails on `#`, `rgb(`, `hsl(` or `@toki/tokens`. The test file itself is excluded because it must contain these strings.
 - R7, R15: the markup always has `aria-hidden="true"`; lines marked `// @ts-expect-error` pass `aria-label`, `title`, `children`, `aria-hidden={false}`, `stroke`, `viewBox` and `role`; `pnpm typecheck` fails if any of them is accepted (an unused `@ts-expect-error` is itself an error). A line that passes `size`, `strokeWidth`, `className` and `data-testid` must typecheck.
@@ -192,14 +203,14 @@ This ticket cannot test these; each names its reader.
 | Blueprint work area: Design system | The change is the icon part of `ui-web`; Scope and Layout |
 | Belongs to intent I02 design-system | The drawings, attributes and names of the prototype are kept (R4, R8), so components built on them can match it |
 | Milestone: M1 | Planning fact; no design impact |
-| Size: S, about half a working session with Claude | One small package change: 46 entries in a table, one factory, one test file; no component CSS, no preview page |
+| Size: S, about half a working session with Claude | One small package change: 44 entries in a table, one factory, one test file; no component CSS, no preview page |
 | Needs: TOKI-006 (Web app skeleton) | Uses the React version that TOKI-006 pins for `apps/web` (Design). This work does not touch `apps/web` (R14). TOKI-006 and TOKI-009 name icons as out of their scope; this work covers them |
-| Agreed scope: "roughly 60 icons as components" | 46 components (R1), after the counts and the 30 left-out names in Scope; concern 1 |
+| Agreed scope: "roughly 60 icons as components" | 44 components (R1; 53 since TOKI-147 and TOKI-150), after the counts and the left-out names in Scope; concern 1 |
 | The drawings come from the prototype; none is invented | R4, R8; the list in Table A is taken from the prototype's own table by script |
 | Every icon-only button has a name (D-075, NFR-03) | The icon is hidden from screen readers and cannot be named (R7), and its component names can be matched by a lint rule (R16), so the button's own name is the only name. IconButton and the lint rule are TOKI-012 (Hand-offs) |
 | Components live in `ui-web`; `ui-native` in phase 3 | Layout: all code in `packages/ui-web`; the path data is kept apart (concern 7) |
 | Components reach platform features only through `platform`; lint bans direct use of the notification, storage, service worker and audio APIs in `ui-web` | An icon calls no platform API; R13 |
-| Only the features of phase 1 are built; demo-only controls never ship (D-002, D-145) | Table B and its reasons; the 23 names are left out with the 7 never drawn (R9) |
+| Only the features of phase 1 are built; demo-only controls never ship (D-002, D-145) | Table B and its reasons; the 21 names are left out with the 7 never drawn (R9) |
 | Every text goes through i18n; English default | An icon has no text and no `title` (R7); nothing to translate |
 | M1 exit check: the preview page matches the prototype in Calm and Focus | The size, stroke and colour behaviour of the prototype is reproduced (R4, R5, R6); the comparison is on the preview page (TOKI-016) |
 

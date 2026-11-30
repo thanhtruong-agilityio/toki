@@ -13,6 +13,7 @@
     "test:unit": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
+    "@fastify/websocket": "11.3.7",
     "@toki/i18n": "workspace:*",
     "@toki/shared": "workspace:*",
     "drizzle-orm": "0.45.4",
@@ -28,11 +29,13 @@
     "@types/node": "22.20.5",
     "@types/nodemailer": "8.0.2",
     "@types/smtp-server": "3.5.13",
+    "@types/ws": "8.18.2",
     "drizzle-kit": "0.31.11",
     "mailparser": "3.14.5",
     "selfsigned": "5.5.0",
     "smtp-server": "3.21.6",
     "tsx": "4.23.15",
-    "vitest": "5.1.0"
+    "vitest": "5.1.0",
+    "ws": "8.23.0"
   }
 }

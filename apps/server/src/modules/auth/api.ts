@@ -6,14 +6,20 @@ export { registerAuthHooks } from "./register.js";
 export { registerAuthRoutes } from "./routes.js";
 export {
   AccountNotActiveError,
+  checkSession,
   createSession,
   endSessionOfRequest,
   endSessionsOfUser,
   getLastUsedAtByUser,
+  listInvalidSessionIds,
   onSessionsEnded,
   reportSessionsEnded,
 } from "./sessions.js";
-export type { EndReason } from "./sessions.js";
+export type {
+  CheckedSession,
+  EndReason,
+  InvalidSessionReason,
+} from "./sessions.js";
 export {
   checkCodeRequestLimits,
   checkInvitationCode,

@@ -14,6 +14,9 @@ export type NavSection = {
   tab?: boolean;
   // Reached from the More sheet on a narrow screen.
   more?: boolean;
+  // A section with no screen yet: drawn, and a press does nothing; its `href` is not used
+  // (TOKI-147 R2).
+  disabled?: boolean;
 };
 
 export type NavigateHandler = (
@@ -49,6 +52,20 @@ export function NavItem({
   current: boolean;
   onNavigate?: NavigateHandler;
 }) {
+  // A button with no handler: it takes focus, Enter does nothing, and there is no address to open.
+  if (section.disabled) {
+    return (
+      <button
+        type="button"
+        className="ni"
+        data-id={section.id}
+        aria-disabled="true"
+      >
+        <Icon name={section.icon} />
+        <span className="lb">{section.label}</span>
+      </button>
+    );
+  }
   return (
     <a
       className="ni"

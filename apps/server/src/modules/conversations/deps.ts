@@ -45,6 +45,8 @@ export type DirectDeps = Pick<ChannelDeps, "clock" | "getAccountsByIds"> & {
   // The time of the newest message of the conversation that is answered
   // (TOKI-037 R19).
   listLastMessageTimes: ListLastMessageTimes;
+  // Records the making of a group (TOKI-038 R20); nothing without it.
+  recordChange?: RecordChange;
   canCreateDirectConversation?: (person: {
     id: string;
     role: string;

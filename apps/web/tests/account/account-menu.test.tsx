@@ -11,6 +11,8 @@ import type { Language } from "@toki/i18n";
 import { getSessionState, markSignedIn } from "@toki/client-core";
 import { setPlatform, type Platform, type TabMessage } from "@toki/platform";
 import { createWebPlatform } from "@toki/platform/web";
+import { Icon, type IconName } from "@toki/ui-web";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   act,
   cleanup,
@@ -196,101 +198,101 @@ describe("the account card (R1, R2)", () => {
   });
 });
 
-describe("the menu and its entries (R4, R5, R23)", () => {
-  test("holds Preferences then Sign out and nothing else", async () => {
+// The entries of TOKI-147 R6, in order: the two groups, which are not built, Settings, Sign out.
+const FOCUS = ["25 minutes", "50 minutes", "1 hour", "2 hours", "Until…"];
+const PAUSE = ["30 minutes", "1 hour", "2 hours", "Until tomorrow", "Custom…"];
+const ENTRIES = [...FOCUS, ...PAUSE, "Settings", "Sign out"];
+const texts = () => menuItems().map((i) => i.textContent);
+const entry = (name: string) => screen.getByRole("menuitem", { name });
+
+describe("the menu and its entries (R4, R5, R23, TOKI-147 R6)", () => {
+  test("holds Focus time, Pause notifications, Settings and Sign out in this order", async () => {
     await mountApp();
     await userEvent.click(card());
-    expect(menuItems().map((i) => i.textContent)).toEqual([
-      "Preferences",
-      "Sign out",
-    ]);
+    expect(texts()).toEqual(ENTRIES);
     expect(screen.getByRole("menu")).toHaveAccessibleName("Your account menu");
-    expect(screen.queryAllByRole("separator")).toHaveLength(0);
-    expect(screen.queryByText(/^(Active|Away|Do not disturb)$/)).toBeNull();
-  });
-
-  test("an Admin sees the same two entries as a Member", async () => {
-    markSignedIn({ ...SAM, role: "admin" });
-    await mountApp();
-    await userEvent.click(card());
-    expect(menuItems().map((i) => i.textContent)).toEqual([
-      "Preferences",
-      "Sign out",
-    ]);
-  });
-
-  test("stand-in setStatus and focus group go in the fixed order, with a rule after the group", async () => {
-    function Standins() {
-      useRegisterAccountEntry("focus", {
-        id: "focus",
-        heading: "Focus time",
-        items: [
-          { label: "25 minutes", onSelect: () => {} },
-          { label: "50 minutes", onSelect: () => {} },
-        ],
-      });
-      useRegisterAccountEntry("setStatus", {
-        label: "Set status",
-        onSelect: () => {},
-      });
-      return null;
-    }
-    await mountWith(<Standins />);
-    await userEvent.click(card());
-    expect(menuItems().map((i) => i.textContent)).toEqual([
-      "Set status",
-      "25 minutes",
-      "50 minutes",
-      "Preferences",
-      "Sign out",
-    ]);
-    const group = screen.getByRole("group", { name: "Focus time" });
-    expect(within(group).getAllByRole("menuitem")).toHaveLength(2);
-    expect(screen.getAllByRole("separator")).toHaveLength(1);
-  });
-
-  test("with pause and focus both registered: two headings and two separators; with only setStatus: no separator", async () => {
-    function Both() {
-      useRegisterAccountEntry("pause", {
-        id: "pause",
-        heading: "Pause notifications",
-        items: [{ label: "30 minutes", onSelect: () => {} }],
-      });
-      useRegisterAccountEntry("focus", {
-        id: "focus",
-        heading: "Focus time",
-        items: [{ label: "25 minutes", onSelect: () => {} }],
-      });
-      return null;
-    }
-    await mountWith(<Both />);
-    await userEvent.click(card());
     // The menu only: the conversation list around it has groups of its own.
     const menu = within(screen.getByRole("menu"));
     expect(menu.getAllByRole("group")).toHaveLength(2);
     expect(
-      screen.getByRole("group", { name: "Pause notifications" }),
-    ).toBeTruthy();
-    expect(screen.getByRole("group", { name: "Focus time" })).toBeTruthy();
+      [...document.querySelectorAll('[role="menu"] .mt')].map(
+        (heading) => heading.textContent,
+      ),
+    ).toEqual(["Focus time", "Pause notifications"]);
+    expect(
+      within(menu.getByRole("group", { name: "Focus time" })).getAllByRole(
+        "menuitem",
+      ),
+    ).toHaveLength(5);
     expect(screen.getAllByRole("separator")).toHaveLength(2);
+    expect(screen.queryByText(/^(Active|Away|Do not disturb)$/)).toBeNull();
+    expect(menu.queryByRole("menuitem", { name: "Preferences" })).toBeNull();
   });
 
-  test("with only setStatus registered there is no separator", async () => {
-    function Only() {
+  test("every item of the two groups is disabled and a press on it does nothing", async () => {
+    const router = await mountApp();
+    await userEvent.click(card());
+    const grouped = menuItems().slice(0, 10);
+    for (const item of grouped) {
+      expect(item, item.textContent!).toHaveAttribute("aria-disabled", "true");
+      await userEvent.click(item);
+      expect(screen.getByRole("menu")).toBeInTheDocument();
+    }
+    for (const name of ["Settings", "Sign out"])
+      expect(entry(name)).not.toHaveAttribute("aria-disabled");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(router.state.location.pathname).not.toBe("/prefs");
+  });
+
+  test("the items carry the icons of the timer and the muted bell, Settings the gear", async () => {
+    await mountApp();
+    await userEvent.click(card());
+    const drawing = (item: HTMLElement) =>
+      item.querySelector("path")!.getAttribute("d");
+    const of = (name: IconName) =>
+      /d="([^"]*)"/.exec(renderToStaticMarkup(<Icon name={name} />))![1]!;
+    const all = menuItems();
+    expect(new Set(all.slice(0, 5).map(drawing))).toEqual(
+      new Set([of("timer")]),
+    );
+    expect(new Set(all.slice(5, 10).map(drawing))).toEqual(
+      new Set([of("bell-off")]),
+    );
+    expect(drawing(entry("Settings"))).toBe(of("gear"));
+    expect(entry("Sign out").querySelector("svg")).toBeNull();
+  });
+
+  test("an Admin sees the same entries as a Member", async () => {
+    markSignedIn({ ...SAM, role: "admin" });
+    await mountApp();
+    await userEvent.click(card());
+    expect(texts()).toEqual(ENTRIES);
+  });
+
+  test("in Vietnamese the headings and the entries are Vietnamese", async () => {
+    await mountApp("vi");
+    await userEvent.click(card());
+    expect(
+      screen.getByRole("group", { name: "Thời gian tập trung" }),
+    ).toBeTruthy();
+    expect(
+      screen.getByRole("group", { name: "Tạm dừng thông báo" }),
+    ).toBeTruthy();
+    expect(entry("Cài đặt")).toBeTruthy();
+  });
+
+  test("a stand-in setStatus goes first, in the fixed order", async () => {
+    function Standin() {
       useRegisterAccountEntry("setStatus", {
         label: "Set status",
         onSelect: () => {},
       });
       return null;
     }
-    await mountWith(<Only />);
+    await mountWith(<Standin />);
     await userEvent.click(card());
-    expect(menuItems().map((i) => i.textContent)).toEqual([
-      "Set status",
-      "Preferences",
-      "Sign out",
-    ]);
-    expect(screen.queryAllByRole("separator")).toHaveLength(0);
+    expect(texts()).toEqual(["Set status", ...ENTRIES]);
+    expect(screen.getAllByRole("separator")).toHaveLength(2);
   });
 
   test("the menu is not inside the card", async () => {
@@ -301,17 +303,17 @@ describe("the menu and its entries (R4, R5, R23)", () => {
 });
 
 describe("focus and keys (R6)", () => {
-  test("a press opens the menu with focus on the first item", async () => {
+  test("a press opens the menu with focus on the first item that works", async () => {
     await mountApp();
     await userEvent.click(card());
-    expect(menuItems()[0]).toHaveFocus();
+    expect(entry("Settings")).toHaveFocus();
   });
 
-  test("ArrowDown opens it on the first item and ArrowUp on the last", async () => {
+  test("ArrowDown opens it on the first item that works and ArrowUp on the last", async () => {
     await mountApp();
     card().focus();
     await userEvent.keyboard("{ArrowDown}");
-    expect(menuItems()[0]).toHaveFocus();
+    expect(entry("Settings")).toHaveFocus();
     await userEvent.keyboard("{Escape}");
     expect(card()).toHaveFocus();
     await userEvent.keyboard("{ArrowUp}");
@@ -326,14 +328,25 @@ describe("focus and keys (R6)", () => {
     expect(card()).toHaveFocus();
   });
 
-  test("Preferences goes to /prefs and focus is on the card", async () => {
+  // TOKI-147 R6, R7.
+  test("Settings opens the dialog; Escape closes it and focus is on the card", async () => {
     const router = await mountApp();
     await userEvent.click(card());
-    await userEvent.click(
-      screen.getByRole("menuitem", { name: "Preferences" }),
-    );
-    await waitFor(() => expect(router.state.location.pathname).toBe("/prefs"));
+    await userEvent.click(entry("Settings"));
     expect(screen.queryByRole("menu")).toBeNull();
+    expect(screen.getByRole("dialog", { name: "Settings" })).toBeTruthy();
+    expect(router.state.location.pathname).not.toBe("/prefs");
+    await userEvent.keyboard("{Escape}");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(card()).toHaveFocus();
+  });
+
+  test("the close button closes the dialog and focus is on the card", async () => {
+    await mountApp();
+    await userEvent.click(card());
+    await userEvent.click(entry("Settings"));
+    await userEvent.click(screen.getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
     expect(card()).toHaveFocus();
   });
 });

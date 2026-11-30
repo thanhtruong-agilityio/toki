@@ -7,6 +7,7 @@ import { Writable } from "node:stream";
 import { buildApp, type BuildAppOptions } from "../../src/app.js";
 import type { Config } from "../../src/config.js";
 import { drizzle } from "drizzle-orm/postgres-js";
+import { listenWith } from "../../src/db/client.js";
 import { migrationsFolder, runMigrations } from "../../src/db/migrate.js";
 import { fakeMail } from "../fake-mail.js";
 import { createThrowawayDb } from "../throwaway-db.js";
@@ -55,6 +56,8 @@ export async function createHarness(
     messageDeps?: BuildAppOptions["messageDeps"];
     // Test seams of the accept route (TOKI-097); the fields are set by the test as it goes.
     joinHooks?: BuildAppOptions["joinHooks"];
+    // Test seams of the websocket (TOKI-038).
+    gatewaySeams?: BuildAppOptions["gatewaySeams"];
     // The size of the app's own pool, so a test can show that a request holds one connection.
     maxConnections?: number;
   } = {},
@@ -105,6 +108,8 @@ export async function createHarness(
   const app = buildApp({
     config,
     db,
+    listen: listenWith(appClient),
+    gatewaySeams: options.gatewaySeams,
     clock,
     mail: options.mail ?? mail.layer,
     logStream,

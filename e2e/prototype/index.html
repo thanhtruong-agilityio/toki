@@ -430,7 +430,25 @@ textarea.inp{height:auto;padding:8px 10px;resize:vertical}
 .modal .mhd h2{margin:0;font-size:17px;flex:1;font-family:"Bricolage Grotesque",sans-serif}
 .modal .mbd{padding:6px 18px 12px}
 .modal .mft{display:flex;justify-content:flex-end;gap:8px;padding:10px 18px 16px}
-.menu{position:absolute;min-width:200px;max-width:min(300px,92%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--pop);padding:4px;z-index:30}
+.modal.settings{width:min(860px,100%);height:min(700px,100%);display:flex;flex-direction:column;overflow:hidden}
+.modal.settings .mbd{flex:1;min-height:0;display:flex;flex-direction:column;padding:6px 18px 18px}
+.set-body{flex:1;min-height:0;display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:20px}
+.set-nav{display:flex;flex-direction:column;gap:2px;overflow-y:auto;padding:2px}
+.set-nav button{flex:none;text-align:left;padding:8px 10px;border-radius:var(--radius-sm)}
+.set-nav button:hover{background:var(--hover)}
+.set-nav button[aria-current="true"]{background:var(--accent-soft);color:var(--accent-text);font-weight:600}
+.set-nav button[aria-disabled="true"]{opacity:.5;cursor:default;background:transparent}
+.set-pane{min-width:0;overflow-y:auto;padding:2px}
+.set-who,.set-photo{display:flex;align-items:center;gap:12px}
+.set-who{margin-bottom:16px}
+.set-name strong,.set-name span{display:block}
+.set-name span{color:var(--muted);font-size:12.5px}
+.set-profile{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;padding:12px;border:1px solid var(--line);border-radius:var(--radius-sm)}
+.set-profile legend{padding:0 4px;font-weight:600}
+.set-profile .lbl{display:flex;flex-direction:column;gap:4px}
+.set-profile [disabled]{opacity:.5}
+.menu{position:absolute;min-width:200px;max-width:min(300px,92%);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--pop);padding:4px;z-index:30;max-height:calc(100% - 16px);overflow-y:auto}
+.menu button[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
 .menu button{display:flex;align-items:center;gap:10px;width:100%;padding:7px 10px;border-radius:7px;color:var(--ink);min-height:32px}
 .menu button:hover{background:var(--hover)}
 .menu button.on{color:var(--accent-text);font-weight:600}
@@ -827,7 +845,15 @@ th.num,td.num{text-align:right}
  [data-look="calm"] .cfilter{padding-bottom:4px}
  [data-look="calm"] .cr{min-height:32px;padding:2px 10px}
  [data-look="calm"] .sec{padding:8px 8px 2px}
+ /* The foot of the rail in the three looks (TOKI-147). */
+ .clfoot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 0}
+ .clfoot .ucard{width:auto;padding:6px;margin-top:2px}
+ .clfoot .ucard:hover,.clfoot button:hover{background:var(--hover)}
+ .clplus,.clsun{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+ .clplus{background:var(--hover);color:var(--ink)}
 }
+.ni[aria-disabled="true"]{opacity:.55;cursor:default}
+.ni[aria-disabled="true"]:hover{background:transparent;color:var(--ink-2)}
 .cr .gl .pdw .av{--s:22px}
 .cr .gl{width:24px;height:24px;flex:none}
 .cr{gap:10px}
@@ -860,10 +886,9 @@ th.num,td.num{text-align:right}
 :root[data-look="classic"] .stage:not([data-device="phone"]) .nav .ni[aria-current="page"]{background:var(--side-hover);color:var(--side-ink)}
 :root[data-look="classic"] .stage:not([data-device="phone"]) .nav .ni .cnt{background:var(--accent);color:var(--on-accent)}
 :root[data-look="classic"] .stage:not([data-device="phone"]) .nav .pd{border-color:var(--side-rail)}
-:root[data-look="classic"] .clfoot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 0 4px}
-:root[data-look="classic"] .clfoot .ucard{width:auto;padding:4px}
+:root[data-look="classic"] .stage:not([data-device="phone"]) .nav .ni[aria-disabled="true"]:hover{background:transparent;color:var(--side-muted)}
 :root[data-look="classic"] .clfoot .ucard:hover,:root[data-look="classic"] .clfoot button:hover{background:var(--side-hover)}
-:root[data-look="classic"] .clplus,:root[data-look="classic"] .clsun{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--side-ink);background:var(--side-hover)}
+:root[data-look="classic"] .clplus{color:var(--side-ink);background:var(--side-hover)}
 :root[data-look="classic"] .clsun{background:transparent;color:var(--side-muted)}
 :root[data-look="classic"] .stage:not([data-device="phone"]) .convs{background:var(--side-bg);color:var(--side-ink);border-right:1px solid var(--side-line)}
 :root[data-look="classic"] .stage:not([data-device="phone"]) .convs .phsrch,:root[data-look="classic"] .stage:not([data-device="phone"]) .convs .chips{display:none}
@@ -990,6 +1015,10 @@ dot:'M12 12h.01',
 sun:'M12 3v2M12 19v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M3 12h2M19 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
 filter:'M4 6h16M7 12h10M10 18h4',
 menu:'M3 12h18M3 6h18M3 18h18',logout:'M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9',
+chats:'M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2zM18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1',
+gear:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z',
+house:'M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',
+timer:'M12 22a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM12 10v4l2 2M9 2h6',
 };
 function icon(n,cls){return '<svg class="ic'+(cls?' '+cls:'')+'" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(ICONS[n]||ICONS.dot)+'"/></svg>';}
 /* ---------- fake data ---------- */
@@ -1287,15 +1316,17 @@ function grow(t){t.style.height='auto';t.style.height=Math.min(t.scrollHeight,16
 const SECTIONS=[['home','home','Home'],['activity','bell','Activity'],['later','bookmark','Later'],['files','folder','Files'],['mail','mail','Mail'],['calendar','calendar','Calendar'],['meet','video','Meet'],['tasks','tasks','Tasks'],['people','users','People'],['admin','shield','Admin'],['prefs','settings','Preferences']];
 const HASH={home:'home',activity:'activity',later:'later',files:'files',mail:'mail',calendar:'calendar',meet:'meet',tasks:'tasks',people:'people',admin:'admin',prefs:'prefs'};
 function badgeFor(k){let n=0;if(k==='home')n=totalUnread();if(k==='activity')n=actUnread();if(k==='mail')n=mailUnread();if(k==='later')return laterUnread();if(k==='meet')return 0;return n}
-function classicNavHtml(){
- const it=[['home','home','Home','go','home'],['dms','users','DMs','go','home'],['activity','bell','Activity','go','activity'],['files','folder','Files','go','files'],['later','bookmark','Later','go','later'],['tasks','tasks','Tasks','go','tasks'],['calendar','calendar','Calendar','go','calendar'],['more','menu','More','moresheet','']];
- const items=it.map(([k,ic,l,a,id])=>{const n=['home','activity','later'].includes(k)?badgeFor(k):0;const cur=k!=='dms'&&k!=='more'&&S.section===k;return '<button class="ni" data-action="'+a+'"'+(id?' data-id="'+id+'"':'')+(cur?' aria-current="page"':'')+' aria-label="'+esc(t(l))+'">'+icon(ic)+'<span class="lb">'+esc(t(l))+'</span>'+(n?'<span class="cnt'+(k==='home'?' mute':'')+'">'+n+'</span>':'')+'</button>'}).join('');
+/* The rail of the three looks off the phone (TOKI-147): the sections with no screen yet are disabled, Admin is for an Admin, and the foot holds New message, light or dark and the account menu. */
+function railHtml(){
+ const admin=P(ME).role==='Admin'||P(ME).role==='Owner';
+ const it=[['home','house','Home',true],['dms','chats','DMs'],['activity','bell','Activity'],['files','folder','Files'],['later','bookmark','Later'],['tasks','tasks','Tasks'],['calendar','calendar','Calendar']].concat(admin?[['admin','shield','Admin',true]]:[],[['more','more','More']]);
+ const items=it.map(([k,ic,l,on])=>{const n=k==='home'?badgeFor(k):0;return '<button class="ni" data-id="'+k+'"'+(on?' data-action="go"'+(S.section===k?' aria-current="page"':''):' aria-disabled="true"')+' aria-label="'+esc(t(l))+'">'+icon(ic)+'<span class="lb">'+esc(t(l))+'</span>'+(n?'<span class="cnt mute">'+n+'</span>':'')+'</button>'}).join('');
  const dark=effScheme()==='dark';
  return '<div class="navtop"><div class="ws"><span class="wsl">H</span></div><div class="nav-items">'+items+'</div></div>'
-  +'<div class="clfoot"><button class="clplus" data-action="newmsg" aria-label="New message">'+icon('plus')+'</button><button class="clsun" data-action="schemesel" data-id="'+(dark?'light':'dark')+'" aria-label="'+(dark?'Switch to light':'Switch to dark')+'">'+icon(dark?'sun':'moon')+'</button><button class="ucard" data-action="usermenu" aria-label="Your account menu">'+avp(ME,36)+'</button></div>';
+  +'<div class="clfoot"><button class="clplus" data-action="newmsg" aria-label="New message">'+icon('plus')+'</button><button class="clsun" data-action="schemesel" data-id="'+(dark?'light':'dark')+'" aria-label="'+(dark?'Switch to light':'Switch to dark')+'">'+icon('sun')+'</button><button class="ucard" data-action="usermenu" aria-label="Your account menu">'+avp(ME,36)+'</button></div>';
 }
 function navHtml(){
- if(effLook()==='classic'&&!isPhone())return classicNavHtml();
+ if(!isPhone())return railHtml();
  const items=SECTIONS.map(([k,ic,l])=>{const n=badgeFor(k);return '<button class="ni" data-action="go" data-id="'+k+'"'+(S.section===k?' aria-current="page"':'')+' aria-label="'+esc(t(l))+'">'+icon(ic)+'<span class="lb">'+esc(t(l))+'</span>'+(n?'<span class="cnt'+(k==='home'?' mute':'')+'">'+n+'</span>':'')+'</button>'}).join('');
  const tabs=[['home','home','Home'],['activity','bell','Activity'],['later','bookmark','Later'],['files','folder','Files'],['more','menu','More']].map(([k,ic,l])=>{const n=k==='more'?0:badgeFor(k);const cur=k==='more'?['meet','mail','calendar','tasks','people','admin','prefs'].includes(S.section):S.section===k;return '<button class="nt" data-action="'+(k==='more'?'moresheet':'go')+'" data-id="'+k+'"'+(cur?' aria-current="page"':'')+'>'+icon(ic,'')+'<span>'+esc(t(l))+'</span>'+(n?'<span class="cnt">'+n+'</span>':'')+'</button>'}).join('');
  const st=S.status?S.status.text:'';
@@ -2209,6 +2240,7 @@ function openMenu(type,anchor,data){
 function posMenu(){
  const m=$('#ov-menu .menu');if(!m)return;const dr=$('#device').getBoundingClientRect();const k=S.menu;
  if(k.sheet){return}
+ if(k.beside){m.style.left=Math.max(8,Math.min(k.ax+k.aw+12,dr.width-m.offsetWidth-8))+'px';m.style.top=Math.max(8,Math.min(k.ay+k.ah-m.offsetHeight,dr.height-m.offsetHeight-8))+'px';return}
  let x=k.ax+k.aw-m.offsetWidth,y=k.ay+k.ah+4;
  if(k.left)x=k.ax;
  if(y+m.offsetHeight>dr.height-8)y=Math.max(8,k.ay-m.offsetHeight-4);
@@ -2232,15 +2264,26 @@ function menuHtml(){
  else if(T==='plus')b=mi('pollform','poll','Poll','data-key="'+esc(k.key)+'"')+mi('voicerec','mic','Voice clip','data-key="'+esc(k.key)+'"')+mi('approvalform','approve','Approval request'+np(),'data-key="'+esc(k.key)+'"');
  else if(T==='taskstatus')b='<div class="mt">Move to</div>'+[['todo','To do'],['doing','In progress'],['done','Done']].map(([s,l])=>mi('taskmove','',l,'data-id="'+k.id+'" data-s="'+s+'"',D.tasks.find(x=>x.id===k.id).status===s?'on':'')).join('');
  else if(T==='discuss')b='<div class="mt">Post to channel</div>'+D.convs.filter(c=>c.type==='channel'&&inConv(c)).map(c=>mi('discuss',c.priv?'lock':'hash',esc(c.name),'data-id="'+c.id+'"')).join('');
- else if(T==='user')b=mi('setstatus','smile','Set status')+'<div class="mt">Pause notifications</div>'+(S.paused&&!S.focus?mi('resume','bell','Resume now'):PAUSE_OPTS.map(([v,l])=>mi('pause','bell-off',l,'data-w="'+v+'"',v==='demo'?'demo':'')).join(''))+'<hr><div class="mt">Focus time</div>'+(S.focus?mi('endfocus','bolt','End focus now'):[['demo','20 seconds (demo)'],['25','25 minutes'],['60','1 hour']].map(([v,l])=>mi('focusstart','bolt','Focus for '+l,'data-w="'+v+'"',v==='demo'?'demo':'')).join(''))+'<hr>'+mi('go','settings','Preferences','data-id="prefs"')+mi('signout','logout','Sign out',null,'dng');
+ else if(T==='user'){const off=(ic,l)=>'<button role="menuitem" aria-disabled="true">'+icon(ic)+'<span>'+esc(t(l))+'</span></button>';
+  b='<div class="mt">'+esc(t('Focus time'))+'</div>'+['25 minutes','50 minutes','1 hour','2 hours','Until…'].map(l=>off('timer',l)).join('')+'<hr><div class="mt">'+esc(t('Pause notifications'))+'</div>'+['30 minutes','1 hour','2 hours','Until tomorrow','Custom…'].map(l=>off('bell-off',l)).join('')+'<hr>'+mi('settings','gear',esc(t('Settings')))+mi('signout','',esc(t('Sign out')));}
  return '<div class="menu" role="menu" data-menu>'+b+'</div>';
 }
 /* modals */
 function sheetOrModal(inner,cls){return '<div class="scrim '+(cls||'')+'" data-action="scrim"><div class="modal" role="dialog" aria-modal="true" data-modal>'+inner+'</div></div>'}
 const mhd=(t)=>'<div class="mhd"><h2>'+t+'</h2><button class="ib sm" data-action="closemodal" aria-label="Close">'+icon('x')+'</button></div>';
+/* The Settings dialog (TOKI-147): only Profile & status and Advanced can be opened, and Profile is read only. */
+function settingsHtml(m){
+ const parts=['Profile & status','Notifications','Availability','VIPs','Sidebar','Appearance','Messages & media','Language & region','Accessibility','Mark as read','Search','Audio & video','Advanced'];
+ const nav=parts.map(x=>'<button '+(x==='Profile & status'||x==='Advanced'?'data-action="setpart" data-id="'+esc(x)+'"'+(x===m.part?' aria-current="true"':''):'aria-disabled="true"')+'>'+esc(t(x))+'</button>').join('');
+ const me=P(ME);const zone=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const field=(l,v)=>'<label class="lbl">'+esc(t(l))+'<input class="inp" disabled value="'+esc(v)+'"></label>';
+ const profile='<div class="set-who">'+av(ME,48)+'<div class="set-name"><strong>'+esc(me.name)+'</strong><span>lan@hugepig.example</span></div></div><fieldset class="set-profile"><legend>'+esc(t('Profile'))+'</legend><div class="set-photo">'+av(ME,48)+'<button class="btn" disabled>'+esc(t('Upload photo'))+'</button></div>'+field('Display name',me.name)+field('Full name','')+field('Title','')+field('Pronouns','')+field('Phone','')+'<label class="lbl">'+esc(t('Time zone'))+'<select class="sel" disabled><option>'+esc(zone)+'</option></select></label><div><button class="btn primary" disabled>'+esc(t('Save'))+'</button></div></fieldset>';
+ return '<div class="scrim" data-action="scrim"><div class="modal settings" role="dialog" aria-modal="true" aria-label="'+esc(t('Settings'))+'" data-modal>'+mhd(esc(t('Settings')))+'<div class="mbd"><div class="set-body"><nav class="set-nav" aria-label="Settings sections">'+nav+'</nav><div class="set-pane">'+(m.part==='Advanced'?devicesHtml():profile)+'</div></div></div></div></div>';
+}
 function modalHtml(){
  if(S.palette)return paletteHtml();
  const m=S.modal;if(!m)return '';
+ if(m.type==='settings')return settingsHtml(m);
  const f=m.f||{};
  if(m.type==='newmsg'){
   const q=(m.q||'').toLowerCase();
@@ -2427,9 +2470,9 @@ function handle(a,el,e){
  switch(a){
  case 'go':if(S.modal&&S.modal.type==='more'){S.modal=null;R.modal()}if(id==='home'){S.convOpen=false}if(id==='admin')tick('admin');go(id);break;
  case 'go-home':go('home');break;
- case 'moresheet':S.modal={type:'more'};R.modal();break;case 'moresub':S.modal={type:'more',sub:id};R.modal();break; case 'moreback':S.modal={type:'more'};R.modal();break; case 'moresearch':S.modal=null;openPalette();break; case 'signout':closeMenuNow();S.modal=null;R.modal();toast('Signed out of this device. Prototype: the sign-in page is not designed yet, so you stay in.');break; case 'devout':S.devConfirm=id;R.main();break; case 'devoutno':S.devConfirm=null;R.main();break; case 'devoutyes':{const mine=D.devices.filter(d=>d.kind===thisDeviceKind());const n=id==='all'?D.devices.length-mine.length:1;D.devices=id==='all'?mine:D.devices.filter(d=>d.id!==id);S.devConfirm=null;R.main();toast(n===1?'Signed out of 1 device':'Signed out of '+n+' devices');break} case 'pushon':S.pushAsk='on';S.prefs.n.desktop=true;R.convs();toast('Notifications are on');break; case 'pushlater':S.pushAsk='later';R.convs();break; case 'install':toast('Prototype: in Safari, tap Share, then Add to Home Screen. Toki then opens like its own app.');break;
+ case 'moresheet':S.modal={type:'more'};R.modal();break;case 'moresub':S.modal={type:'more',sub:id};R.modal();break; case 'moreback':S.modal={type:'more'};R.modal();break; case 'moresearch':S.modal=null;openPalette();break; case 'signout':closeMenuNow();S.modal=null;R.modal();toast('Signed out of this device. Prototype: the sign-in page is not designed yet, so you stay in.');break; case 'settings':closeMenuNow();S.modal={type:'settings',part:'Profile & status'};R.modal();break; case 'setpart':S.modal.part=id;R.modal();break; case 'devout':S.devConfirm=id;R.main();R.modal();break; case 'devoutno':S.devConfirm=null;R.main();R.modal();break; case 'devoutyes':{const mine=D.devices.filter(d=>d.kind===thisDeviceKind());const n=id==='all'?D.devices.length-mine.length:1;D.devices=id==='all'?mine:D.devices.filter(d=>d.id!==id);S.devConfirm=null;R.main();R.modal();toast(n===1?'Signed out of 1 device':'Signed out of '+n+' devices');break} case 'pushon':S.pushAsk='on';S.prefs.n.desktop=true;R.convs();toast('Notifications are on');break; case 'pushlater':S.pushAsk='later';R.convs();break; case 'install':toast('Prototype: in Safari, tap Share, then Add to Home Screen. Toki then opens like its own app.');break;
  case 'palette':openPalette();break;
- case 'usermenu':openMenu('user',el,{left:true});break;
+ case 'usermenu':openMenu('user',el,{beside:true});break;
  case 'openconv':openConv(id);break;
  case 'fold':S.folds[id]=!S.folds[id];R.convs();break;
  case 'clearfilter':S.filter='all';S.cq='';R.convs();break;
