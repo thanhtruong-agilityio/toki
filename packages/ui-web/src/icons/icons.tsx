@@ -22,6 +22,7 @@ export const GridIcon = createIcon("grid");
 export const HashIcon = createIcon("hash");
 export const HomeIcon = createIcon("home");
 export const ImageIcon = createIcon("image");
+export const InboxIcon = createIcon("inbox");
 export const ItalicIcon = createIcon("italic");
 export const LeftIcon = createIcon("left");
 export const LinkIcon = createIcon("link");
@@ -43,6 +44,7 @@ export const StarIcon = createIcon("star");
 export const TrashIcon = createIcon("trash");
 export const UserIcon = createIcon("user");
 export const UsersIcon = createIcon("users");
+export const VideoIcon = createIcon("video");
 export const WifiOffIcon = createIcon("wifi-off");
 export const XIcon = createIcon("x");
 

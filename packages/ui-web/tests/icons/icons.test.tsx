@@ -14,7 +14,7 @@ import { iconPaths } from "../../src/icons/paths";
 // The folder this file sat in before the tests moved to tests/: its relative paths still start here.
 const SRC_DIR = `${import.meta.dirname}/../../src/icons`;
 
-// The 44 icons of the spec (Table A), in order.
+// The 46 icons of the spec (Table A), in order.
 const KEPT = [
   "at",
   "bell",
@@ -37,6 +37,7 @@ const KEPT = [
   "hash",
   "home",
   "image",
+  "inbox",
   "italic",
   "left",
   "link",
@@ -58,11 +59,12 @@ const KEPT = [
   "trash",
   "user",
   "users",
+  "video",
   "wifi-off",
   "x",
 ];
 
-// The 32 names of the prototype that are left out (Scope, Table B).
+// The 30 names of the prototype that are left out (Scope, Table B).
 const LEFT_OUT = [
   "chart",
   "dot",
@@ -77,7 +79,6 @@ const LEFT_OUT = [
   "captions",
   "drag",
   "hand",
-  "inbox",
   "info",
   "layout",
   "leave",
@@ -94,7 +95,6 @@ const LEFT_OUT = [
   "sparkles",
   "tasks",
   "user-plus",
-  "video",
   "zap",
 ];
 
@@ -115,16 +115,16 @@ const named = (name: string) => {
 };
 
 describe("names and exports (R1, R2, R9, R10, R16)", () => {
-  it("lists the 44 and the 32 names", () => {
-    expect(KEPT).toHaveLength(44);
-    expect(LEFT_OUT).toHaveLength(32);
+  it("lists the 46 and the 30 names", () => {
+    expect(KEPT).toHaveLength(46);
+    expect(LEFT_OUT).toHaveLength(30);
   });
 
-  it("iconNames equals the 44 names in order", () => {
+  it("iconNames equals the 46 names in order", () => {
     expect([...iconNames]).toEqual(KEPT);
   });
 
-  it("exports exactly the 44 components, Icon and iconNames", () => {
+  it("exports exactly the 46 components, Icon and iconNames", () => {
     const expected = [...KEPT.map(pascal), "Icon", "iconNames"].sort();
     expect(Object.keys(icons).sort()).toEqual(expected);
   });
@@ -136,7 +136,7 @@ describe("names and exports (R1, R2, R9, R10, R16)", () => {
     }
   });
 
-  it("has none of the 32 left-out names", () => {
+  it("has none of the 30 left-out names", () => {
     for (const name of LEFT_OUT) {
       expect(iconNames as readonly string[]).not.toContain(name);
       expect(Object.keys(iconPaths)).not.toContain(name);
