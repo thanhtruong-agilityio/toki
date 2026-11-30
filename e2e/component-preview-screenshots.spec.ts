@@ -17,7 +17,7 @@ const SIZES = [
   { width: 1100, height: 800 },
 ] as const;
 
-test.describe("screenshots of the six views (R24)", () => {
+test.describe("R24: the screenshots of the six views match the committed images", () => {
   test.skip(
     process.platform !== "linux" || process.arch !== "x64",
     "the reference images are made on Linux x64",
@@ -29,6 +29,10 @@ test.describe("screenshots of the six views (R24)", () => {
       test(`${look} at ${width} px`, async ({ page }) => {
         await page.setViewportSize({ width, height });
         await page.goto(`/preview.html?look=${look}&scheme=${scheme}`);
+        // The last section: the page has drawn.
+        await expect(
+          page.locator('section[data-section="live-toasts"]'),
+        ).toBeVisible();
         await page.evaluate(async () => {
           await Promise.all([...document.fonts].map((face) => face.load()));
           await document.fonts.ready;
@@ -36,7 +40,9 @@ test.describe("screenshots of the six views (R24)", () => {
         await expect(page).toHaveScreenshot(`${look}-${width}.png`, {
           fullPage: true,
           animations: "disabled",
-          maxDiffPixelRatio: 0.01,
+          // Tighter than the 0.01 that R24 allows: on a page this tall, 0.01
+          // lets a change of the accent colour pass.
+          maxDiffPixelRatio: 0.001,
           timeout: 20_000,
         });
       });

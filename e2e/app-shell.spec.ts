@@ -79,7 +79,9 @@ async function open(
   }
   await page.goto(`/shell-fixture.html?${params}`);
   await expect(page.getByTestId("shell")).toBeVisible();
+  // Every declared face, so that text drawn later does not use a fallback.
   await page.evaluate(async () => {
+    await Promise.all([...document.fonts].map((face) => face.load()));
     await document.fonts.ready;
   });
   await settle(page);
@@ -100,14 +102,10 @@ test("R32: the fixture is measured with the self-hosted fonts", async ({
   page,
 }) => {
   await open(page, "calm", 1100, 800);
-  const loaded = await page.evaluate(
-    () =>
-      [...document.fonts].filter(
-        (face) =>
-          face.status === "loaded" && face.family.includes("Be Vietnam Pro"),
-      ).length,
+  const statuses = await page.evaluate(() =>
+    [...document.fonts].map((face) => face.status),
   );
-  expect(loaded).toBeGreaterThan(0);
+  expect(statuses).toEqual(Array(7).fill("loaded"));
 });
 
 // ---------------------------------------------------------------------------

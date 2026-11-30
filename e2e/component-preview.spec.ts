@@ -562,10 +562,15 @@ test.describe("section order, icons, tokens (R5, R9, R11)", () => {
     }
   });
 
-  test("R5, R10: the fonts section has seven rows and seven loaded faces", async ({
+  test("R5, R10: the fonts section comes between tokens and icons, with seven rows and seven loaded faces", async ({
     page,
   }) => {
     await page.goto("/preview.html");
+    await expect(
+      page.locator(
+        'section[data-section="tokens"] + section[data-section="fonts"] + section[data-section="icons"]',
+      ),
+    ).toHaveCount(1);
     const rows = page.locator('section[data-section="fonts"] [data-font]');
     await expect(rows).toHaveCount(7);
     expect(
@@ -749,7 +754,7 @@ test.describe("console and requests (R20)", () => {
     });
   }
 
-  test("seven .woff2 responses come from the page's own address", async ({
+  test("R20: seven .woff2 responses come from the page's own address", async ({
     page,
     baseURL,
   }) => {
