@@ -98,6 +98,23 @@ describe("edit, R9", () => {
     },
   );
 
+  it.each([
+    ["only the topic", { topic: "t1" }, ["topic"]],
+    ["only the description", { description: "d1" }, ["description"]],
+    ["both", { topic: "t2", description: "d2" }, ["topic", "description"]],
+    // The topic is already "" here, so only the description changes.
+    ["one of two", { topic: null, description: "d3" }, ["description"]],
+  ])(
+    "R16 (TOKI-037): names the changed fields for %s",
+    async (_l, body, fields) => {
+      const id = await channel(`ed-fields-${_l.replace(/[^a-z]/g, "")}`);
+      const res = await edit(admin, id, body);
+      expect(res.statusCode).toBe(200);
+      expect(changes.at(-1)).toMatchObject({ type: "details_changed" });
+      expect((changes.at(-1) as { fields?: string[] }).fields).toEqual(fields);
+    },
+  );
+
   it("refuses a non-member of a public channel with 403 and of a private one with 404", async () => {
     const pub = await channel("ed-pub", { members: [admin.id] });
     const priv = await channel("ed-priv", {

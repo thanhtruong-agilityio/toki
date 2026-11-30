@@ -31,6 +31,7 @@ const entry = (
   isMuted: false,
   isStarred: false,
   memberIds,
+  lastMessageAt: null,
 });
 
 describe("conversationName (R17)", () => {

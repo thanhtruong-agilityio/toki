@@ -29,6 +29,7 @@ const dmEntry = (n: number, other: number) => ({
   isMuted: true,
   isStarred: false,
   memberIds: [id(1), id(other)],
+  lastMessageAt: null,
 });
 
 describe("openDirect (R15, R13)", () => {
