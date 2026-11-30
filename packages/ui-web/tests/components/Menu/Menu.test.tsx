@@ -724,6 +724,36 @@ describe("position (R23)", () => {
   });
 });
 
+describe("a Menu beside its anchor (TOKI-147 R6)", () => {
+  test("beside puts the Menu to the right of the anchor with its foot on the anchor's", () => {
+    const anchor = createRef<HTMLButtonElement>();
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(
+      function (this: HTMLElement) {
+        if (this.getAttribute("role") === "menu")
+          return { width: 200, height: 100 } as DOMRect;
+        return { left: 10, top: 700, right: 60, bottom: 750 } as DOMRect;
+      },
+    );
+    Object.defineProperty(window, "innerWidth", {
+      value: 1000,
+      configurable: true,
+    });
+    Object.defineProperty(window, "innerHeight", {
+      value: 800,
+      configurable: true,
+    });
+    render(
+      <>
+        <button ref={anchor}>a</button>
+        <Menu open anchorRef={anchor} onClose={noop} beside aria-label="m" />
+      </>,
+    );
+    expect(menu().style.left).toBe("72px");
+    expect(menu().style.top).toBe("650px");
+    expect(menu()).not.toHaveAttribute("beside");
+  });
+});
+
 describe("useMenuTrigger (R24)", () => {
   test("the trigger props, and the way to open", async () => {
     const user = userEvent.setup();

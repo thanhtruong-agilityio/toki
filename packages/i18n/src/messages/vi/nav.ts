@@ -13,4 +13,10 @@ export const nav = {
   search: "Tìm kiếm",
   admin: "Quản trị",
   mainLabel: "Điều hướng chính",
+  dms: "Tin riêng",
+  tasks: "Công việc",
+  calendar: "Lịch",
+  newMessage: "Tin nhắn mới",
+  toLight: "Chuyển sang sáng",
+  toDark: "Chuyển sang tối",
 };
