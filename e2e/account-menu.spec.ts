@@ -1,5 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 import { setLook } from "./support/sign-in";
+import { stubSocket } from "./support/socket";
 
 // TOKI-099 R21: the account menu, Sign out and "Signed-in devices" in the browser. The calls of
 // `/api/v1/auth/*` are stubbed with `page.route`; nothing else is needed, the shell sends no other call.
@@ -44,6 +45,7 @@ async function stub(
 ): Promise<Stub> {
   let signedIn = true;
   const requests: string[] = [];
+  await stubSocket(context);
   await context.route("**/api/v1/auth/**", async (route) => {
     const request = route.request();
     const path = new URL(request.url()).pathname.replace("/api/v1", "");

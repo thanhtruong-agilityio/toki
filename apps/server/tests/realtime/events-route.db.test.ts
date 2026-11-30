@@ -20,14 +20,17 @@ let h: Harness;
 let me: Person;
 let other: Person;
 
+// Each test has its own database, so a busy machine needs longer for the hooks.
+const HOOK_MS = 60_000;
+
 beforeEach(async () => {
   h = await createHarness();
   me = await person(h, "me");
   other = await person(h, "other");
-});
+}, HOOK_MS);
 afterEach(async () => {
   await h?.close();
-});
+}, HOOK_MS);
 
 const get = (query: string, who: Person = me) =>
   send(h, who, "GET", `/api/v1/events${query}`);

@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { generalOnly, type Workspace } from "./fixtures";
+import { stubSocket } from "./socket";
 
 // The signed-in app calls `GET /api/v1/bootstrap` when its layout mounts (TOKI-033 R32). Without a
 // stub it reaches the real server, gets a 401, and the session-ended modal covers the page. So
@@ -11,9 +12,7 @@ export async function stubBootstrap(
   body: Workspace | (() => Workspace) = generalOnly,
 ): Promise<void> {
   const current = (): Workspace => (typeof body === "function" ? body() : body);
-  // The signed-in app opens `/ws` (TOKI-039). The stubbed runs have no server behind it: the socket
-  // opens and stays silent.
-  await page.routeWebSocket(/\/ws$/, () => {});
+  await stubSocket(page);
   await page.route("**/api/v1/bootstrap", async (route) => {
     if (route.request().method() !== "GET") return route.fallback();
     await route.fulfill({

@@ -9,7 +9,7 @@ import {
 } from "@toki/client-core";
 import type { EventObject } from "@toki/shared";
 import { uuidv7 } from "uuidv7";
-import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import WebSocket from "ws";
 // The fake timers of client-core's own tests; the package does not export them.
 import { fakeTimers } from "../../../../packages/client-core/src/api/test-support.js";
@@ -23,8 +23,10 @@ import {
 } from "../conversations/channel-helpers.js";
 import { post } from "../messages/helpers.js";
 import { gate } from "./helpers.js";
-import { until } from "./gateway-harness.js";
 import { listenOn } from "./ws-client.js";
+
+// A busy machine can take long for the requests and the sign-in of one step.
+const STEP_MS = 20_000;
 
 let h: Harness;
 let alex: Person; // the one whose connection drops
@@ -97,12 +99,18 @@ beforeAll(async () => {
     },
     onUnauthenticated: () => {},
   });
-});
+}, STEP_MS);
 
 afterAll(async () => {
   connection?.stop();
   await h?.close();
 });
+
+const until = (done: () => boolean) =>
+  vi.waitFor(() => expect(done()).toBe(true), {
+    timeout: STEP_MS,
+    interval: 5,
+  });
 
 const say = async (text: string) => {
   const res = await post(h, minh, channel, { id: uuidv7(), text });
@@ -128,7 +136,7 @@ async function cut() {
   await until(() => connection.getState().status === "connecting");
 }
 
-describe("a reconnect, end to end", () => {
+describe("a reconnect, end to end", { timeout: 3 * STEP_MS }, () => {
   it("R9, R10: applies what was missed and what arrives meanwhile, once and in order", async () => {
     connection.start((await api.bootstrap()).eventNumber);
     await settled();
