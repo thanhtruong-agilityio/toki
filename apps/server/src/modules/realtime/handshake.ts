@@ -1,10 +1,14 @@
 import websocket from "@fastify/websocket";
 import { CLIENT_FRAME_MAX_BYTES, ErrorCodes } from "@toki/shared";
 import type { FastifyInstance } from "fastify";
+import type { Socket } from "node:net";
 import { AppError } from "../../errors.js";
 import { createGateway, type Gateway, type GatewayDeps } from "./gateway.js";
 
 export type GatewayOptions = Omit<GatewayDeps, "log"> & { appOrigin: string };
+
+// How long the socket of an upgrade that nothing upgraded may stay silent.
+const UPGRADE_IDLE_MS = 2_000;
 
 // The route of the websocket (TOKI-038 R1, R4, R6) and the gateway behind it.
 export function registerGateway(
@@ -17,6 +21,20 @@ export function registerGateway(
       info: (fields, message) => app.log.info(fields, message),
       error: (fields, message) => app.log.error(fields, message),
     },
+  });
+  // Node hands every request that asks for an upgrade to the plugin, for any
+  // path, and takes it out of the care of the HTTP server: nothing would close
+  // its socket, and the shutdown would wait for it. Only an upgraded /ws keeps
+  // its socket. This hook ends it once the answer is written.
+  app.addHook("onResponse", async (request) => {
+    if (!(request.raw as { upgrade?: boolean }).upgrade) return;
+    const { socket } = request.raw;
+    socket.end(() => socket.destroy());
+  });
+  // For an answer that runs no hook, such as a path that cannot be decoded.
+  // `ws` removes the limit from a socket that it upgrades.
+  app.server.prependListener("upgrade", (_request, socket: Socket) => {
+    socket.setTimeout(UPGRADE_IDLE_MS, () => socket.destroy());
   });
   app.register(async (scope) => {
     await scope.register(websocket, {
