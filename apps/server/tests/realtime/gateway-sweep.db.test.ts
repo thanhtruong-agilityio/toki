@@ -3,6 +3,7 @@ import type { FakeSocket } from "./fake-socket.js";
 import {
   createGatewayHarness,
   silentListen,
+  until,
   type GatewayHarness,
 } from "./gateway-harness.js";
 
@@ -68,6 +69,56 @@ describe("the heartbeat (R24)", () => {
     h.clock.advance(25_000);
     await Promise.all([g.sweep(), g.sweep()]);
     expect(pings(socket)).toBe(1);
+  });
+});
+
+describe("a database that does not answer (R24)", () => {
+  const never = <T>() => new Promise<T>(() => {});
+
+  // A sweep that hangs must not stop the ones that follow.
+  async function stillBeats(
+    g: ReturnType<GatewayHarness["gateway"]>,
+    socket: FakeSocket,
+  ) {
+    const before = pings(socket);
+    h.clock.advance(25_000);
+    void g.sweep();
+    expect(pings(socket)).toBe(before + 1);
+    h.clock.advance(35_000);
+    void g.sweep();
+    await until(() => socket.closed !== null);
+    expect(socket.closed).toEqual({ code: 4410, reason: "heartbeat_timeout" });
+  }
+
+  it("R24: a recheck that hangs stops no ping and no close", async () => {
+    let asked = 0;
+    const g = h.gateway({
+      listen: silentListen().listen,
+      listInvalidSessionIds: () => {
+        asked += 1;
+        return never();
+      },
+    });
+    const { socket } = await h.connect(g, await h.user());
+    h.clock.advance(HOUR);
+    socket.say({ type: "pong" });
+    void g.sweep();
+    await stillBeats(g, socket);
+    expect(asked).toBe(1);
+  });
+
+  it("R24: a drain that hangs stops no ping and no close", async () => {
+    let hang = false;
+    const g = h.gateway({
+      listen: silentListen().listen,
+      beforeRead: () => (hang ? never() : Promise.resolve()),
+    });
+    const { socket } = await h.connect(g, await h.user());
+    hang = true;
+    h.clock.advance(30_000);
+    socket.say({ type: "pong" });
+    void g.sweep();
+    await stillBeats(g, socket);
   });
 });
 

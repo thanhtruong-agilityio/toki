@@ -338,7 +338,14 @@ export function createGateway(deps: GatewayDeps): Gateway {
     }
   }
 
+  // One notice at a time: a role change reads more than a deactivation, and
+  // must not arrive after the change that followed it.
+  let told: Promise<void> = Promise.resolve();
+
   const unsubscribeMembers = deps.onMemberChanged((change) => {
+    if (change.kind === "account_reactivated") {
+      deactivatedWhileOpening.delete(change.targetId);
+    }
     // A sign-in that races a deactivation can leave a session that no end
     // reports, so the report of the person closes their connections too.
     if (change.kind === "account_deactivated") {
@@ -349,12 +356,14 @@ export function createGateway(deps: GatewayDeps): Gateway {
           : undefined,
       );
     }
-    void tell(change).catch((error: unknown) =>
-      deps.log.error(
-        { targetId: change.targetId, error: safeError(error) },
-        "the notice of a changed person failed",
-      ),
-    );
+    told = told
+      .then(() => tell(change))
+      .catch((error: unknown) =>
+        deps.log.error(
+          { targetId: change.targetId, error: safeError(error) },
+          "the notice of a changed person failed",
+        ),
+      );
   });
 
   // ---- client frames
@@ -595,16 +604,13 @@ export function createGateway(deps: GatewayDeps): Gateway {
     for (const connection of recipients) sendTo(connection, text);
   }
 
-  // The time of the last recheck of the sessions that succeeded.
+  // The time of the last recheck of the sessions that succeeded, and the one
+  // that is running.
   let checkedAt = deps.clock.now();
-  let sweeping: Promise<void> | null = null;
+  let checking: Promise<void> | null = null;
 
   // One question for every session, once an hour (R23).
-  async function recheck() {
-    const now = deps.clock.now();
-    if (now - checkedAt < SESSION_RECHECK_SECONDS * 1000) return;
-    const open = registry.connections();
-    if (open.length === 0) return;
+  async function recheck(open: Connection[], now: number) {
     try {
       const invalid = await deps.listInvalidSessionIds(
         deps.db,
@@ -619,7 +625,31 @@ export function createGateway(deps: GatewayDeps): Gateway {
     }
   }
 
-  function heartbeat() {
+  // Null when no recheck is due or one is still running.
+  function startRecheck(): Promise<void> | null {
+    const now = deps.clock.now();
+    if (checking || now - checkedAt < SESSION_RECHECK_SECONDS * 1000) {
+      return null;
+    }
+    const open = registry.connections();
+    if (open.length === 0) return null;
+    checking = recheck(open, now).finally(() => {
+      checking = null;
+    });
+    return checking;
+  }
+
+  function ping() {
+    const now = deps.clock.now();
+    for (const connection of registry.connections()) {
+      if (now - connection.lastPingAt >= HEARTBEAT_PING_SECONDS * 1000) {
+        connection.lastPingAt = now;
+        sendTo(connection, serialise({ type: "ping" }));
+      }
+    }
+  }
+
+  function closeSilent() {
     const now = deps.clock.now();
     for (const connection of registry.connections()) {
       if (now - connection.lastFrameAt >= HEARTBEAT_TIMEOUT_SECONDS * 1000) {
@@ -628,34 +658,26 @@ export function createGateway(deps: GatewayDeps): Gateway {
           CLOSE_CODES.heartbeatTimeout,
           CLOSE_REASONS.heartbeatTimeout,
         );
-      } else if (now - connection.lastPingAt >= HEARTBEAT_PING_SECONDS * 1000) {
-        connection.lastPingAt = now;
-        sendTo(connection, serialise({ type: "ping" }));
       }
     }
   }
 
-  // The recheck first, so that an idle session closes with its own reason.
-  async function sweepOnce() {
-    await recheck();
+  // No sweep waits for the database before it pings, and a read that hangs holds
+  // back none of the sweeps that follow. A recheck that this sweep starts goes
+  // before the silent connections are closed, so that an idle session closes
+  // with its own reason.
+  async function sweep(): Promise<void> {
     if (isClosing) return;
-    heartbeat();
+    const started = startRecheck();
+    ping();
     const now = deps.clock.now();
-    await Promise.all(
-      registry
-        .workspaces()
-        .filter(
-          (state) => now - state.lastDrainAt >= SAFETY_DRAIN_SECONDS * 1000,
-        )
-        .map((state) => signal(state.id)),
-    );
-  }
-
-  function sweep(): Promise<void> {
-    if (isClosing) return Promise.resolve();
-    return (sweeping ??= sweepOnce().finally(() => {
-      sweeping = null;
-    }));
+    const drains = registry
+      .workspaces()
+      .filter((state) => now - state.lastDrainAt >= SAFETY_DRAIN_SECONDS * 1000)
+      .map((state) => signal(state.id));
+    if (started) await started;
+    if (!isClosing) closeSilent();
+    await Promise.all(drains);
   }
 
   // Waits for the work at most the limit, so that a dead peer or database

@@ -270,6 +270,41 @@ describe("a handshake that does not end in a connection", () => {
     expect((await h.connect(again, lan)).connection).toBeDefined();
   });
 
+  it("R21: refuses nobody who was reactivated while handshakes overlap", async () => {
+    const [lan, minh] = [await h.user(), await h.user()];
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    let hold = true;
+    const g = h.gateway({
+      listen: silentListen().listen,
+      afterSnapshot: async () => {
+        if (!hold) return;
+        hold = false;
+        await held;
+      },
+    });
+    // One handshake stays open, so what ended is still remembered.
+    const open = g.accept(new FakeSocket(), h.signIn(lan));
+    await until(() => !hold);
+    for (const [kind, status] of [
+      ["account_deactivated", "deactivated"],
+      ["account_reactivated", "active"],
+    ] as const) {
+      for (const listener of h.changed) {
+        listener({
+          kind,
+          targetId: minh,
+          after: { role: "member", status },
+        });
+      }
+    }
+    const back = await h.connect(g, minh);
+    release();
+    await open;
+    expect(back.socket.closed).toBeNull();
+    expect(back.connection).toBeDefined();
+  });
+
   it("R11: keeps no value of a secret in the registry", async () => {
     const g = h.gateway({ listen: silentListen().listen });
     const { connection, headers } = await h.connect(g, await h.user());

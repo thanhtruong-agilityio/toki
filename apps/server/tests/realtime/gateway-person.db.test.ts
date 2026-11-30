@@ -144,6 +144,37 @@ describe("a changed person (R17)", () => {
     expect(JSON.stringify(g.logged)).not.toContain("secret-words");
   });
 
+  it("R17: two quick changes of a person arrive in their order", async () => {
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    const admin = await g.user({ role: "admin" });
+    const target = await g.user();
+    const gateway = g.gateway({
+      listen: silentListen().listen,
+      // The role change reads the people too, and that read is slow.
+      listPeople: async () => {
+        await held;
+        return [{ id: admin, role: "admin", status: "active" }];
+      },
+    });
+    const { socket } = await g.connect(gateway, admin);
+    report(target);
+    for (const listener of g.changed) {
+      listener({
+        kind: "account_deactivated",
+        targetId: target,
+        after: { role: "member", status: "deactivated" },
+      });
+    }
+    // Long enough for the second report to overtake the first.
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    release();
+    await until(() => live(socket).length === 2);
+    expect(
+      live(socket).map((f) => (f.type === "live" ? f.data.status : "")),
+    ).toEqual(["active", "deactivated"]);
+  });
+
   it("R17: reads nothing while nobody is connected", async () => {
     let reads = 0;
     g.gateway({
