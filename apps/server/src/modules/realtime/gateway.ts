@@ -6,6 +6,7 @@ import {
   DRAIN_BATCH,
   HEARTBEAT_PING_SECONDS,
   HEARTBEAT_TIMEOUT_SECONDS,
+  PERSON_UPDATED_KIND,
   SAFETY_DRAIN_SECONDS,
   SESSION_RECHECK_SECONDS,
   SOCKET_BUFFER_LIMIT_BYTES,
@@ -305,15 +306,54 @@ export function createGateway(deps: GatewayDeps): Gateway {
     endSessionsWhere((c) => (ended.has(c.sessionId) ? text : undefined));
   });
 
-  // A sign-in that races a deactivation can leave a session that no end
-  // reports, so the report of the person closes their connections too.
+  // ---- a changed person
+
+  type PersonChange = Parameters<
+    Parameters<GatewayDeps["onMemberChanged"]>[0]
+  >[0];
+
+  // The live notice of a changed person (R17): everyone hears of a deactivation
+  // or a reactivation, and the person and the active Admins of a role change. It
+  // has no number; a lost one is repaired by the next load.
+  async function tell({ kind, targetId, after }: PersonChange) {
+    if (registry.connections().length === 0) return;
+    const [account] = await deps.getAccountsByIds(deps.db, [targetId]);
+    if (!account) return;
+    const data = { userId: targetId, ...after };
+    if (kind !== "role_changed") {
+      publishLive(
+        { workspace: true },
+        PERSON_UPDATED_KIND,
+        data,
+        account.workspaceId,
+      );
+      return;
+    }
+    const people = await deps.listPeople(deps.db, account.workspaceId);
+    const admins = people.filter(
+      (p) => p.role === "admin" && p.status === "active",
+    );
+    for (const userId of new Set([targetId, ...admins.map((p) => p.id)])) {
+      publishLive({ userId }, PERSON_UPDATED_KIND, data);
+    }
+  }
+
   const unsubscribeMembers = deps.onMemberChanged((change) => {
-    if (change.kind !== "account_deactivated") return;
-    if (handshakes.size > 0) deactivatedWhileOpening.add(change.targetId);
-    endSessionsWhere((c) =>
-      c.accountId === change.targetId
-        ? CLOSE_REASONS.accountDeactivated
-        : undefined,
+    // A sign-in that races a deactivation can leave a session that no end
+    // reports, so the report of the person closes their connections too.
+    if (change.kind === "account_deactivated") {
+      if (handshakes.size > 0) deactivatedWhileOpening.add(change.targetId);
+      endSessionsWhere((c) =>
+        c.accountId === change.targetId
+          ? CLOSE_REASONS.accountDeactivated
+          : undefined,
+      );
+    }
+    void tell(change).catch((error: unknown) =>
+      deps.log.error(
+        { targetId: change.targetId, error: safeError(error) },
+        "the notice of a changed person failed",
+      ),
     );
   });
 
