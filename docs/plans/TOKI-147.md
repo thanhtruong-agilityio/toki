@@ -418,3 +418,5 @@ Decided by Thanh Truong on 2026-11-30:
 | Both specs stay ready | no other line changes | `spec-ready.sh` gives the same output and exit code before and after; the diff changes two spec lines |
 
 What can break: `spec-ready.sh` reads the wording of a spec, so the notes use no open marker.
+
+Files changed: `docs/specs/2026-11-26-preferences-screen-design.md` and `docs/specs/2026-11-25-pause-focus-time-design.md` (one line each), this plan, and the state file `docs/plans/TOKI-147.state.json` that `dev-state` writes for this reopen.
