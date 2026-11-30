@@ -35,7 +35,7 @@ async function open(
   await page.setViewportSize({ width, height: 800 });
   await page.goto("/");
   await page.getByTestId("shell").waitFor();
-  await expect(page.locator(".cr").first()).toBeVisible();
+  await expect(page.locator(".clist .cr").first()).toBeVisible();
 }
 
 const parts = (page: Page) => ({

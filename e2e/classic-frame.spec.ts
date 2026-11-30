@@ -77,7 +77,7 @@ async function open(
   await page.setViewportSize({ width, height });
   await page.goto("/");
   await page.getByTestId("shell").waitFor();
-  await expect(page.locator(".cr").first()).toBeVisible();
+  await expect(page.locator(".clist .cr").first()).toBeVisible();
 }
 
 // Two channels get unread messages, through the module the page itself loaded (as
@@ -165,7 +165,7 @@ for (const scheme of ["light", "dark"] as const) {
         rgb(side.muted),
       );
       const read = page
-        .locator(".convs .cr:not([aria-current]):not(.un):not(.browse)")
+        .locator(".convs .clist .cr:not([aria-current]):not(.un):not(.browse)")
         .first();
       await expect(read).toHaveCSS("color", rgb(side.muted));
       const unread = page.locator(".convs .cr.un .nm").first();
@@ -214,7 +214,7 @@ for (const scheme of ["light", "dark"] as const) {
     }) => {
       await open(page, "classic", scheme);
       await withUnread(page);
-      const badge = page.locator(".convs .cr .cnt").first();
+      const badge = page.locator(".convs .clist .cr .cnt").first();
       await expect(badge).toHaveCSS(
         "background-color",
         rgb(ACCENT[scheme].teal.accent),
@@ -226,13 +226,19 @@ for (const scheme of ["light", "dark"] as const) {
       await open(page, "classic", scheme);
       const chips = page.locator(".convs .cfilter .chip");
       await expect(chips).toHaveCount(3);
-      const before = await page.locator(".convs .cr:not(.browse)").count();
+      const before = await page
+        .locator(".convs .clist .cr:not(.browse)")
+        .count();
       await chips.nth(1).click();
       await expect(chips.nth(1)).toHaveAttribute("aria-pressed", "true");
-      const after = await page.locator(".convs .cr:not(.browse)").count();
+      const after = await page
+        .locator(".convs .clist .cr:not(.browse)")
+        .count();
       expect(after).toBeLessThan(before);
       await chips.nth(0).click();
-      await expect(page.locator(".convs .cr:not(.browse)")).toHaveCount(before);
+      await expect(page.locator(".convs .clist .cr:not(.browse)")).toHaveCount(
+        before,
+      );
     });
 
     test("R7: the Starred group stays and a group collapses and opens", async ({

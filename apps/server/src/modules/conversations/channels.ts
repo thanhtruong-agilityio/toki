@@ -605,13 +605,8 @@ export async function restoreChannel(
           .update(conversations)
           .set({ archivedAt: null })
           .where(eq(conversations.id, id));
-        await deps.recordChange(tx, {
-          type: "channel_restored",
-          actorId: actor.id,
-          conversationId: id,
-          userIds: [actor.id],
-          at: now,
-        });
+        // The member row first: the first change records an event, which takes
+        // the counter lock, and no other lock may follow it (TOKI-036 R18).
         if (!facts.isMember) {
           await tx.insert(conversationMembers).values({
             conversationId: id,
@@ -622,6 +617,15 @@ export async function restoreChannel(
             isStarred: false,
             createdAt: now,
           });
+        }
+        await deps.recordChange(tx, {
+          type: "channel_restored",
+          actorId: actor.id,
+          conversationId: id,
+          userIds: [actor.id],
+          at: now,
+        });
+        if (!facts.isMember) {
           await deps.recordChange(tx, {
             type: "member_joined",
             actorId: actor.id,

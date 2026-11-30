@@ -1,6 +1,7 @@
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv } from "vite";
+import { devProxy } from "./dev-proxy.ts";
 
 // The web dev port is fixed: a stale or second process fails the start.
 const WEB_PORT = 5173;
@@ -20,10 +21,7 @@ export default defineConfig(({ mode }) => {
     server: {
       port: WEB_PORT,
       strictPort: true,
-      proxy: {
-        "/api/v1": target,
-        "/healthz": target,
-      },
+      proxy: devProxy(target),
     },
   };
 });

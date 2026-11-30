@@ -14,7 +14,7 @@ import { iconPaths } from "../../src/icons/paths";
 // The folder this file sat in before the tests moved to tests/: its relative paths still start here.
 const SRC_DIR = `${import.meta.dirname}/../../src/icons`;
 
-// The 44 icons of the spec (Table A), in order.
+// The 46 icons of the spec (Table A) and the 7 of TOKI-147 R14 (Table C), in order.
 const KEPT = [
   "at",
   "bell",
@@ -22,6 +22,8 @@ const KEPT = [
   "bold",
   "bolt",
   "bookmark",
+  "calendar",
+  "chats",
   "check",
   "clock",
   "code",
@@ -32,11 +34,14 @@ const KEPT = [
   "file",
   "filter",
   "folder",
+  "gear",
   "globe",
   "grid",
   "hash",
   "home",
+  "house",
   "image",
+  "inbox",
   "italic",
   "left",
   "link",
@@ -55,14 +60,19 @@ const KEPT = [
   "shield",
   "smile",
   "star",
+  "sun",
+  "tasks",
+  "timer",
   "trash",
   "user",
   "users",
+  "video",
   "wifi-off",
   "x",
 ];
 
-// The 32 names of the prototype that are left out (Scope, Table B).
+// The names of the prototype that are left out (Scope, Table B), less calendar and tasks
+// (TOKI-147 R14) and inbox and video (TOKI-150).
 const LEFT_OUT = [
   "chart",
   "dot",
@@ -73,11 +83,9 @@ const LEFT_OUT = [
   "wave",
   "approve",
   "archive",
-  "calendar",
   "captions",
   "drag",
   "hand",
-  "inbox",
   "info",
   "layout",
   "leave",
@@ -92,9 +100,7 @@ const LEFT_OUT = [
   "right",
   "screen",
   "sparkles",
-  "tasks",
   "user-plus",
-  "video",
   "zap",
 ];
 
@@ -115,16 +121,16 @@ const named = (name: string) => {
 };
 
 describe("names and exports (R1, R2, R9, R10, R16)", () => {
-  it("lists the 44 and the 32 names", () => {
-    expect(KEPT).toHaveLength(44);
-    expect(LEFT_OUT).toHaveLength(32);
+  it("lists the 53 and the 28 names", () => {
+    expect(KEPT).toHaveLength(53);
+    expect(LEFT_OUT).toHaveLength(28);
   });
 
-  it("iconNames equals the 44 names in order", () => {
+  it("iconNames equals the 53 names in order", () => {
     expect([...iconNames]).toEqual(KEPT);
   });
 
-  it("exports exactly the 44 components, Icon and iconNames", () => {
+  it("exports exactly the 53 components, Icon and iconNames", () => {
     const expected = [...KEPT.map(pascal), "Icon", "iconNames"].sort();
     expect(Object.keys(icons).sort()).toEqual(expected);
   });
@@ -136,7 +142,7 @@ describe("names and exports (R1, R2, R9, R10, R16)", () => {
     }
   });
 
-  it("has none of the 32 left-out names", () => {
+  it("has none of the 30 left-out names", () => {
     for (const name of LEFT_OUT) {
       expect(iconNames as readonly string[]).not.toContain(name);
       expect(Object.keys(iconPaths)).not.toContain(name);
@@ -181,6 +187,30 @@ describe("markup (R3, R4)", () => {
       "M2 2l20 20M8.5 16.4a5 5 0 0 1 7 0M5 12.9a10 10 0 0 1 5.2-2.8M19 12.9a10 10 0 0 0-2.2-1.6M12 20h.01M1.4 9a15 15 0 0 1 4.3-2.6M10.7 5.1A15 15 0 0 1 22.6 9",
     );
   });
+});
+
+// TOKI-147 R14: each new drawing is the same in the prototype's icon table, which the parity
+// check draws from.
+describe("the prototype's drawings (TOKI-147 R14)", () => {
+  const html = readFileSync(
+    `${import.meta.dirname}/../../../../e2e/prototype/index.html`,
+    "utf8",
+  );
+  const table = html.slice(html.indexOf("const ICONS={"));
+  const body = table.slice(0, table.indexOf("\n};"));
+  // A name written twice: the later entry wins, as in the prototype.
+  const drawn = (name: string) =>
+    [...body.matchAll(new RegExp(`(?:^|[\\n,])'?${name}'?:'([^']*)'`, "g"))].at(
+      -1,
+    )?.[1];
+
+  it.each(["calendar", "chats", "gear", "house", "sun", "tasks", "timer"])(
+    "%s",
+    (name) => {
+      expect(drawn(name)).toBeDefined();
+      expect(drawn(name)).toBe((iconPaths as Record<string, string>)[name]);
+    },
+  );
 });
 
 describe("props (R5, R7, R15)", () => {

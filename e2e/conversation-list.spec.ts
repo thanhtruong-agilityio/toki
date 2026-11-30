@@ -132,7 +132,7 @@ for (const look of LOOKS) {
         await expect(search).toBeVisible();
 
         const rowHeight = await page
-          .locator(".cr")
+          .locator(".clist .cr")
           .first()
           .evaluate((el) => el.getBoundingClientRect().height);
         if (narrow) {
@@ -382,7 +382,7 @@ test.describe("500 conversations (measurement, not asserted)", () => {
           timings.push(Math.round(performance.now() - t0));
         }
         return {
-          rows: document.querySelectorAll(".cr").length,
+          rows: document.querySelectorAll(".clist .cr").length,
           nodes: document.querySelectorAll("*").length,
           keystrokeMs: timings,
         };

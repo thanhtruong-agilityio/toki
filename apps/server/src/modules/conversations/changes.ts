@@ -17,7 +17,9 @@ export type ConversationChange = {
     | "channel_restored"
     | "settings_changed"
     | "message_created"
-    | "direct_conversation_appeared";
+    | "direct_conversation_appeared"
+    // A group that was just made (TOKI-038 concern 11).
+    | "direct_conversation_opened";
   actorId: string;
   conversationId: string;
   // The people the change is about.

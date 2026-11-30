@@ -309,6 +309,23 @@
   }
 }
 
+/* The Classic quick links (TOKI-150): the rows are `.cr` and take its sizes and the side colours.
+   The first rule hides the block outside Classic and under 720 px. A row that is not built dims
+   its content, not itself, so its focus ring keeps the full colour. */
+.qlinks {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  [data-look="classic"] .qlinks {
+    display: block;
+    padding: 0 8px 6px;
+  }
+  [data-look="classic"] .qlinks .cr.dim > :not(.sr) {
+    opacity: 0.5;
+  }
+}
+
 @media (max-width: 719px) {
   .ch {
     padding-left: max(16px, env(safe-area-inset-left, 0px));

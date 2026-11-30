@@ -48,6 +48,8 @@ export type MenuProps = Native &
     onClose: (reason: MenuCloseReason) => void;
     align?: MenuAlign;
     openFocus?: MenuOpenFocus;
+    // To the right of the anchor, its foot on the anchor's, as the menu of a rail (TOKI-147 R6).
+    beside?: boolean;
   };
 
 // What an item needs from its Menu: the end of a choice (R21).
@@ -84,6 +86,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
       onClose,
       align = "end",
       openFocus = "first",
+      beside = false,
       className,
       onKeyDown,
       onMouseDown,
@@ -94,9 +97,9 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
     const [layerId] = useState(newLayerId);
     const order = useLayerOrder(open);
     const menu = useRef<HTMLDivElement | null>(null);
-    const latest = useRef({ onClose, anchorRef, align, openFocus });
+    const latest = useRef({ onClose, anchorRef, align, openFocus, beside });
     useLayoutEffect(() => {
-      latest.current = { onClose, anchorRef, align, openFocus };
+      latest.current = { onClose, anchorRef, align, openFocus, beside };
     });
 
     const setMenu = useCallback(
@@ -121,6 +124,7 @@ export const Menu = forwardRef<HTMLDivElement, MenuProps>(
         menu: { width: m.width, height: m.height },
         viewport: { width: window.innerWidth, height: window.innerHeight },
         align: latest.current.align,
+        beside: latest.current.beside,
       });
       el.style.left = `${left}px`;
       el.style.top = `${top}px`;
