@@ -14,6 +14,7 @@ import {
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { ZodError } from "zod";
 import type { Db } from "../../db/client.js";
+import type { RecordChange } from "../conversations/index.js";
 import { AppError } from "../../errors.js";
 import { reportSessionsEnded } from "../auth/index.js";
 import type { MailLayer } from "../mail/index.js";
@@ -55,6 +56,8 @@ export type MembersDeps = {
   development: boolean;
   // Test seams of the accept route; only a test passes them (TOKI-097).
   joinHooks?: JoinHooks;
+  // What a change causes: the newcomer of #general (TOKI-037 R17).
+  recordChange?: RecordChange;
 };
 
 // A failed query of Drizzle carries its parameters in the message, and the
@@ -100,6 +103,7 @@ export function registerMembersRoutes(
     clock,
     development: deps.development,
     hooks: deps.joinHooks,
+    recordChange: deps.recordChange,
   });
 
   // The repeat rule (R13): claim the key, answer a repeat from the stored

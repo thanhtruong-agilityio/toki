@@ -67,11 +67,12 @@ describe("DirectConversationEntrySchema (R17, R18)", () => {
     isMuted: false,
     isStarred: false,
     memberIds: [id(2), id(3)],
+    lastMessageAt: null,
   };
   const ok = (value: unknown) =>
     DirectConversationEntrySchema.safeParse(value).success;
 
-  it("has exactly the ten keys of the bootstrap entry", () => {
+  it("has exactly the eleven keys of the bootstrap entry (TOKI-037 R19)", () => {
     expect(Object.keys(DirectConversationEntrySchema.shape).sort()).toEqual(
       [
         "id",
@@ -80,6 +81,7 @@ describe("DirectConversationEntrySchema (R17, R18)", () => {
         "isPrivate",
         "isStarred",
         "kind",
+        "lastMessageAt",
         "memberIds",
         "name",
         "notificationLevel",

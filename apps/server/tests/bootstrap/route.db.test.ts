@@ -13,6 +13,7 @@ import {
   insertConversation,
   insertConversationMember,
   insertDirectConversation,
+  insertMessage,
 } from "../test-rows.js";
 import {
   bystander,
@@ -286,6 +287,7 @@ describe("the conversations (R6, R7, R8, R18, R19)", () => {
       isMuted: false,
       isStarred: false,
       memberIds: [ada.id, sam.id].sort(),
+      lastMessageAt: null,
     });
     const group = by.get(ids.group)!;
     expect(group.kind).toBe("group_dm");
@@ -309,6 +311,13 @@ describe("the conversations (R6, R7, R8, R18, R19)", () => {
   });
 
   it("gives a direct message with no stored level the level all, and the other person's own mute", async () => {
+    // The person who did not create it sees it after its first message
+    // (TOKI-037 R19).
+    await insertMessage(h.sql, {
+      workspace_id: h.workspaceId,
+      conversation_id: ids.dm!,
+      author_id: ada.id,
+    });
     const his = answerOf(await get(sam));
     const dm = his.conversations.find((c) => c.id === ids.dm)!;
     expect(dm).toMatchObject({

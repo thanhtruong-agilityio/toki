@@ -29,7 +29,10 @@ type Found = {
 
 // The entry of the bootstrap call (R18). The level, mute and star are the
 // caller's own, and the level is the one that applies.
-function entryOf(found: Found): DirectConversationEntry {
+function entryOf(
+  found: Found,
+  lastMessageAt: Date | null,
+): DirectConversationEntry {
   const kind = found.kind as "dm" | "group_dm";
   return {
     id: found.id,
@@ -45,6 +48,7 @@ function entryOf(found: Found): DirectConversationEntry {
     isMuted: found.isMuted,
     isStarred: found.isStarred,
     memberIds: found.dmKey!.split(","),
+    lastMessageAt: lastMessageAt?.toISOString() ?? null,
   };
 }
 
@@ -135,7 +139,14 @@ export async function openDirect(
         plan.key,
         caller.id,
       );
-      if (existing) return { status: 200, conversation: entryOf(existing) };
+      const answerWith = async (found: Found): Promise<OpenDirectResult> => {
+        const times = await deps.listLastMessageTimes(tx, [found.id]);
+        return {
+          status: 200,
+          conversation: entryOf(found, times.get(found.id) ?? null),
+        };
+      };
+      if (existing) return answerWith(existing);
 
       if (people.deactivated.length > 0) {
         throw new AppError(
@@ -180,14 +191,18 @@ export async function openDirect(
         );
         return {
           status: 201,
-          conversation: entryOf({
-            id: inserted[0]!.id,
-            kind: plan.kind,
-            dmKey: plan.key,
-            notificationLevel: null,
-            isMuted: false,
-            isStarred: false,
-          }),
+          conversation: entryOf(
+            {
+              id: inserted[0]!.id,
+              kind: plan.kind,
+              dmKey: plan.key,
+              notificationLevel: null,
+              isMuted: false,
+              isStarred: false,
+            },
+            // A new conversation has no message.
+            null,
+          ),
         };
       }
 
@@ -201,7 +216,7 @@ export async function openDirect(
           "The conversation of the key has no member row of the caller.",
         );
       }
-      return { status: 200, conversation: entryOf(made) };
+      return answerWith(made);
     },
     { isolationLevel: "read committed" },
   );
