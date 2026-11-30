@@ -11,6 +11,7 @@ import {
   workspaceBody,
   type StoreHarness,
 } from "../support/conversation-store";
+import { setConnectionCheck } from "../../src/patterns/online";
 import { fakeDevice, mountPane } from "../support/pane-harness";
 
 vi.mock("../../src/client", async () =>
@@ -403,9 +404,13 @@ describe("the controls that need an opener (R25, R33)", () => {
       await userEvent.click(button);
       expect(browse.mock.lastCall![0].returnFocusRef.current).toBe(button);
     }
-    const plus = screen.getByRole("button", { name: "New message" });
-    await userEvent.click(plus);
-    expect(start.mock.lastCall![0].returnFocusRef.current).toBe(plus);
+    // The compose button of the Classic header and the '+' (TOKI-149 R12).
+    const writers = screen.getAllByRole("button", { name: "New message" });
+    expect(writers).toHaveLength(2);
+    for (const button of writers) {
+      await userEvent.click(button);
+      expect(start.mock.lastCall![0].returnFocusRef.current).toBe(button);
+    }
   });
 
   test("a Member and an Admin get the same set of controls, and none creates a channel", async () => {
@@ -432,7 +437,9 @@ describe("the controls that need an opener (R25, R33)", () => {
       /^INPUT:search:[^:]*:/, // the search field
       /^BUTTON:[a-z]*:chip:(All|Unread|Mentions)$/, // the chips
       /^BUTTON:[a-z]*:sec:/, // a group heading
-      /^BUTTON:[a-z]*:[a-z-]*:New message$/, // the '+'
+      /^BUTTON:[a-z]*:[a-z-]*:New message$/, // the '+' and the compose button
+      /^BUTTON:button:ib:Filter conversations$/, // the filter menu of Classic
+      /^BUTTON:button:srch:Find a conversation$/, // the box of Classic
       /^A:[a-z]*:cr:/, // a row
       /^BUTTON:[a-z]*:[a-z-]*:Clear filter$/,
     ];
@@ -690,5 +697,67 @@ describe("before the data (R24)", () => {
   test("a ready store is not busy", async () => {
     await mountPane();
     expect(document.querySelector(".clist")).not.toHaveAttribute("aria-busy");
+  });
+});
+
+describe("the Classic header (TOKI-149)", () => {
+  test("the name of the workspace comes from the store", async () => {
+    await mountPane();
+    expect(document.querySelector(".wsname")?.textContent).toBe("Acme");
+  });
+
+  test("before the first data the row has no name", async () => {
+    h = useFakeStore(world());
+    await mountPane();
+    expect(document.querySelector(".wsname")).toBeNull();
+  });
+
+  test("without an opener there is no compose button; the filter and the box stay", async () => {
+    await mountPane();
+    expect(document.querySelectorAll(".clhead button")).toHaveLength(1);
+    expect(
+      screen.getByRole("button", { name: "Find a conversation" }),
+    ).toBeTruthy();
+  });
+
+  test("a choice in the menu presses the chip and is saved on the device", async () => {
+    await mountPane();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Filter conversations" }),
+    );
+    await userEvent.click(
+      screen.getByRole("menuitemradio", { name: "Unread" }),
+    );
+    expect(
+      screen
+        .getByRole("button", { name: "Unread" })
+        .getAttribute("aria-pressed"),
+    ).toBe("true");
+    expect([...device.data.values()].join()).toContain('"unread"');
+  });
+
+  test("the dot follows the connection on the window's events", async () => {
+    let up = true;
+    setConnectionCheck(() => up);
+    try {
+      await mountPane();
+      expect(screen.getByRole("img", { name: "Online" })).toBeTruthy();
+      up = false;
+      act(() => void window.dispatchEvent(new Event("offline")));
+      expect(screen.getByRole("img", { name: "Offline" })).toBeTruthy();
+      up = true;
+      act(() => void window.dispatchEvent(new Event("online")));
+      expect(screen.getByRole("img", { name: "Online" })).toBeTruthy();
+    } finally {
+      setConnectionCheck(null);
+    }
+  });
+
+  test("the texts of the header follow the language", async () => {
+    await mountPane({ language: "vi" });
+    expect(
+      screen.getByRole("button", { name: "Tìm một hội thoại" }),
+    ).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Trực tuyến" })).toBeTruthy();
   });
 });

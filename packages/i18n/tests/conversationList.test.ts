@@ -18,6 +18,10 @@ const PLAIN: [string, string, string][] = [
   ["conversationList.filter.mentions", "Mentions", "Lượt nhắc"],
   ["conversationList.browse", "Browse channels", "Duyệt kênh"],
   ["conversationList.direct.add", "New message", "Tin nhắn mới"],
+  // The header of the look Classic (TOKI-149 R5).
+  ["conversationList.header.find", "Find a conversation", "Tìm một hội thoại"],
+  ["conversationList.header.online", "Online", "Trực tuyến"],
+  ["conversationList.header.offline", "Offline", "Ngoại tuyến"],
   [
     "conversationList.empty.title",
     "No conversations match",

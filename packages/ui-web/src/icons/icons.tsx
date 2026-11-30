@@ -17,6 +17,7 @@ export const DownIcon = createIcon("down");
 export const EditIcon = createIcon("edit");
 export const ExternalIcon = createIcon("external");
 export const FileIcon = createIcon("file");
+export const FilterIcon = createIcon("filter");
 export const FolderIcon = createIcon("folder");
 export const GearIcon = createIcon("gear");
 export const GlobeIcon = createIcon("globe");

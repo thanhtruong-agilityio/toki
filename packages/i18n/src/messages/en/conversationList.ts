@@ -21,6 +21,11 @@ export const conversationList = {
   direct: {
     add: "New message",
   },
+  header: {
+    find: "Find a conversation",
+    online: "Online",
+    offline: "Offline",
+  },
   empty: {
     title: "No conversations match",
     description: "Try another filter.",

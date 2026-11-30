@@ -52,7 +52,8 @@ export const newMessage: ScreenDecl = {
   appRoute: `/c/${LAUNCH}`,
   appRoot: "html",
   ready: '[data-testid="conversation-page"]',
-  appSteps: [{ click: 'button[aria-label="New message"]' }],
+  // The '+' of Direct messages; the compose button of Classic has the same name (TOKI-149).
+  appSteps: [{ click: '.sech button[aria-label="New message"]' }],
   widths: ["wide", "mid"],
   setup,
 };
