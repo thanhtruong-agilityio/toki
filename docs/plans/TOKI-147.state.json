@@ -23,19 +23,32 @@
     {
       "at": "2026-11-30T02:34:42Z",
       "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T02:36:33Z",
+      "auto": false,
+      "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T02:36:33Z",
+      "stage": "mode"
+    },
+    {
+      "at": "2026-11-30T02:36:33Z",
+      "stage": "build"
     }
   ],
   "key": "TOKI-147",
   "main_sha": "d6254a8f416821ec74fb690e81fb6e5d653fc73f",
   "metrics": {},
-  "mode": null,
-  "plan_approved": false,
-  "plan_hash": null,
+  "mode": "auto-pr",
+  "plan_approved": true,
+  "plan_hash": "799b705f3a7b078afba1ca0ee56c658239988b8eeb20fdfec97076377d88e682",
   "spec_commit": "3e0e7769c1afab3add6006f887fdb270e0446408",
   "spec_paths": [
     "docs/specs/2026-11-27-rail-menu-settings-design.md"
   ],
-  "stage": "approve",
+  "stage": "build",
   "tier": "L",
   "verifier": {
     "result": null,

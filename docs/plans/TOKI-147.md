@@ -34,7 +34,7 @@
 
 ## Design
 
-Approved by: _not yet approved_.
+Approved by Thanh Truong on 2026-11-30, with the three choices below as written.
 
 The accepted spec holds the product design. These are the technical choices on top of it.
 
@@ -46,7 +46,7 @@ The accepted spec holds the product design. These are the technical choices on t
 - **Registry.** The id `preferences` becomes `settings`; the order is `setStatus`, `focus`, `pause`, `settings`, `signOut`. Focus items use the icon `timer`, Pause items `bell-off`.
 - **Dialog.** `SettingsDialog` is a `Modal` with a title and a close button. Its body is mounted only while open, so it always opens on Profile & status. Advanced renders `SignedInDevices` unchanged.
 
-### Choices for the Dev to confirm
+### Choices the Dev confirmed
 
 1. **Home icon under 720 px.** R14 gives Home the icon `house`; R11 says the bottom bar is as before. Choice: `house` on the rail, the old `home` drawing in the bottom bar.
 2. **Sun icon.** R4 and R14 call it the sun button. Choice: the sun drawing in both schemes; only the name changes ("Switch to light" / "Switch to dark"). The preview and today's Classic prototype show a moon in light.
