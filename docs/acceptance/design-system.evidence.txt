@@ -813,6 +813,41 @@ review-request.test.sh ok
 spec-ready.test.sh ok
 trace.test.sh ok
 
+## Pull request 497 (read with gh and from the specs on this branch; not a script line)
+docs(spec): amend the specs behind the failed qa rows of i02 and i16 merged 2026-11-30T02:57:33Z 539bb33
+| TOKI-010 | R1, R2, R12, R14, R15, R18 | T1, T1B, T2, T2B, T2C, T7, T7B, T12, T14, T14B, T15, T15B, T18 |
+| TOKI-011 | R13 | T13B |
+| TOKI-012 | R24, R25, R28 | T54, T55, T56, T57, T69 |
+| TOKI-013 | R5 | T5E |
+| TOKI-014 | R1, R31 | T3, T73 |
+| TOKI-015 | R16, R25, R32, R35, R36 | T1B, T2A, T10A, T16A, T25B, T32C, T32D, T35B, T36B |
+| TOKI-016 | R3, R21, R22 | T11, T53, T55 and the font rows of the fix |
+| TOKI-018 | R23 | T51 |
+| TOKI-093 | R2 | T7, T15 |
+| TOKI-095 | R3, R12 | T3, T13 |
+The QA records of I02 and I16 hold rows that fail because the text of a spec differs from correct, delivered code. On 2026-11-30 the BA chose to amend those specs, to reopen TOKI-013, TOKI-016 and TOKI-095 for what is missing or looks broken, and to accept no row by exception.
+Specs of this branch with a section "Changes after delivery" (file, then the first line of the section):
+docs/specs/2026-11-12-claude-project-setup-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-095.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-app-shell-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-015.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-base-components-1-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-012.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-base-components-2-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-013.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-component-preview-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-016.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-destructive-patterns-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-093.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-icon-set-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-011.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-overlays-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-014.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-platform-package-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-018.md`. The requirements above are amended as listed here. Where Design or Testing still us
+docs/specs/2026-11-16-self-hosted-fonts-design.md
+Decided by Thanh Truong (BA) on 2026-11-30, after the QA record `docs/qa/TOKI-010.md`. The requirements above are amended as listed here. Where Design or Testing still us
+
 ## Notes
 - CLEAN lines: in P1M (run 1), R TOKI-016 (both runs), R TOKI-094 (run 1), U1 (run 2) and R TOKI-009 (run 1) the word after "worktrees" is "changed": the number of worktrees of the whole repository differed between the start and the end of that check. Other Claude sessions on this machine create and remove worktrees of the same repository (some are listed by git worktree list under .claude/worktrees); I did not trace each change. In each of those lines the status is same, the processes are 0 and the temporary folder is removed, and after the last run git worktree list shows no worktree under a temporary folder.
 - The runs of R TOKI-016, R TOKI-093 and R TOKI-094 were made from the branch at ce9136a and R TOKI-009 and R TOKI-010 from 55f09ea; the QA scripts and records are the same files in both.
