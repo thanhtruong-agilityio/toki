@@ -54,6 +54,10 @@
       "at": "2026-11-30T08:00:08Z",
       "auto": false,
       "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T08:16:05Z",
+      "stage": "ship"
     }
   ],
   "key": "TOKI-150",
@@ -66,7 +70,7 @@
   "spec_paths": [
     "docs/specs/2026-11-27-classic-quick-links-design.md"
   ],
-  "stage": "check",
+  "stage": "ship",
   "tier": "L",
   "verifier": {
     "result": "PASS",
