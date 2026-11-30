@@ -54,6 +54,10 @@
     {
       "at": "2026-11-30T10:07:05Z",
       "stage": "check"
+    },
+    {
+      "at": "2026-11-30T10:15:04Z",
+      "stage": "ship"
     }
   ],
   "key": "TOKI-147",
@@ -66,10 +70,11 @@
   "spec_paths": [
     "docs/specs/2026-11-27-rail-menu-settings-design.md"
   ],
-  "stage": "check",
+  "stage": "ship",
   "tier": "S",
   "verifier": {
+    "accepted": "Round 3 left three lines of the narrow entry points spec (36, 38, 79), which R17 does not name. Thanh Truong accepted this on 2026-11-30 and asked for the pull request; the verifier result stays FAIL.",
     "result": "FAIL",
-    "round": 2
+    "round": 3
   }
 }
