@@ -20,7 +20,7 @@ The parts are read from the outcome records, which name their own commit; the pa
 | EC1 | SC1 of `docs/acceptance/repo-foundation.md` (line A1 of `docs/acceptance/repo-foundation.evidence.txt`, read at fda229a) | Accepted | SC1 of I01 is Accepted: the BA's own run of `pnpm dev` at fda229a started its processes, two of them listening on a TCP port, and none was left after the script stopped it. |
 | EC2 | SC2 of `docs/acceptance/repo-foundation.md` (lines A2, A2W and A3 of the evidence file, read at fda229a) | Accepted | SC2 of I01 is Accepted: the latest completed run of `ci.yml` on `main` at fda229a concluded success with 7 of 7 jobs success. This record did not read CI again at a later commit. |
 | EC3 | SC1 of `docs/acceptance/design-system.md`, machine part (lines P1 and P1M of `docs/acceptance/design-system.evidence.txt`, read at 77d1f47) | Not accepted | At 77d1f47 the browser test of the preview page passes 121, fails 0 and skips 4, and a changed title makes one test fail (P1M). The 4 skipped tests are `test.fixme`: the fonts section, its prototype line, the seven `.woff2` responses and the six screenshots. "Fonts loaded" is in the list this part names, and no test shows it at 77d1f47, so the part is not shown; a skipped test is not a pass. SC1 of I02 is Not accepted. |
-| EC4 | Pull request #148 (TOKI-016), read with `gh` at 1d682d5 | Not accepted | Blocked: no by-eye comparison is recorded. The description of #148 says the by-eye record is "to be signed by the reviewer" and holds no filled table; its only comment is a code review that says the browser tests were not run, and it has no review text. The follow-up pull request #500 (TOKI-016 reopened) is open, a draft, and its by-eye tables are empty. |
+| EC4 | Pull request #148 (TOKI-016), read with `gh` at 1d682d5 | Not accepted | Blocked: no by-eye comparison is recorded. The description of #148 says the by-eye record is "to be signed by the reviewer" and holds no filled table; its only comment is a code review that says the browser tests were not run, and the pull request has no submitted review. The follow-up pull request #500 (TOKI-016 reopened) is open, a draft, and its by-eye tables are empty. |
 
 ## Verdict
 Not accepted
@@ -30,7 +30,7 @@ Reason: the milestone is Accepted only when every outcome is Accepted and every 
 - `claude-project-setup` (I16): Accepted. `environment-config` (I17): Accepted.
 - `repo-foundation` (I01): Not accepted. Its three criteria are met at fda229a (EC1 and EC2 rest on them); the verdict follows the rule that the QA rows of its tickets must pass.
 - `design-system` (I02): Not accepted. SC2, SC3 and SC4 are Accepted; SC1 is not, because its by-eye part is Blocked and four browser tests are `test.fixme`.
-- EC3 and EC4 are met by the same gap: the fonts and the by-eye comparison of the preview page, which pull request #500 is meant to deliver.
+- EC3 and EC4 have the same cause: the fonts and the by-eye comparison of the preview page, which pull request #500 is meant to deliver.
 
 ## Result notes
 - EC4 can be shown when the by-eye tables of pull request #500 (or a later pull request the BA names) are filled by a person other than the author; the spec names #148, so the BA decides whether a later pull request counts.
