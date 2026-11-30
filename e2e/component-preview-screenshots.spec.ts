@@ -22,8 +22,7 @@ test.describe("R24: the screenshots of the six views match the committed images"
     process.platform !== "linux" || process.arch !== "x64",
     "the reference images are made on Linux x64",
   );
-  // Draft run: on to draw the images in CI. Set back to true before review.
-  test.fixme(false, PENDING_R21);
+  test.fixme(true, PENDING_R21);
 
   for (const { look, scheme } of LOOKS) {
     for (const { width, height } of SIZES) {
