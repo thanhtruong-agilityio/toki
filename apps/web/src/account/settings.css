@@ -94,15 +94,3 @@
 .set-save {
   margin-top: 6px;
 }
-@media (max-width: 719px) {
-  .set-body {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  .set-nav {
-    max-height: 30dvh;
-  }
-  .set-nav button {
-    min-height: 40px;
-  }
-}
