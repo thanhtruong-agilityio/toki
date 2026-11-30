@@ -162,7 +162,7 @@ for (const name of LOOKS) {
       await page.goto("/");
       await page.getByTestId("shell").waitFor();
       await page
-        .getByRole("navigation")
+        .getByRole("navigation", { name: "Main" })
         .getByRole("link", { name: "Preferences" })
         .click();
       await expect(page).toHaveURL(/\/prefs$/);
