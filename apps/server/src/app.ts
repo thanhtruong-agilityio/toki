@@ -17,6 +17,7 @@ import {
   channelRoutes,
   createRecordChange,
   directRoutes,
+  readConversationForEvents,
   type ChangeHandler,
   type ChannelDepsInput,
 } from "./modules/conversations/index.js";
@@ -32,7 +33,10 @@ import {
   messageRoutes,
   type MessageDepsInput,
 } from "./modules/messages/index.js";
-import { lockEventCounter } from "./modules/realtime/index.js";
+import {
+  createConversationEventHandler,
+  lockEventCounter,
+} from "./modules/realtime/index.js";
 
 declare module "fastify" {
   interface FastifyInstance {
@@ -65,8 +69,9 @@ export type BuildAppOptions = {
       "getAccountsByIds" | "recordChange" | "getConversationFacts"
     >
   >;
-  // Handlers of a change that run after the system-line handler. Only a test
-  // passes them, to record a change or to fail after it (TOKI-037).
+  // Handlers of a change that run after the system-line handler and before the
+  // event handler. Only a test passes them, to record a change or to fail after
+  // it (TOKI-037).
   changeHandlers?: readonly ChangeHandler[];
   // Gives or replaces a dependency of the message routes. Only a test passes it
   // (TOKI-037).
@@ -157,10 +162,16 @@ export function buildApp({
     const auth = config.auth;
     registerAuthHooks(app, { db, clock, config: auth });
     // What a change causes (TOKI-037 R18): the system line first; the event
-    // handler comes last when it exists.
+    // handler last, because it takes the counter lock (TOKI-038 R20).
     const recordChange = createRecordChange([
       createSystemLineHandler({ getAccountsByIds }),
       ...changeHandlers,
+      createConversationEventHandler({
+        readConversationForEvents: (tx, conversationId, personIds) =>
+          readConversationForEvents(tx, conversationId, personIds, {
+            listLastMessageTimes,
+          }),
+      }),
     ]);
     registerApi(app, async (scope) => {
       registerAuthRoutes(scope, { db, mail: app.mail, config: auth });
@@ -183,7 +194,13 @@ export function buildApp({
         }),
       );
       await scope.register(
-        directRoutes({ db, clock, getAccountsByIds, listLastMessageTimes }),
+        directRoutes({
+          db,
+          clock,
+          getAccountsByIds,
+          listLastMessageTimes,
+          recordChange,
+        }),
       );
       await scope.register(
         messageRoutes({
