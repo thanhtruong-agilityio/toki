@@ -9,3 +9,6 @@ export {
   readEventsAfter,
 } from "./read.js";
 export { pruneEvents, startEventPruning } from "./prune.js";
+export { toEventObject } from "./event-object.js";
+export { createConversationEventHandler } from "./conversation-events.js";
+export type { EventChange } from "./conversation-events.js";

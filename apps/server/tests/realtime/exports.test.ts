@@ -21,6 +21,7 @@ function leakedTables(
 // The names the realtime module exports, extended by every later ticket in its
 // own change (TOKI-036 R24). appendEvent stays inside the module.
 export const EXPORTED_NAMES = [
+  "createConversationEventHandler",
   "getLastEventNumber",
   "getOldestEventNumber",
   "lockEventCounter",
@@ -28,6 +29,7 @@ export const EXPORTED_NAMES = [
   "readEventsAfter",
   "recordEvent",
   "startEventPruning",
+  "toEventObject",
 ];
 
 describe("the public surface of the realtime module (TOKI-036 R24)", () => {
