@@ -11,7 +11,7 @@ import { z, ZodError } from "zod";
 import type { Tx } from "../../db/client.js";
 import { AppError } from "../../errors.js";
 import { getConversationFacts } from "../conversations/index.js";
-import { checkRead } from "./access.js";
+import { checkRead, PermissionFailure } from "./access.js";
 import { readHistory } from "./history.js";
 import { sendMessage, type SendDeps } from "./send.js";
 
@@ -51,12 +51,38 @@ const noMentions = async (): Promise<MentionDelta> => ({
 
 const ConversationIdSchema = z.string().regex(UUID_PATTERN);
 
+// The lines of a stack that name a place. They are read after the message,
+// which may hold the text of a message, also on a line that looks like one of
+// them. A stack that does not hold its message gives none.
+function placesOf(error: unknown): string[] {
+  if (!(error instanceof Error) || !error.stack) return [];
+  const at = error.stack.indexOf(error.message);
+  if (at < 0) return [];
+  return error.stack
+    .slice(at + error.message.length)
+    .split("\n")
+    .filter((line) => /^\s+at /.test(line));
+}
+
 // A failed query of Drizzle carries its parameters in the message, and the
 // shared handler logs the error: the text of a message would reach the log
 // (R23). A known error passes; any other failure becomes an error that holds
-// the Postgres code and the constraint name and nothing else.
+// the Postgres code and the constraint name, or the kind of the error, and the
+// places of the first stack, and nothing else.
 function toSafeError(error: unknown): Error {
-  if (error instanceof AppError || error instanceof ZodError) return error;
+  if (
+    error instanceof AppError ||
+    error instanceof ZodError ||
+    error instanceof PermissionFailure
+  ) {
+    return error;
+  }
+  const safe = new Error(`The message request failed (${reasonOf(error)}).`);
+  safe.stack = [`Error: ${safe.message}`, ...placesOf(error)].join("\n");
+  return safe;
+}
+
+function reasonOf(error: unknown): string {
   for (let e: unknown = error, depth = 0; e && depth < 4; depth += 1) {
     if (typeof e !== "object") break;
     const { code, constraint_name: constraint } = e as {
@@ -64,13 +90,11 @@ function toSafeError(error: unknown): Error {
       constraint_name?: unknown;
     };
     if (typeof code === "string") {
-      const name = typeof constraint === "string" ? `, ${constraint}` : "";
-      return new Error(`The message request failed (${code}${name}).`);
+      return typeof constraint === "string" ? `${code}, ${constraint}` : code;
     }
     e = (e as { cause?: unknown }).cause;
   }
-  const kind = error instanceof Error ? error.name : "error";
-  return new Error(`The message request failed (${kind}).`);
+  return error instanceof Error ? error.name : "error";
 }
 
 type Handler = (

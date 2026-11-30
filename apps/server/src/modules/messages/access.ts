@@ -17,6 +17,10 @@ export type AccessDeps = {
 export const notFound = () =>
   new AppError(404, ErrorCodes.notFound, "No such conversation.");
 
+// A refusal that is the server's own failure. The server makes its message, so
+// the log may hold it.
+export class PermissionFailure extends Error {}
+
 // The answer to a refusal of a permission function (TOKI-037 R2). The body
 // holds no text of a message and no name.
 export function refusalOf(reason: string): Error {
@@ -35,7 +39,9 @@ export function refusalOf(reason: string): Error {
       );
     default:
       // fact_missing, unknown_role and anything else: a server failure.
-      return new Error(`A permission function refused with ${reason}.`);
+      return new PermissionFailure(
+        `A permission function refused with ${reason}.`,
+      );
   }
 }
 

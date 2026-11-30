@@ -99,3 +99,59 @@ describe("the log holds no text of a message (R23)", () => {
     }
   });
 });
+
+describe("the log of an unexpected failure (R23)", () => {
+  let broken: Harness;
+  let one: Person;
+  let two: Person;
+  let refusing = false;
+  let direct: string;
+  beforeAll(async () => {
+    broken = await createHarness({
+      messageDeps: {
+        canPostInConversation: () =>
+          refusing
+            ? { allowed: false, reason: "fact_missing" }
+            : { allowed: true },
+        // The message of this error holds the text, also on a line that looks
+        // like a line of a stack.
+        saveMentions: async function failingMentions(_tx, input) {
+          throw new Error(`no mentions in ${input.text}`);
+        },
+      },
+    });
+    one = await person(broken, "safety-one");
+    two = await person(broken, "safety-two");
+    direct = await makeDirect(broken, [one, two]);
+  });
+  afterAll(async () => {
+    await broken?.close();
+  });
+
+  async function failedSend() {
+    const mark = broken.logText().length;
+    const res = await post(broken, one, direct, {
+      id: uuidv7(),
+      text: `${TEXT}\n    at ${TEXT}`,
+    });
+    expect(res.statusCode).toBe(500);
+    expect(res.body).not.toContain(TEXT);
+    const log = broken.logText().slice(mark);
+    expect(log).not.toContain(TEXT);
+    return log;
+  }
+
+  it("R23: says where the failure happened and holds no text", async () => {
+    refusing = false;
+    const log = await failedSend();
+    expect(log).toContain("at Object.failingMentions ");
+    expect(log).toContain("modules/messages/send.ts");
+  });
+
+  it("R2: says why a permission function failed", async () => {
+    refusing = true;
+    expect(await failedSend()).toContain(
+      "A permission function refused with fact_missing.",
+    );
+  });
+});
