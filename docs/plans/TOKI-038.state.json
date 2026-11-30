@@ -1,0 +1,36 @@
+{
+  "approved_auto": false,
+  "base": "github/main",
+  "branch": "feat/toki-038-websocket-gateway",
+  "deployed_sha": null,
+  "history": [
+    {
+      "at": "2026-11-30T01:50:25Z",
+      "stage": "pick"
+    },
+    {
+      "at": "2026-11-30T01:50:25Z",
+      "stage": "explore"
+    },
+    {
+      "at": "2026-11-30T01:57:57Z",
+      "stage": "plan"
+    }
+  ],
+  "key": "TOKI-038",
+  "main_sha": "77d1f472f089496983f92b68d5d2d28cc0146920",
+  "metrics": {},
+  "mode": null,
+  "plan_approved": false,
+  "plan_hash": null,
+  "spec_commit": "8304ec8fe751e3457328f39af71b3c053fb3e6e0",
+  "spec_paths": [
+    "docs/specs/2026-11-20-websocket-gateway-design.md"
+  ],
+  "stage": "plan",
+  "tier": "L",
+  "verifier": {
+    "result": null,
+    "round": 0
+  }
+}
