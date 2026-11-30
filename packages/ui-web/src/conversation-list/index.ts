@@ -3,6 +3,7 @@ export {
   conversationGroupIds,
   isCount,
 } from "./ConversationList";
+export type { ConversationClassicHeader } from "./ClassicHeader";
 export type {
   ConversationGroup,
   ConversationGroupId,
