@@ -5,8 +5,6 @@ import { expect, test } from "@playwright/test";
 // matches the prototype. The images are made on Linux x64, the platform of the
 // end-to-end job of CI; an image is added or replaced only after the by-eye
 // check of its view has passed.
-const PENDING_R21 = "waits for the by-eye check of R21 (a)";
-
 const LOOKS = [
   { look: "calm", scheme: "light" },
   { look: "focus", scheme: "dark" },
@@ -22,8 +20,6 @@ test.describe("R24: the screenshots of the six views match the committed images"
     process.platform !== "linux" || process.arch !== "x64",
     "the reference images are made on Linux x64",
   );
-  // Draft run: on to draw the images in CI.
-  test.fixme(false, PENDING_R21);
 
   for (const { look, scheme } of LOOKS) {
     for (const { width, height } of SIZES) {
