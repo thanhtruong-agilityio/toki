@@ -224,7 +224,7 @@ describe("the number of statements does not grow with the answer (R14)", () => {
     expect(reads[4]).toMatch(/from "conversations"/);
     expect(reads[4]).toMatch(/inner join "conversation_members"/);
     expect(reads[5]).toMatch(/from "messages"/);
-    expect(reads[5]).toMatch(/group by/);
+    expect(reads[5]).toMatch(/cross join lateral/);
     expect(reads[6]).toMatch(/from "event_counters"/);
   });
 });
