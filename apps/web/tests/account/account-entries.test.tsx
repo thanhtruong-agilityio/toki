@@ -48,12 +48,13 @@ const labels = () =>
   seen.map((e) => ("items" in e ? `group:${e.heading}` : e.label));
 
 describe("the closed list of ids (R3)", () => {
-  test("is setStatus, pause, focus, preferences, signOut in this order", () => {
+  // TOKI-147 R6: Focus time comes before Pause notifications, and Settings in Preferences' place.
+  test("is setStatus, focus, pause, settings, signOut in this order", () => {
     expect([...accountEntryIds]).toEqual([
       "setStatus",
-      "pause",
       "focus",
-      "preferences",
+      "pause",
+      "settings",
       "signOut",
     ]);
   });
@@ -66,8 +67,9 @@ describe("the registry (R3)", () => {
       wrap(
         <>
           <Registrant id="signOut" entry={item("Sign out")} />
+          <Registrant id="pause" entry={group("Pause", "30 min")} />
           <Registrant id="focus" entry={group("Focus time", "25 min")} />
-          <Registrant id="preferences" entry={item("Preferences")} />
+          <Registrant id="settings" entry={item("Settings")} />
           <Registrant id="setStatus" entry={item("Set status")} />
         </>,
       ),
@@ -75,7 +77,8 @@ describe("the registry (R3)", () => {
     expect(labels()).toEqual([
       "Set status",
       "group:Focus time",
-      "Preferences",
+      "group:Pause",
+      "Settings",
       "Sign out",
     ]);
   });
@@ -84,8 +87,8 @@ describe("the registry (R3)", () => {
     render(
       wrap(
         <>
-          <Registrant id="preferences" entry={item("First")} />
-          <Registrant id="preferences" entry={item("Second")} />
+          <Registrant id="settings" entry={item("First")} />
+          <Registrant id="settings" entry={item("Second")} />
         </>,
       ),
     );
@@ -96,8 +99,8 @@ describe("the registry (R3)", () => {
     function App({ first, second }: { first: boolean; second: boolean }) {
       return wrap(
         <>
-          {first && <Registrant id="preferences" entry={item("First")} />}
-          {second && <Registrant id="preferences" entry={item("Second")} />}
+          {first && <Registrant id="settings" entry={item("First")} />}
+          {second && <Registrant id="settings" entry={item("Second")} />}
         </>,
       );
     }
@@ -112,10 +115,10 @@ describe("the registry (R3)", () => {
 
   test("null removes", () => {
     const { rerender } = render(
-      wrap(<Registrant id="preferences" entry={item("P")} />),
+      wrap(<Registrant id="settings" entry={item("P")} />),
     );
     expect(labels()).toEqual(["P"]);
-    rerender(wrap(<Registrant id="preferences" entry={null} />));
+    rerender(wrap(<Registrant id="settings" entry={null} />));
     expect(labels()).toEqual([]);
   });
 
@@ -125,7 +128,7 @@ describe("the registry (R3)", () => {
         <>
           <Registrant id="signOut" entry={group("G", "a")} />
           <Registrant id="pause" entry={item("Pause as an item")} />
-          <Registrant id="preferences" entry={item("P")} />
+          <Registrant id="settings" entry={item("P")} />
         </>,
       ),
     );
@@ -134,9 +137,9 @@ describe("the registry (R3)", () => {
 
   test("a change of label is shown", () => {
     const { rerender } = render(
-      wrap(<Registrant id="preferences" entry={item("One")} />),
+      wrap(<Registrant id="settings" entry={item("One")} />),
     );
-    rerender(wrap(<Registrant id="preferences" entry={item("Two")} />));
+    rerender(wrap(<Registrant id="settings" entry={item("Two")} />));
     expect(labels()).toEqual(["Two"]);
   });
 

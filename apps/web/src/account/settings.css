@@ -1,0 +1,108 @@
+/* The Settings dialog (TOKI-147 R7, R8). A wide panel: the list of parts on the left, the open part
+   on the right, each with its own scroll. */
+.modal.settings {
+  width: min(860px, 100%);
+  height: min(700px, 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.modal.settings .mbd {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 18px 18px;
+}
+.set-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 20px;
+}
+.set-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+  /* Room for the focus ring of a part inside the scroller. */
+  padding: 2px;
+}
+.set-nav button {
+  flex: none;
+  text-align: left;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+}
+.set-nav button:hover {
+  background: var(--hover);
+}
+.set-nav button[aria-current="true"] {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-weight: 600;
+}
+.set-nav button[aria-disabled="true"] {
+  opacity: 0.5;
+  cursor: default;
+}
+.set-nav button[aria-disabled="true"]:hover {
+  background: transparent;
+}
+.set-pane {
+  min-width: 0;
+  overflow-y: auto;
+  padding: 2px;
+}
+.set-who,
+.set-photo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.set-who {
+  margin-bottom: 16px;
+}
+.set-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.set-name strong,
+.set-name span {
+  display: block;
+}
+.set-name span {
+  color: var(--muted);
+  font-size: 12.5px;
+}
+.set-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+.set-profile legend {
+  padding: 0 4px;
+  font-weight: 600;
+}
+.set-save {
+  margin-top: 6px;
+}
+@media (max-width: 719px) {
+  .set-body {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
+  }
+  .set-nav {
+    max-height: 30dvh;
+  }
+  .set-nav button {
+    min-height: 40px;
+  }
+}
