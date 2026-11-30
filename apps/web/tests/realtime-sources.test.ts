@@ -87,11 +87,28 @@ describe("the one wiring of the connection (TOKI-039 R20, R21)", () => {
     expect(app.find(([name]) => name === "client.ts")![1]).not.toMatch(imports);
   });
 
-  it("R20: binds before the app is mounted", () => {
+  // The first load has a size limit (TOKI-007 R7), so the wiring is loaded
+  // beside it. A static import anywhere would put it back into the first load.
+  it("R20: no file loads realtime.ts with the first load", () => {
+    const imports = /from\s+["'][./]*\/realtime["']/;
+    expect('import { bindRealtime } from "./realtime";').toMatch(imports);
+    expect('import { connection } from "../realtime";').toMatch(imports);
+    expect(app.filter(([, text]) => imports.test(text))).toEqual([]);
+  });
+
+  it("R20: main.tsx loads it once, binds it and reports a failure", () => {
     const main = app.find(([name]) => name === "main.tsx")![1];
-    const call = main.indexOf("bindRealtime();");
-    expect(call).toBeGreaterThanOrEqual(0);
-    expect(call).toBeLessThan(main.indexOf("createRoot("));
+    expect(holding(/import\(\s*["']\.\/realtime["']\s*\)/)).toEqual([
+      "main.tsx",
+    ]);
+    const load = main.search(/import\(\s*["']\.\/realtime["']\s*\)/);
+    expect(load).toBeLessThan(main.indexOf("createRoot(document"));
+    const chain = main.slice(
+      load,
+      main.indexOf(";", main.indexOf(".catch(", load)),
+    );
+    expect(chain).toContain("bindRealtime()");
+    expect(chain).toContain("console.error(error)");
   });
 
   it("R21: realtime.ts holds no sentence", () => {
