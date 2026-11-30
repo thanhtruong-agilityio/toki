@@ -25,6 +25,7 @@
     "zod": "4.6.7"
   },
   "devDependencies": {
+    "@toki/client-core": "workspace:*",
     "@types/mailparser": "3.9.0",
     "@types/node": "22.20.5",
     "@types/nodemailer": "8.0.2",
