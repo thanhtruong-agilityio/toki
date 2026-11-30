@@ -13,6 +13,7 @@ import {
   send,
   type Person,
 } from "./channel-helpers.js";
+import { listLastMessageTimes } from "../../src/modules/messages/index.js";
 
 const URL_PATH = "/api/v1/direct-conversations";
 let h: Harness;
@@ -287,6 +288,7 @@ describe("a failure inside the request (R20)", () => {
       directRoutes({
         db: h.db,
         clock: h.clock,
+        listLastMessageTimes,
         getAccountsByIds: async (client, ids, options) => [
           ...(await getAccountsByIds(client, ids, options)),
           ...(ids.includes(ghost)

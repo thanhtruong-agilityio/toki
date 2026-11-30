@@ -43,6 +43,9 @@ export const DirectConversationEntrySchema = z.strictObject({
   isStarred: z.boolean(),
   // The ids of its people, each with the shape of a UUID (TOKI-031 R17).
   memberIds: z.array(PersonIdSchema),
+  // The time of its newest message in the main list, or null while nobody has
+  // written (TOKI-037 R19).
+  lastMessageAt: z.iso.datetime().nullable(),
 });
 export type DirectConversationEntry = z.infer<
   typeof DirectConversationEntrySchema

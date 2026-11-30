@@ -93,6 +93,7 @@ const direct = (id: string, others: string[], over: Partial<Entry> = {}) =>
     isMuted: false,
     isStarred: false,
     memberIds: [ME, ...others],
+    lastMessageAt: null,
     ...over,
   }) as Entry;
 

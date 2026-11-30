@@ -301,6 +301,7 @@ export async function editChannelDetails(
           conversationId: id,
           userIds: [actor.id],
           at: now,
+          fields: (["topic", "description"] as const).filter((f) => f in set),
         });
       }
       const channel = await readChannelDetail(deps, tx, actor.id, id);
