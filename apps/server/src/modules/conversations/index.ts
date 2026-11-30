@@ -4,8 +4,11 @@ export { buildDmKey, type DmKey } from "./dm-key.js";
 export {
   getConversationFacts,
   isConversationMember,
+  listConversationIdsOfUser,
   listMemberIds,
+  readConversationForEvents,
 } from "./facts.js";
+export type { ConversationForEvents } from "./facts.js";
 export {
   addMemberToGeneral,
   createGeneralChannel,

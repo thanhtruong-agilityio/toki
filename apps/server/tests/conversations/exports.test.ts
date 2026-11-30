@@ -33,6 +33,8 @@ export const EXPORTED_NAMES = [
   "createRecordChange",
   "lockConversation",
   "listGeneralMemberJoins",
+  "listConversationIdsOfUser",
+  "readConversationForEvents",
 ];
 
 describe("the public surface of the conversations module (R18)", () => {
