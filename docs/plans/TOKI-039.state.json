@@ -19,19 +19,32 @@
     {
       "at": "2026-11-30T07:44:10Z",
       "stage": "plan"
+    },
+    {
+      "at": "2026-11-30T08:08:02Z",
+      "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T08:08:02Z",
+      "auto": false,
+      "stage": "approve"
+    },
+    {
+      "at": "2026-11-30T08:11:57Z",
+      "stage": "build"
     }
   ],
   "key": "TOKI-039",
   "main_sha": "51afc2e6c1f1fde5b7eaec6868beb4a1dc3190d8",
   "metrics": {},
-  "mode": null,
-  "plan_approved": false,
-  "plan_hash": null,
+  "mode": "Auto to check",
+  "plan_approved": true,
+  "plan_hash": "7ff2c6e674963e5475b673ac8b70a9069635c11e6aa894fc36b8562dfd43e528",
   "spec_commit": "98272c81fdd73bec5c6bd7d488baa775d01020b4",
   "spec_paths": [
     "docs/specs/2026-11-23-reconnect-recovery-design.md"
   ],
-  "stage": "plan",
+  "stage": "build",
   "tier": "L",
   "verifier": {
     "result": null,
