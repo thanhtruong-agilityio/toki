@@ -58,11 +58,23 @@ export function fakeFetch(answers: Answer[] | Answer = []) {
 }
 
 export function fakeTimers() {
-  const pending: { ms: number; fn: () => void; cancelled: boolean }[] = [];
+  type Entry = {
+    ms: number;
+    fn: () => void;
+    label?: string;
+    cancelled: boolean;
+    fired: boolean;
+  };
+  const entries: Entry[] = [];
+  const named = (label?: string) =>
+    entries.filter((e) => label === undefined || e.label === label);
+  // Neither fired nor cancelled.
+  const pending = (label?: string) =>
+    named(label).filter((e) => !e.cancelled && !e.fired);
   const timers: Timers = {
-    after(ms, fn) {
-      const entry = { ms, fn, cancelled: false };
-      pending.push(entry);
+    after(ms, fn, label) {
+      const entry = { ms, fn, label, cancelled: false, fired: false };
+      entries.push(entry);
       return () => {
         entry.cancelled = true;
       };
@@ -70,12 +82,18 @@ export function fakeTimers() {
   };
   return {
     timers,
-    delays: () => pending.map((p) => p.ms),
-    cancels: () => pending.filter((p) => p.cancelled).length,
-    // Fires the nth timer, if it was not cancelled.
-    fire(n = pending.length - 1) {
-      const entry = pending[n];
-      if (entry && !entry.cancelled) entry.fn();
+    pending,
+    delays: (label?: string) => named(label).map((e) => e.ms),
+    cancels: () => entries.filter((e) => e.cancelled).length,
+    // A number fires the nth timer, a label the oldest pending one with it.
+    // A cancelled timer does not fire.
+    fire(which: number | string = entries.length - 1) {
+      const entry =
+        typeof which === "string" ? pending(which)[0] : entries[which];
+      if (entry && !entry.cancelled) {
+        entry.fired = true;
+        entry.fn();
+      }
     },
   };
 }
