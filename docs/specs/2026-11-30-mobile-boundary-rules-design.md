@@ -75,15 +75,15 @@ Each message starts with the boundary's name, as the web ones do: `mobile bounda
 | Not in this ticket: MOB-11, MOB-12 to MOB-14, MOB-06 | Scope "Out". |
 
 ## Open questions from the intent
-- Does this ticket add the `ui-native` rule now, or does the ticket that creates `ui-native` add it? Not answered. See concern 1.
-- Which device features count for the `ui-native` rule? Not answered. See concern 2.
-- Does `apps/mobile` itself get a rule like `ui-native`? Not answered. See concern 3.
-- How is a package that needs the phone's runtime told apart from a portable one? Not answered. See concern 4.
-- Does only `apps/mobile` import the native build of `platform`? Not answered. See concern 5.
+- Does this ticket add the `ui-native` rule now, or does the ticket that creates `ui-native` add it? Answered: concern 1 records the decision.
+- Which device features count for the `ui-native` rule? Answered: concern 2 records the decision.
+- Does `apps/mobile` itself get a rule like `ui-native`? Answered: concern 3 records the decision.
+- How is a package that needs the phone's runtime told apart from a portable one? Answered: concern 4 records the decision.
+- Does only `apps/mobile` import the native build of `platform`? Answered: concern 5 records the decision.
 
 ## Areas of concern
-1. `packages/ui-native` does not exist, so a block for it lints nothing yet, and the ticket that creates it could forget to add one. Recommended: add the block now and prove it with tests on made-up paths (R8 to R10, R12); MOB-12 then starts with the rule in place. Not decided. Owner: Huy Nguyen (product owner).
-2. The web's four features (notifications, storage, service worker, audio) do not map one to one: a phone has no service worker, and has files, secure storage and haptics. Recommended: name the device modules one by one (R8, R9); a module added later is added to the list by the ticket that first uses it through `platform`. Not decided. Owner: Huy Nguyen (product owner).
-3. `apps/web` may call browser features directly, because the app is where the platform build is chosen. Recommended: the same for `apps/mobile`: no device module rule for its screens, so the app can wire the native build of `platform`; screens are thin and their components live in `ui-native`. Not decided. Owner: Huy Nguyen (product owner).
-4. A list of names can miss a package that needs the phone's runtime under another name. Recommended: the name list of R5 (`react-native`, `react-native-*`, `@react-native/*`, `@react-native-*`, `expo`, `expo-*`, `@expo/*`), which covers the packages the Expo SDK installs; review catches the rest, as it does for file picking on the web. Not decided. Owner: Huy Nguyen (product owner).
-5. The native build of `platform` comes with MOB-11. Recommended: ban `@toki/platform/native` now in the portable packages, `ui-web` and `ui-native` (R6, R10), mirroring the web build; only `apps/mobile` may import it. Not decided. Owner: Huy Nguyen (product owner).
+1. `packages/ui-native` does not exist, so a block for it lints nothing yet, and the ticket that creates it could forget to add one. Decided: add the block now and prove it with tests on made-up paths (R8 to R10, R12); MOB-12 then starts with the rule in place. Decided by Huy Nguyen (product owner) on 2026-11-30, as recommended. Owner: Huy Nguyen (product owner).
+2. The web's four features (notifications, storage, service worker, audio) do not map one to one: a phone has no service worker, and has files, secure storage and haptics. Decided: name the device modules one by one (R8, R9); a module added later is added to the list by the ticket that first uses it through `platform`. Decided by Huy Nguyen (product owner) on 2026-11-30, as recommended. Owner: Huy Nguyen (product owner).
+3. `apps/web` may call browser features directly, because the app is where the platform build is chosen. Decided: the same for `apps/mobile`: no device module rule for its screens, so the app can wire the native build of `platform`; screens are thin and their components live in `ui-native`. Decided by Huy Nguyen (product owner) on 2026-11-30, as recommended. Owner: Huy Nguyen (product owner).
+4. A list of names can miss a package that needs the phone's runtime under another name. Decided: the name list of R5 (`react-native`, `react-native-*`, `@react-native/*`, `@react-native-*`, `expo`, `expo-*`, `@expo/*`), which covers the packages the Expo SDK installs; review catches the rest, as it does for file picking on the web. Decided by Huy Nguyen (product owner) on 2026-11-30, as recommended. Owner: Huy Nguyen (product owner).
+5. The native build of `platform` comes with MOB-11. Decided: ban `@toki/platform/native` now in the portable packages, `ui-web` and `ui-native` (R6, R10), mirroring the web build; only `apps/mobile` may import it. Decided by Huy Nguyen (product owner) on 2026-11-30, as recommended. Owner: Huy Nguyen (product owner).
