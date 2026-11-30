@@ -83,6 +83,29 @@ body {
   color: var(--danger);
 }
 
+.pv-fonts {
+  display: grid;
+  gap: 8px;
+}
+
+.pv-font {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  min-width: 0;
+}
+
+.pv-font-name {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.pv-font-sample {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .pv-icons {
   display: flex;
   flex-wrap: wrap;

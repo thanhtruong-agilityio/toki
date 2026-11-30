@@ -8,8 +8,19 @@ import { stubSignedIn } from "./support/session";
 // The component preview page (TOKI-016). "The page" is /preview.html on the
 // development server that `pnpm test:e2e` starts.
 
-// Deferred checks name what they wait for, once each (plan, decision 1).
-export const PENDING_TOKI_010 = "waits for TOKI-010 (fonts are not on main)";
+// The seven faces and the sample line of the self-hosted fonts spec (Table A,
+// Testing R13).
+const FACES = [
+  "Be Vietnam Pro 400",
+  "Be Vietnam Pro 500",
+  "Be Vietnam Pro 600",
+  "Be Vietnam Pro 700",
+  "Bricolage Grotesque 600",
+  "Bricolage Grotesque 700",
+  "JetBrains Mono 500",
+];
+const SAMPLE_LINE =
+  "Tiếng Việt: à ả ã á ạ ă ằ ẳ ẵ ắ ặ â ầ ẩ ẫ ấ ậ đ è ẻ ẽ é ẹ ê ề ể ễ ế ệ ì ỉ ĩ í ị ò ỏ õ ó ọ ô ồ ổ ỗ ố ộ ơ ờ ở ỡ ớ ợ ù ủ ũ ú ụ ư ừ ử ữ ứ ự ỳ ỷ ỹ ý ỵ ĐƯỜNG NGUYỄN HUỆ";
 
 const root = (page: import("@playwright/test").Page) => page.locator("html");
 
@@ -530,9 +541,7 @@ const TOKEN_NAMES = [
 ];
 
 test.describe("section order, icons, tokens (R5, R9, R11)", () => {
-  test("R5: the sections come in order (fonts are not drawn yet)", async ({
-    page,
-  }) => {
+  test("R5: the sections come in order", async ({ page }) => {
     await page.goto("/preview.html");
     const order = await page
       .locator("section[data-section]")
@@ -543,8 +552,8 @@ test.describe("section order, icons, tokens (R5, R9, R11)", () => {
             node.getAttribute("data-section"),
         ),
       );
-    expect(order.slice(0, 2)).toEqual(["tokens", "icons"]);
-    expect(order.slice(2, 2 + COMPONENTS.length)).toEqual(COMPONENTS);
+    expect(order.slice(0, 3)).toEqual(["tokens", "fonts", "icons"]);
+    expect(order.slice(3, 3 + COMPONENTS.length)).toEqual(COMPONENTS);
     expect(order.at(-1)).toBe("live-toasts");
     for (const heading of await page
       .locator("section[data-section] > h2")
@@ -553,7 +562,32 @@ test.describe("section order, icons, tokens (R5, R9, R11)", () => {
     }
   });
 
-  test.fixme(`R5, R10: the fonts section comes between tokens and icons, with seven rows and seven loaded faces (${PENDING_TOKI_010})`, async () => {});
+  test("R5, R10: the fonts section has seven rows and seven loaded faces", async ({
+    page,
+  }) => {
+    await page.goto("/preview.html");
+    const rows = page.locator('section[data-section="fonts"] [data-font]');
+    await expect(rows).toHaveCount(7);
+    expect(
+      await rows.evaluateAll((nodes) =>
+        nodes.map((node) => node.getAttribute("data-font")),
+      ),
+    ).toEqual(FACES);
+    for (const row of await rows.all()) {
+      await expect(row.locator(".pv-font-sample")).toHaveText(SAMPLE_LINE);
+    }
+    const faces = await page.evaluate(async () => {
+      await document.fonts.ready;
+      const all = [...document.fonts];
+      await Promise.all(all.map((face) => face.load()));
+      return all.map((face) => ({
+        name: `${face.family.replaceAll('"', "")} ${face.weight}`,
+        status: face.status,
+      }));
+    });
+    expect(faces.map((face) => face.name).sort()).toEqual([...FACES].sort());
+    expect(faces.map((face) => face.status)).toEqual(Array(7).fill("loaded"));
+  });
 
   test("R9: 43 icon cells, each captioned with its name, and a row of four sizes", async ({
     page,
@@ -714,6 +748,28 @@ test.describe("console and requests (R20)", () => {
       expect(foreign).toEqual([]);
     });
   }
+
+  test("seven .woff2 responses come from the page's own address", async ({
+    page,
+    baseURL,
+  }) => {
+    const fonts: string[] = [];
+    page.on("response", (response) => {
+      if (new URL(response.url()).pathname.endsWith(".woff2")) {
+        fonts.push(response.url());
+      }
+    });
+    await page.goto("/preview.html");
+    await page.evaluate(async () => {
+      await Promise.all([...document.fonts].map((face) => face.load()));
+    });
+    await page.waitForLoadState("networkidle");
+    expect(fonts).toHaveLength(7);
+    expect(new Set(fonts).size).toBe(7);
+    for (const url of fonts) {
+      expect(url.startsWith(`${baseURL}/`), url).toBe(true);
+    }
+  });
 });
 
 // Table C (R14): what the browser must draw, in each look, with teal and no
@@ -1026,9 +1082,8 @@ test.describe("layouts (R16)", () => {
   });
 });
 
-// Table D (R17): the prototype lines each section is compared with. Rows for
-// sections that are not on the page yet (fonts) are not checked until the
-// section exists; PersonChip is TOKI-034's.
+// Table D (R17): the prototype lines each section is compared with. PersonChip
+// is TOKI-034's.
 const TABLE_D: Record<string, string> = {
   Button: "82-93, 309, 714",
   IconButton: "94-97",
@@ -1098,14 +1153,12 @@ test.describe("prototype references (R17)", () => {
     for (const name of nones) expect(TABLE_D[name ?? ""]).toBe("none");
   });
 
-  test.fixme(`the fonts section shows its line (${PENDING_TOKI_010})`, async () => {});
-});
-
-// Placeholders for the checks that cannot run yet, so that each one is listed
-// in the report and none is forgotten (plan, decision 1).
-test.describe("deferred checks", () => {
-  test.fixme(`R20: seven .woff2 responses come from the page's own address (${PENDING_TOKI_010})`, async () => {});
-  test.fixme(`R24: the screenshots of the six views match the committed images (${PENDING_TOKI_010}: images made with the wrong fonts would be redone)`, async () => {});
+  test("the fonts section shows its line", async ({ page }) => {
+    await page.goto("/preview.html");
+    await expect(
+      page.locator('section[data-section="fonts"] [data-prototype-ref]'),
+    ).toHaveAttribute("data-prototype-ref", TABLE_D.fonts!);
+  });
 });
 
 // R13: Menu, Modal and Sheet open from the first button of their first figure,
