@@ -138,8 +138,12 @@ B answer: two files: ticket.md (# Ticket rules, loaded at session start), web.md
 16 paths and 3 scripts found; NOTFOUND apps/mobile/ios, NOTFOUND apps/mobile/android. `.gitignore` of c600f44 lines 12 and 13 ignore both folders (see T6).
 
 ## T14, second run
-second run of T14, on 2026-12-01 after the R14 text was restated (PR #526, merge 3f1df12); the rule file is unchanged since c600f44
-(no output: the rule file is the same at 3f1df12 and c600f44)
+On 2026-12-01, after #526 merged (3f1df12). V=c600f44, the Version; R=.claude/rules/mobile.md.
+$ git diff --stat c600f44 3f1df12 -- .claude/rules/mobile.md
+(no output: the rule file is the same at 3f1df12 and at c600f44)
+$ for each backticked path of the rule file that starts with apps/, docs/, packages/, .github, .gitignore, CLAUDE.md or eslint.config:
+    git cat-file -e $V:<path>        ok when found
+    git show $V:.gitignore | grep -qx <path>    for apps/mobile/ios and apps/mobile/android only
 ok .gitignore
 ok CLAUDE.md
 ok apps/mobile
@@ -154,7 +158,12 @@ ok docs/plans/TOKI-146.md
 ok docs/specs/2026-11-27-mobile-app-skeleton-design.md
 ok eslint.config.js
 ok packages/
+$ git show $V:apps/mobile/package.json | grep '"start"\|"ios"\|"android"'     for each script
 ok script start
 ok script ios
 ok script android
-not found (outside the exception): 0
+$ the same loop, counting paths not found outside the two exceptions
+0
+$ git show $V:.gitignore | grep -n 'apps/mobile/ios\|apps/mobile/android'
+12:apps/mobile/ios
+13:apps/mobile/android
