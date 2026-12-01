@@ -485,4 +485,12 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    // TOKI-156, R11: the development-only route of the server check reaches its
+    // screen with `if (__DEV__) require(...)`, so a release bundle holds none
+    // of it. Metro needs the static require; an import() would load the screen
+    // late. The one route file is listed; a new development route adds its path.
+    files: ["apps/mobile/src/app/dev/server-check.tsx"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
 );

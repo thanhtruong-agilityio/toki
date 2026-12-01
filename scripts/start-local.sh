@@ -7,6 +7,13 @@
 # harm the data of another builder who uses the same Docker. It stays in the
 # foreground; Ctrl+C stops the server and the web app and leaves the services
 # up (`pnpm dev:down` stops them).
+#
+#   pnpm start:local          the server listens on the SERVER_HOST of .env
+#   pnpm start:local --lan    also reachable from the Android emulator and from
+#                             a phone on the same Wi-Fi (TOKI-156): the server
+#                             listens on every interface for this run only
+#
+# Exit codes: 0 done, 1 refused or failed, 2 a wrong call.
 
 set -u
 # No shell tracing: a trace would print the values this script handles.
@@ -17,6 +24,20 @@ set +x
 
 WEB_PORT=5173
 WAIT_SECONDS=90
+
+# The options (R1, R6). An unknown option stops the command before anything
+# else, so nothing is checked and nothing is started.
+lan=0
+for option in "$@"; do
+  case "$option" in
+    --lan) lan=1 ;;
+    *)
+      fail "Usage: pnpm start:local [--lan]"
+      fail "  --lan  make the server reachable from the Android emulator and from a phone on the same Wi-Fi"
+      exit 2
+      ;;
+  esac
+done
 
 is_port() {
   case "$1" in '' | *[!0-9]*) return 1 ;; esac
@@ -102,6 +123,9 @@ if own_pid="$(own_run_pid)" && [ "$own_pid" != "$$" ]; then
   if [ "$all_own" -eq 1 ]; then
     say "Toki is already running from this worktree (process $own_pid)."
     print_addresses
+    if [ "$lan" -eq 1 ]; then
+      say "This run was started earlier. If it was not started with --lan, stop it with Ctrl+C in its terminal and start it again with pnpm start:local --lan."
+    fi
     exit 0
   fi
   if [ "$foreign" -eq 0 ]; then
@@ -119,6 +143,22 @@ if ! env_file_is_simple "$ENV_FILE"; then
   exit 1
 fi
 node_env_refusal "$ENV_FILE" || exit 1
+
+# 3b. With --lan, the address a phone reaches this computer at (R3, R4).
+lan_host=""
+lan_source=""
+if [ "$lan" -eq 1 ]; then
+  if ! lan_found="$(lan_address)"; then
+    if [ -n "${TOKI_LAN_HOST:-}" ]; then
+      fail "TOKI_LAN_HOST is not an IPv4 address of this network (for example 192.168.1.20); set it to the address of this computer on the Wi-Fi and run pnpm start:local --lan again. Nothing was started."
+    else
+      fail "No LAN address was found for this computer; set TOKI_LAN_HOST to its address on the Wi-Fi (for example TOKI_LAN_HOST=192.168.1.20 pnpm start:local --lan). Nothing was started."
+    fi
+    exit 1
+  fi
+  lan_host="${lan_found%% *}"
+  lan_source="${lan_found#* }"
+fi
 
 # 4. The ports must be free, or held by this worktree's own run.
 for port in "$(server_port)" "$WEB_PORT"; do
@@ -177,7 +217,13 @@ if ! pnpm --filter @toki/server db:migrate; then
   exit 1
 fi
 
-pnpm dev &
+# With --lan the server listens on every interface, through the environment of
+# this one process: .env is not changed (R1).
+if [ "$lan" -eq 1 ]; then
+  SERVER_HOST=0.0.0.0 pnpm dev &
+else
+  pnpm dev &
+fi
 dev_pid=$!
 
 # 6. Wait until the web app answers, then say where to go. Vite listens on one
@@ -199,5 +245,10 @@ done
 
 say "Toki is running."
 print_addresses
+if [ "$lan" -eq 1 ]; then
+  say "  Server for a phone on the same Wi-Fi: http://$lan_host:$(server_port) (address from $lan_source; set TOKI_LAN_HOST to use another one)"
+  say "  Server for the Android emulator:      http://10.0.2.2:$(server_port)"
+  say "Every device on this network can reach the server until you press Ctrl+C."
+fi
 say "Press Ctrl+C to stop the server and the web app. The services keep running; stop them with pnpm dev:down."
 wait "$dev_pid"

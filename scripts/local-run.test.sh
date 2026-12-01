@@ -103,6 +103,7 @@ case "$1" in
   --filter) echo "pnpm migrate" >> "$FAKE_DIR/calls.log"; exit "${FAKE_MIGRATE_EXIT:-0}" ;;
   dev)
     echo "pnpm dev" >> "$FAKE_DIR/calls.log"
+    echo "SERVER_HOST=${SERVER_HOST:-unset}" > "$FAKE_DIR/dev.env"
     : > "$FAKE_DIR/dev.started"
     sh -c 'sleep 300; :' &
     child=$!
@@ -146,6 +147,29 @@ if [ -f "$FAKE_DIR/race.pid" ]; then
 fi
 [ -f "$FAKE_DIR/ports/$port" ] && cat "$FAKE_DIR/ports/$port"
 exit 0
+FAKE
+# TOKI-156: the two tools that tell the computer's own address. A fake that
+# has nothing to say prints nothing and fails, as the real tool does for an
+# interface that is down. FAKE_HOSTNAME_I separates addresses with commas.
+cat > "$T/fakes/ipconfig" <<'FAKE'
+#!/bin/sh
+echo "ipconfig $*" >> "$FAKE_DIR/calls.log"
+[ "$1" = getifaddr ] || exit 1
+case "$2" in
+  en0) value="${FAKE_IPCONFIG_EN0:-}" ;;
+  en1) value="${FAKE_IPCONFIG_EN1:-}" ;;
+  *) value="" ;;
+esac
+[ -n "$value" ] || exit 1
+echo "$value"
+FAKE
+
+cat > "$T/fakes/hostname" <<'FAKE'
+#!/bin/sh
+echo "hostname $*" >> "$FAKE_DIR/calls.log"
+[ "$1" = "-I" ] || exit 1
+[ -n "${FAKE_HOSTNAME_I:-}" ] || exit 1
+echo "$FAKE_HOSTNAME_I" | tr ',' ' '
 FAKE
 chmod +x "$T"/fakes/*
 
@@ -198,9 +222,10 @@ run() {
 
 start_bg() {
   local extra="$1" script="$2"
+  shift 2
   # shellcheck disable=SC2086
   ( cd "$C" && exec env -u NODE_ENV $extra PATH="$C/bin:${CASE_BASE:-$BASEPATH}" HOME="$C/home" XDG_STATE_HOME="$C/state" \
-      TMPDIR="$C/tmp" FAKE_RUNFILE="$(case_run_file)" FAKE_DIR="$C" bash "scripts/$script" ) < /dev/null > "$C/out" 2>&1 &
+      TMPDIR="$C/tmp" FAKE_RUNFILE="$(case_run_file)" FAKE_DIR="$C" bash "scripts/$script" "$@" ) < /dev/null > "$C/out" 2>&1 &
   bgpid=$!
 }
 
@@ -767,6 +792,119 @@ write_env
 grep -v '^NODE_ENV=' "$C/.env" > "$C/.env.tmp" && mv "$C/.env.tmp" "$C/.env"
 run "FAKE_DEVUP_EXIT=1" start-local.sh
 expect_call "R17 unset in both goes on" "pnpm dev:up"
+
+# ------------------------------------------- start:local --lan (TOKI-156) ---
+# The numbers are the requirements of docs/specs/2026-11-30-mobile-local-server-design.md.
+
+# R1: --lan starts the server with SERVER_HOST=0.0.0.0 in its own environment
+# and leaves .env as it was; R5: the three lines.
+new_case
+write_env
+cp "$C/.env" "$C/.env.before"
+start_bg "TOKI_LAN_HOST=192.168.1.20" start-local.sh --lan
+if wait_text "$C/out" "Every device on this network" 15; then pass; else flunk "156 R1 --lan: the run did not finish starting"; fi
+expect_equal "156 R1 the server gets SERVER_HOST=0.0.0.0" "SERVER_HOST=0.0.0.0" "$(cat "$C/dev.env" 2>/dev/null)"
+expect_same_file "156 R1 .env is unchanged" "$C/.env" "$C/.env.before"
+expect_out "156 R1 still prints the web address" "http://localhost:5173"
+expect_out "156 R5 the address for a phone" "http://192.168.1.20:3000"
+expect_out "156 R5 where the address came from" "TOKI_LAN_HOST"
+expect_out "156 R5 the address for the emulator" "http://10.0.2.2:3000"
+expect_out "156 R5 the warning" "Every device on this network can reach the server until you press Ctrl+C"
+stop_bg
+
+# R2: with no option nothing changes: the server keeps the host of .env and no
+# line of R5 is printed.
+new_case
+write_env
+start_bg "" start-local.sh
+if wait_text "$C/out" "Toki is running." 15; then pass; else flunk "156 R2 no option: the run did not finish starting"; fi
+sleep 1
+expect_equal "156 R2 the server gets no SERVER_HOST" "SERVER_HOST=unset" "$(cat "$C/dev.env" 2>/dev/null)"
+expect_no_out "156 R2 no emulator address" "10.0.2.2"
+expect_no_out "156 R2 no warning" "Every device on this network"
+stop_bg
+
+# R3: one case per source.
+lan_case() { # label extra-env expected-address expected-source
+  new_case
+  write_env
+  start_bg "$2" start-local.sh --lan
+  if wait_text "$C/out" "Every device on this network" 15; then pass; else flunk "156 R3 $1: the run did not finish starting"; fi
+  expect_out "156 R3 $1 address" "http://$3:3000"
+  expect_out "156 R3 $1 source" "from $4"
+  stop_bg
+}
+lan_case "TOKI_LAN_HOST" "TOKI_LAN_HOST=10.0.0.7 FAKE_IPCONFIG_EN0=192.168.1.21" 10.0.0.7 TOKI_LAN_HOST
+lan_case "en0" "FAKE_IPCONFIG_EN0=192.168.1.21 FAKE_IPCONFIG_EN1=192.168.1.22" 192.168.1.21 en0
+lan_case "en1" "FAKE_IPCONFIG_EN1=192.168.1.22" 192.168.1.22 en1
+lan_case "link-local en0 is skipped" "FAKE_IPCONFIG_EN0=169.254.3.4 FAKE_IPCONFIG_EN1=10.1.2.3" 10.1.2.3 en1
+lan_case "hostname -I" "FAKE_HOSTNAME_I=fe80::1,127.0.0.1,172.20.1.5,192.168.1.30" 172.20.1.5 "hostname -I"
+
+# R4: no address, or a TOKI_LAN_HOST that is not an IPv4 address of the
+# network: one sentence with the hint, nothing started, exit 1.
+new_case
+write_env
+run "" start-local.sh --lan
+expect_rc "156 R4 no address" 1
+expect_out "156 R4 no address names TOKI_LAN_HOST" "TOKI_LAN_HOST"
+expect_no_call "156 R4 no address starts nothing" "pnpm dev:up"
+expect_no_call "156 R4 no address starts no docker" "docker compose"
+for bad in not-an-ip 127.0.0.1 169.254.1.1 999.1.1.1 1.2.3 1.2.3.4.5 0.0.0.0; do
+  new_case
+  write_env
+  run "TOKI_LAN_HOST=$bad FAKE_IPCONFIG_EN0=192.168.1.21" start-local.sh --lan
+  expect_rc "156 R4 TOKI_LAN_HOST=$bad" 1
+  expect_out "156 R4 TOKI_LAN_HOST=$bad says what to set" "TOKI_LAN_HOST"
+  expect_no_call "156 R4 TOKI_LAN_HOST=$bad starts nothing" "pnpm dev:up"
+done
+
+# R5: the port in the printed addresses is the SERVER_PORT of .env.
+new_case
+write_env
+sed 's/^SERVER_PORT=.*/SERVER_PORT=4100/' "$C/.env" > "$C/.env.tmp" && mv "$C/.env.tmp" "$C/.env"
+start_bg "TOKI_LAN_HOST=192.168.1.20" start-local.sh --lan
+if wait_text "$C/out" "Every device on this network" 15; then pass; else flunk "156 R5 port: the run did not finish starting"; fi
+expect_out "156 R5 the phone address has the port of .env" "http://192.168.1.20:4100"
+expect_out "156 R5 the emulator address has the port of .env" "http://10.0.2.2:4100"
+stop_bg
+
+# R6: an unknown option prints the usage, starts nothing, exits 2.
+for option in --nope "--lan --nope" -lan; do
+  new_case
+  write_env
+  # shellcheck disable=SC2086
+  run "TOKI_LAN_HOST=192.168.1.20" start-local.sh $option
+  expect_rc "156 R6 $option" 2
+  expect_out "156 R6 $option prints the usage" "Usage: pnpm start:local [--lan]"
+  expect_no_call "156 R6 $option starts no docker" "docker"
+  expect_no_call "156 R6 $option starts nothing" "pnpm"
+done
+
+# R7: --lan keeps the guards of start:local.
+new_case
+write_env
+run "NODE_ENV=production TOKI_LAN_HOST=192.168.1.20" start-local.sh --lan
+expect_rc_nonzero "156 R7 production in the shell"
+expect_no_call "156 R7 production starts nothing" "pnpm dev:up"
+new_case
+write_env
+sed 's/^NODE_ENV=.*/NODE_ENV=production/' "$C/.env" > "$C/.env.tmp" && mv "$C/.env.tmp" "$C/.env"
+run "TOKI_LAN_HOST=192.168.1.20" start-local.sh --lan
+expect_rc_nonzero "156 R7 production in .env"
+expect_no_call "156 R7 production in .env starts nothing" "pnpm dev:up"
+new_case
+write_env
+run "SHELLOPTS=xtrace FAKE_DEVUP_EXIT=1 TOKI_LAN_HOST=192.168.1.20" start-local.sh --lan
+expect_no_out "156 R7 --lan under xtrace prints no value" "$MARK"
+expect_call "156 R7 --lan under xtrace still runs" "pnpm dev:up"
+new_case
+write_env
+stray; foreign="$stray_pid"
+echo "$foreign" > "$C/ports/3000"
+run "TOKI_LAN_HOST=192.168.1.20" start-local.sh --lan
+expect_rc_nonzero "156 R7 a foreign listener on the server port"
+expect_out "156 R7 a foreign listener names the port" "3000"
+expect_no_call "156 R7 a foreign listener starts nothing" "pnpm dev:up"
 
 # R16: no invented value anywhere a command wrote.
 leaks=0

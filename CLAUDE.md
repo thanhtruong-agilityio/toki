@@ -79,7 +79,7 @@ The root `pnpm` scripts, run from the repository root under Node 22 (`.nvmrc`) w
 | `pnpm build`, `pnpm size`, `pnpm i18n:check` | Build every package; check the bundle size; check the vi and en translations |
 | `pnpm dev` | Run the `dev` script of each package that has one |
 | `pnpm env:pull` | Write the root `.env` from the Doppler project `toki`, config `dev` (needs the Doppler CLI and a login) |
-| `pnpm start:local` | Start the services, apply the migrations, run the server and the web app, and print the address |
+| `pnpm start:local [--lan]` | Start the services, apply the migrations, run the server and the web app, and print the address. With `--lan` the server listens on every interface for that run, and the command also prints the address for a phone on the same Wi-Fi and `http://10.0.2.2:3000` for the Android emulator (`TOKI_LAN_HOST` replaces the found address); the phone app's check route is `/dev/server-check`. Exit 0 done, 1 refused or failed, 2 an unknown option |
 | `pnpm dev:up`, `pnpm dev:down` | Start or stop Postgres, MinIO and Mailpit (needs Docker and a root `.env`) |
 | `pnpm dev:reset`, `pnpm dev:reset:db`, `pnpm dev:reset:files`, `pnpm dev:reset:mail` | Wipe development data, all stores or one |
 | `pnpm db:generate`, `pnpm db:migrate` | Create a migration from the table definitions; apply every pending migration |

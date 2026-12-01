@@ -113,6 +113,8 @@ None of these boxes runs yet; `apps/web` and `apps/server` are empty projects.
 
    Open http://localhost:5173 and sign in with the email in `FIRST_ADMIN_EMAIL`; the 6-digit code arrives in Mailpit at http://localhost:8025. `Ctrl+C` stops the server and the web app and leaves the services running. If a port is already in use, the command names the port and the process and stops; it never stops another process.
 
+   To try the phone app against this server, run `pnpm start:local --lan` instead. The server then listens on every interface for that run only, so every device on the network can reach it until `Ctrl+C`, and the command prints two more addresses: `http://<LAN address>:3000` for a phone on the same Wi-Fi (the line says where the address came from; set `TOKI_LAN_HOST` to use another one) and `http://10.0.2.2:3000` for the Android emulator. In a second terminal start the development build with `pnpm --filter @toki/mobile android`, and open the route `/dev/server-check` (`adb shell am start -a android.intent.action.VIEW -d "toki://dev/server-check" dev.toki.mobile`): it shows the address it uses and `ok` when `/healthz` answers. The app takes the server's host from the address Metro served it from, so no address is typed; `EXPO_PUBLIC_TOKI_SERVER_URL` or `EXPO_PUBLIC_TOKI_SERVER_PORT` set before `pnpm --filter @toki/mobile start` replace it. The iOS simulator and an iPhone are verified later.
+
 8. Work with the services on their own, when you do not need the apps. This needs Docker and a `.env` in the repository root.
 
    ```bash

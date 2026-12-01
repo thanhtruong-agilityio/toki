@@ -34,6 +34,8 @@ Each statement is followed by its source. Rules of this project come first; rule
   - `pnpm --filter @toki/mobile ios` builds and launches the development build on an iOS simulator (needs a Mac with Xcode); it runs `expo prebuild` first when `apps/mobile/ios` is missing.
   - `pnpm --filter @toki/mobile android` builds and launches the development build on an Android emulator (needs the Android SDK: Android Studio, or its command-line tools); it runs `expo prebuild` first when `apps/mobile/android` is missing.
   Source: `apps/mobile/package.json` (the scripts); `CLAUDE.md`, Commands (what each needs, and the prebuild); `docs/plans/TOKI-146.md`, Task 4 (the Android command-line tools).
+- `pnpm start:local --lan` (from the repository root) makes the local server reachable from the Android emulator and from a phone on the same Wi-Fi: the server listens on every interface for that run only, and the command prints `http://<LAN address>:3000` (with where the address came from; `TOKI_LAN_HOST` replaces it) and `http://10.0.2.2:3000` for the emulator. The development build takes the server's host from the address Metro served it from (`devServerUrl()` in `apps/mobile/src/dev/server-address.ts`; `EXPO_PUBLIC_TOKI_SERVER_URL` or `EXPO_PUBLIC_TOKI_SERVER_PORT` replace it) and has no address in a release build. The development-only route `/dev/server-check` calls `/healthz` there and shows `ok` or the error. Metro and the build stay `pnpm --filter @toki/mobile android` in a second terminal.
+  Source: `docs/specs/2026-11-30-mobile-local-server-design.md`, R1, R3, R5, R8 to R11 and concern 1; `scripts/start-local.sh`.
 
 ## External standard
 
