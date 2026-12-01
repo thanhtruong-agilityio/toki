@@ -1,14 +1,5 @@
 {
   "extends": ["expo/tsconfig.base", "../../tsconfig.base.json"],
-  "compilerOptions": {
-    "types": ["node"]
-  },
-  "include": [
-    "src",
-    "scripts",
-    "app.config.ts",
-    "expo-env.d.ts",
-    ".expo/types/**/*.ts"
-  ],
-  "exclude": ["ios", "android", "node_modules"]
+  "include": ["src", "app.config.ts", "expo-env.d.ts", ".expo/types/**/*.ts"],
+  "exclude": ["ios", "android", "node_modules", "scripts"]
 }

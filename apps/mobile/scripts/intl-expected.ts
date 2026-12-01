@@ -13,10 +13,15 @@ import { fileURLToPath } from "node:url";
 import { runAllCases, sameResult, type CaseResult } from "../src/dev/run-cases";
 import { INTL_CASES } from "../src/dev/intl-cases";
 
-const EXPECTED_FILE = path.resolve(
-  path.dirname(fileURLToPath(import.meta.url)),
-  "../src/dev/intl-expected.json",
-);
+// The file the script writes, and `--check` reads. TOKI_INTL_EXPECTED_FILE
+// points the script at another file; the test of this script uses it to check
+// a file that has been changed by hand.
+const EXPECTED_FILE = process.env["TOKI_INTL_EXPECTED_FILE"]
+  ? path.resolve(process.env["TOKI_INTL_EXPECTED_FILE"])
+  : path.resolve(
+      path.dirname(fileURLToPath(import.meta.url)),
+      "../src/dev/intl-expected.json",
+    );
 const MARKER = "toki-intl-expected-file";
 const ZONES = ["UTC", "Pacific/Auckland"];
 

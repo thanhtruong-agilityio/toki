@@ -19,6 +19,7 @@
 - The route needs a static `require` (R12). `@typescript-eslint/no-require-imports` is turned off for that one file in `eslint.config.js`; the check that a release bundle holds none of the screen is the marker search of R12.
 - `apps/mobile/tsconfig.json` gains `"types": ["node"]` and includes `scripts`, so the script is type-checked; `@types/node` and `tsx` are pinned in `devDependencies` at the versions the other workspaces use.
 - The expected file keeps the case ids as top-level keys beside `marker` and `node`.
+- A review asked for a test of the script and for Node types in `scripts/` only: `scripts/intl-expected.test.mjs` (a `node:test` file, run by the root `pnpm test`, which also runs `--check`; `TOKI_INTL_EXPECTED_FILE` points the script at a changed copy), `scripts/tsconfig.json` with the Node types (the app's own `tsconfig.json` has none, and its `typecheck` runs both), and `apps/mobile/vitest.config.ts`, which limits Vitest to `tests/`.
 
 ## AC to step to check
 
