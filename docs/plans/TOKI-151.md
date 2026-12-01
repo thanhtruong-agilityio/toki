@@ -48,7 +48,7 @@
 - [x] The two exports and the marker search.
 
 ### Task 5: the Android run and the record (R13 to R17)
-- [ ] Run the route on the emulator; write `docs/mobile-intl-check.md`; add a polyfill only if a case fails.
+- [x] Run the route on the emulator; write `docs/mobile-intl-check.md`; add a polyfill only if a case fails.
 
 ### Task 6: checks (R18, R19)
-- [ ] `git diff --stat main`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check`.
+- [x] `git diff --stat main`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check`.
