@@ -33,7 +33,7 @@ The engineers who build the phone app open Claude sessions in the repository. A 
 - R11. "This project" states that the app id `dev.toki.mobile` is a placeholder until store publishing is set up; source: the same spec, R5 and concern 1.
 - R12. "This project" lists the commands of the app, each with what it does: `pnpm --filter @toki/mobile start`, `pnpm --filter @toki/mobile ios` and `pnpm --filter @toki/mobile android`. Their source is `apps/mobile/package.json`. No other command is listed.
 - R13. "External standard" states at most eight rules, each with its link, taken from the official pages on development builds, Continuous Native Generation, `npx expo install`, Expo Router file-based routes, and the React Native performance overview.
-- R14. Every rule, command and path named in the rule file exists on `main` when the ticket is built: `grep` for each path and script name in the rule file finds it in the tree.
+- R14. Every rule, command and path named in the rule file exists on `main` when the ticket is built: `grep` for each path and script name in the rule file finds it in the tree. The one exception is the two generated native folders of R6, `apps/mobile/ios` and `apps/mobile/android`: git ignores them, so they are not in the tree; the check for them is that the root `.gitignore` names both.
 - R15. In "Claude configuration" of `CLAUDE.md`, the sentence that lists the area rule files names `mobile` as well, with what it covers: "`mobile` (the phone app)". No other line of `CLAUDE.md` changes, and nothing is removed from it.
 - R16. `.claude/settings.json`, `.claude/hooks/` and `.claude/commands/` do not change.
 - R17. `pnpm format:check` exits 0 after the change.
@@ -56,7 +56,7 @@ CLAUDE.md        one sentence of "Claude configuration" names `mobile`
 ## Testing
 - R1 to R13 are checked by reading the rule file against this spec.
 - R8 is checked with `ls apps/mobile/metro.config.*` on `main`: the file listed is the one the rule file names, with the format R8 states.
-- R4 and R14 are checked with `grep`: each `Source:` path of "This project" and each path or script name in the rule file is found in the tree on `main`; each link of "External standard" opens.
+- R4 and R14 are checked with `grep`: each `Source:` path of "This project" and each path or script name in the rule file is found in the tree on `main` (the two generated folders of R14 are checked in the root `.gitignore` instead); each link of "External standard" opens.
 - R15 and R16 are checked with `git diff --stat main`: only `.claude/rules/mobile.md` and `CLAUDE.md` change, and the diff of `CLAUDE.md` is one sentence.
 - R17 is checked with `pnpm format:check`.
 - R18 is checked by hand: open a Claude session in the repository, read a file under `apps/mobile`, and see the rule file listed among the loaded rules; then do the same with a file under `apps/web`.
