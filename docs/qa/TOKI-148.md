@@ -2,7 +2,7 @@
 Ticket: TOKI-148
 Spec: docs/specs/2026-11-27-mobile-claude-setup-design.md
 Version: c600f44
-Environment: rows T1 to T17 read the files of the Version with `git show` in a clone of the repository (Linux, Node 22, pnpm 12.21.0); T18 on the engineer's Mac mini, two fresh `claude -p` sessions (Claude Code 2.1.308) in a worktree at the Version
+Environment: rows T1 to T17 read the files of the Version with `git show` in a clone of the repository (Linux, Node 22, pnpm 12.21.0); the second run of T14 read the same tree at c600f44 (the rule file, `.gitignore` and `apps/mobile/package.json`) and used 3f1df12, the merge of #526, only to show that the rule file is unchanged and that R14 is restated; T18 on the engineer's Mac mini, two fresh `claude -p` sessions (Claude Code 2.1.308) in a worktree at the Version
 
 Role: Dev is Huy Nguyen with Claude. QA is Huy Nguyen. Claude drafted the rows; the QA approved all 18 in chat on 2026-12-01 before any row was run. Claude ran every row for the QA, T18 through the Mac.
 
@@ -34,6 +34,6 @@ The output of each row is in `docs/qa/TOKI-148.evidence.txt`, under the heading 
 - None: every requirement R1 to R18 of the spec has a row.
 
 ## Result notes
-- T14: first run Fail on 2026-12-01, kept in the evidence file. The rule file names two paths that are not in the tree of the Version, `apps/mobile/ios` and `apps/mobile/android`: spec R6 requires it to name them, and git ignores them (skeleton spec R13), so they exist only after `expo prebuild`. The QA recorded the row as Fail; the fix was PR #526, which restates R14 so that these two folders are its one stated exception, checked through the root `.gitignore`. The rule file did not change. T14 was run again on 2026-12-01 at the merge of #526 (3f1df12) against the rule file of the Version: 0 paths not found outside the exception, both folders named in `.gitignore`. Second run Pass.
+- T14: first run Fail on 2026-12-01, kept in the evidence file. The rule file names two paths that are not in the tree of the Version, `apps/mobile/ios` and `apps/mobile/android`: spec R6 requires it to name them, and git ignores them (skeleton spec R13), so they exist only after `expo prebuild`. The QA recorded the row as Fail; the fix was PR #526, which restates R14 so that these two folders are its one stated exception, checked through the root `.gitignore`. The rule file did not change. T14 was run again on 2026-12-01 after #526 merged (3f1df12). Every path was read at the Version, c600f44, and 3f1df12 shows that the rule file did not change since: 0 paths not found outside the exception, both folders named in `.gitignore`. Second run Pass.
 - T12: the rule file also names `pnpm dev` (in the statement that the root `pnpm dev` does not start Metro). That is a statement about a command, not a listed command; the commands listed with a description are exactly the three of R12.
 - T3: the counts are 10 bullets and 10 `Source:` lines in This project, 6 and 6 in External standard.
