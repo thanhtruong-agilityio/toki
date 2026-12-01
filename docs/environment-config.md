@@ -2,6 +2,8 @@
 
 The complete list of the configuration values Toki needs in phase 1, the values that must come from outside, and the rules for keeping secrets. The matching file with the development values is [`.env.example`](../.env.example) at the repository root. Spec: [`docs/specs/2026-11-12-environment-config-design.md`](specs/2026-11-12-environment-config-design.md) (TOKI-096).
 
+The values of the phone app (store identifiers, developer accounts, signing and push credentials) are in [`docs/mobile-config.md`](mobile-config.md).
+
 Two environments are covered: development and production. The test database connection (`TEST_DATABASE_URL`) is listed because tests read it; its value in CI is written in the CI workflow, not here.
 
 ## Adding a variable
