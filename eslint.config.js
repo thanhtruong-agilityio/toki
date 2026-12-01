@@ -27,9 +27,12 @@ const testFiles = `**/*.test.${sourceFiles.slice(2)}`;
 // The four packages of rule 1.
 const portableSrc = "packages/{client-core,shared,i18n,tokens}/src";
 // The interface files of platform (TOKI-018) are covered by rule 1 too; its
-// web implementation, src/web, is where the browser APIs are allowed to live.
+// web implementation, src/web, is where the browser APIs are allowed to live;
+// its native implementation, src/native (MOB-11), is where react-native and
+// Expo are allowed to live, so neither folder is covered by rule 1.
 const platformSrc = "packages/platform/src";
 const platformWebSrc = `${platformSrc}/web/**`;
+const platformNativeSrc = `${platformSrc}/native/**`;
 
 // Rule 1. The only globals that client-core, shared, i18n and tokens may use
 // as a value: the ES2022 language built-ins plus this list. React Native has
@@ -100,6 +103,71 @@ const webPlatformSyntax = (message, source = webPlatformSource) => [
   },
 ];
 
+// The phone's runtime (TOKI-153, R5): react-native, react-native-*,
+// @react-native/*, @react-native-*, expo, expo-* and @expo/*, which covers the
+// packages the Expo SDK installs. A package that needs the phone's runtime is
+// not portable, so the four portable packages, the interface files of
+// platform, ui-web and apps/web never import one. A name that is not on this
+// list is left to review. One expression serves the import rule (regex) and
+// import("...") (syntax selector).
+const nativeRuntimeRegex =
+  "^(react-native(-[^/]*)?|@react-native(-[^/]*)?|expo(-[^/]*)?|@expo)(/|$)";
+const nativeRuntimeSource =
+  "/^(react-native(-[^\\/]*)?|@react-native(-[^\\/]*)?|expo(-[^\\/]*)?|@expo)(\\/|$)/";
+const nativeRuntimeMessage = (who) =>
+  `${who} boundary: this package never imports react-native or Expo, so the web can use it; the phone app and ui-native are where they belong.`;
+const nativeRuntimePatterns = (who) => [
+  { regex: nativeRuntimeRegex, message: nativeRuntimeMessage(who) },
+];
+const nativeRuntimeSyntax = (who) =>
+  webPlatformSyntax(nativeRuntimeMessage(who), nativeRuntimeSource);
+
+// The native implementation of platform (MOB-11): @toki/platform/native (with
+// every subpath) or a relative path into packages/platform/src/native. Only
+// apps/mobile imports it, as only apps/web imports the web build.
+const nativePlatformImports = [
+  "@toki/platform/native",
+  "**/platform/src/native",
+];
+const nativePlatformSource =
+  "/^@toki\\/platform\\/native(\\/|$)|(^|\\/)platform\\/src\\/native(\\/|$)/";
+const nativePlatformMessage = (who) =>
+  `${who} boundary: import @toki/platform, never its native implementation (@toki/platform/native); only apps/mobile chooses that build with setPlatform.`;
+const nativePlatformPatterns = (who) => [
+  { group: nativePlatformImports, message: nativePlatformMessage(who) },
+];
+const nativePlatformSyntax = (who) =>
+  webPlatformSyntax(nativePlatformMessage(who), nativePlatformSource);
+// Inside platform, ./native and ../native/... reach the native build without
+// naming the package folder, as ./web reaches the web build.
+const relativeNativeRegex = "^\\.{1,2}/(.*/)?native(/|$)";
+const relativeNativeSource = "/^\\.{1,2}\\/(.*\\/)?native(\\/|$)/";
+
+// The phone app may not import web code (R1 to R3): a file of apps/web by its
+// package name (@toki/web) or by a path that holds apps/web.
+const mobileWebImports = ["@toki/web", "**/apps/web"];
+const mobileWebSource = "/^@toki\\/web(\\/|$)|(^|\\/)apps\\/web(\\/|$)/";
+const mobileWebMessage =
+  "mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform).";
+
+// ui-native reaches device features only through platform (R8).
+const deviceModuleNames = [
+  "expo-notifications",
+  "@react-native-async-storage/async-storage",
+  "expo-secure-store",
+  "expo-file-system",
+  "expo-document-picker",
+  "expo-image-picker",
+  "expo-av",
+  "expo-audio",
+  "expo-haptics",
+];
+const deviceModulesSource = `/^(${deviceModuleNames
+  .map((name) => name.replaceAll("/", "\\/"))
+  .join("|")})(\\/|$)/`;
+const uiNativeMessage =
+  "ui-native boundary: reach device features through @toki/platform, never a device module or a build of platform directly.";
+
 // Rule 3. The platform APIs that ui-web may not use directly: these globals,
 // bare or as a property of window, globalThis or self, and these properties
 // of the global navigator and document.
@@ -144,6 +212,8 @@ function rule1Block({ files, ignores, extraPatterns = [], extraSyntax = [] }) {
               group: webPlatformImports,
               message: webPlatformMessage("client-core"),
             },
+            ...nativeRuntimePatterns("client-core"),
+            ...nativePlatformPatterns("client-core"),
             ...extraPatterns,
           ],
         },
@@ -151,6 +221,8 @@ function rule1Block({ files, ignores, extraPatterns = [], extraSyntax = [] }) {
       "no-restricted-syntax": [
         "error",
         ...webPlatformSyntax(webPlatformMessage("client-core")),
+        ...nativeRuntimeSyntax("client-core"),
+        ...nativePlatformSyntax("client-core"),
         ...extraSyntax,
         {
           // import("...") as a call or as a type is not an import declaration.
@@ -205,14 +277,24 @@ export default tseslint.config(
   }),
   rule1Block({
     files: [`${platformSrc}/**/${sourceFiles}`],
-    ignores: [testFiles, platformWebSrc],
+    ignores: [testFiles, platformWebSrc, platformNativeSrc],
     extraPatterns: [
       { regex: relativeWebRegex, message: webPlatformMessage("client-core") },
+      {
+        regex: relativeNativeRegex,
+        message: nativePlatformMessage("client-core"),
+      },
     ],
-    extraSyntax: webPlatformSyntax(
-      webPlatformMessage("client-core"),
-      relativeWebSource,
-    ),
+    extraSyntax: [
+      ...webPlatformSyntax(
+        webPlatformMessage("client-core"),
+        relativeWebSource,
+      ),
+      ...webPlatformSyntax(
+        nativePlatformMessage("client-core"),
+        relativeNativeSource,
+      ),
+    ],
   }),
   {
     // Rule 2: server modules call each other only through their public entry
@@ -265,17 +347,125 @@ export default tseslint.config(
               group: webPlatformImports,
               message: webPlatformMessage("ui-web"),
             },
+            ...nativeRuntimePatterns("ui-web"),
+            ...nativePlatformPatterns("ui-web"),
           ],
         },
       ],
       "no-restricted-syntax": [
         "error",
         ...webPlatformSyntax(webPlatformMessage("ui-web")),
+        ...nativeRuntimeSyntax("ui-web"),
+        ...nativePlatformSyntax("ui-web"),
         {
           selector: "JSXOpeningElement[name.name='audio']",
           message:
             "ui-web boundary: ui-web plays audio only through the platform package, not with an <audio> element.",
         },
+      ],
+    },
+  },
+  {
+    // Rule 3 for the web app (TOKI-153): apps/web never imports react-native,
+    // Expo or the native build of platform. It may import the web build.
+    files: [`apps/web/src/**/${sourceFiles}`],
+    ignores: [testFiles],
+    linterOptions: { noInlineConfig: true },
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            ...nativeRuntimePatterns("apps/web"),
+            ...nativePlatformPatterns("apps/web"),
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        ...nativeRuntimeSyntax("apps/web"),
+        ...nativePlatformSyntax("apps/web"),
+      ],
+    },
+  },
+  {
+    // The server (TOKI-153) never imports the native build of platform. Its
+    // only other block holds toki/module-entry, which bans no import.
+    files: [`apps/server/src/**/${sourceFiles}`],
+    ignores: [testFiles],
+    linterOptions: { noInlineConfig: true },
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        { patterns: nativePlatformPatterns("apps/server") },
+      ],
+      "no-restricted-syntax": ["error", ...nativePlatformSyntax("apps/server")],
+    },
+  },
+  {
+    // The phone app (TOKI-153, R1 to R4): apps/mobile never imports web code:
+    // react-dom, ui-web, a file of apps/web or the web build of platform.
+    // Lint reads the import text and resolves no path, so apps/mobile keeps no
+    // folder of its own named web (the relative form matches any `./x/web` or
+    // `../web`, also after a climb through another folder). Screens may call device modules
+    // directly: the app is where the native build of platform is chosen.
+    files: [`apps/mobile/**/${sourceFiles}`],
+    ignores: [testFiles, "apps/mobile/ios/**", "apps/mobile/android/**"],
+    linterOptions: { noInlineConfig: true },
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            { group: domImports, message: mobileWebMessage },
+            { group: mobileWebImports, message: mobileWebMessage },
+            { regex: relativeWebRegex, message: mobileWebMessage },
+            { group: webPlatformImports, message: mobileWebMessage },
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        ...webPlatformSyntax(mobileWebMessage, domImportSource),
+        ...webPlatformSyntax(mobileWebMessage, mobileWebSource),
+        ...webPlatformSyntax(mobileWebMessage, relativeWebSource),
+        ...webPlatformSyntax(mobileWebMessage, webPlatformSource),
+      ],
+    },
+  },
+  {
+    // ui-native (TOKI-153, R8 to R10; MOB-12 creates the package): device
+    // features (notifications, storage, files, sound, haptics) only through
+    // platform, and only the package @toki/platform, never a build of it. The
+    // block matches no file until the package exists; the tests prove it on
+    // made-up paths. A named import of Vibration is caught, and so is a namespace
+    // import of react-native (it could carry Vibration); a use through a
+    // default import (`RN.Vibration`) is left to review, as file picking is
+    // on the web.
+    files: [`packages/ui-native/src/**/${sourceFiles}`],
+    ignores: [testFiles],
+    linterOptions: { noInlineConfig: true },
+    rules: {
+      "@typescript-eslint/no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            { group: deviceModuleNames, message: uiNativeMessage },
+            {
+              group: ["react-native"],
+              importNames: ["Vibration"],
+              message: uiNativeMessage,
+            },
+            { group: webPlatformImports, message: uiNativeMessage },
+            { group: nativePlatformImports, message: uiNativeMessage },
+          ],
+        },
+      ],
+      "no-restricted-syntax": [
+        "error",
+        ...webPlatformSyntax(uiNativeMessage, deviceModulesSource),
+        ...webPlatformSyntax(uiNativeMessage, webPlatformSource),
+        ...webPlatformSyntax(uiNativeMessage, nativePlatformSource),
       ],
     },
   },
