@@ -1,4 +1,5 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
+import { classifyApiError } from "./classify";
 import { createApiClient } from "./client";
 import { ApiError } from "./errors";
 import { bootstrapBody, detailBody, id, summaryBody } from "./fixtures";
@@ -14,6 +15,46 @@ const rejects = (promise: Promise<unknown>) =>
     () => undefined,
     (e: unknown) => e as ApiError,
   );
+
+describe("the missed events (TOKI-039 R17)", () => {
+  const page = {
+    events: [
+      {
+        number: 8,
+        kind: "later.kind",
+        conversationId: null,
+        createdAt: "2026-11-30T01:02:03.004Z",
+        data: {},
+      },
+    ],
+    through: 8,
+    hasMore: false,
+  };
+
+  it("R17: sends GET /events with after, and limit when given", async () => {
+    const { api, fetch } = make(() => json(page));
+    const controller = new AbortController();
+    expect(await api.events.after(7)).toEqual(page);
+    await api.events.after(7, { limit: 500 }, controller.signal);
+    expect(fetch.calls.map((c) => [c.method, c.url])).toEqual([
+      ["GET", "/api/v1/events?after=7"],
+      ["GET", "/api/v1/events?after=7&limit=500"],
+    ]);
+  });
+
+  it("R17: ends a 410 as an ApiError that asks for a fresh copy", async () => {
+    const { api } = make(() =>
+      json({ error: { code: "events_expired", message: "Expired." } }, 410),
+    );
+    const error = await rejects(api.events.after(1));
+    expect(error).toMatchObject({
+      kind: "http",
+      status: 410,
+      code: "events_expired",
+    });
+    expect(classifyApiError(error)).toBe("fresh_copy");
+  });
+});
 
 describe("typed methods (R9)", () => {
   it("bootstrap: GET /bootstrap, returns the body, takes a signal", async () => {
@@ -209,6 +250,7 @@ describe("typed methods (R9)", () => {
         "saveSettings",
         (a) => a.conversations.saveSettings(id(1), { isMuted: true }),
       ],
+      ["events.after", (a) => a.events.after(1)],
     ];
     for (const [name, call] of calls) {
       const { api } = make(() => json({ wrong: true }));

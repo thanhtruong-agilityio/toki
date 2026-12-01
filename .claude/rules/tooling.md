@@ -45,3 +45,7 @@ Each statement is followed by its source. All of them are rules of this project.
   Source: `.claude/hooks/notify-on-finish.sh`.
 - `bash .claude/hooks/hooks.test.sh` tests the first three hooks: it feeds each one a tool call and checks the exit code. Run it whenever a hook changes.
   Source: `.claude/hooks/hooks.test.sh`.
+- `check-ship-gate.py` runs the cl-dev ship gate for branches named `<type>/<ticket>-<slug>`, which the plugin hook does not recognise. Before `gh pr create`, for a ticket with a state file, it refuses unless `dev-state gate-ship <KEY>` passes. It asks instead when the only failure is a verifier FAIL with a note under `verifier.accepted`, and when it cannot answer (`dev-state` not found, or a command whose head branch or folder it cannot read). Every branch that carries the key is gated, a follow-up branch included. `git push` is not gated. It needs `python3`, and it reads the command as text: a guard, not a proof.
+  Source: `.claude/hooks/check-ship-gate.py`.
+- `bash .claude/hooks/check-ship-gate.test.sh` tests `check-ship-gate.py` and its entry in `.claude/settings.json`; its last cases use the installed cl-dev plugin and are skipped without it. Run it whenever that hook or the cl-dev version changes.
+  Source: `.claude/hooks/check-ship-gate.test.sh`.

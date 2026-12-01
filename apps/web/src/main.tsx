@@ -24,6 +24,14 @@ setPlatform(createWebPlatform());
 // TOKI-078 calls the same function with the values saved to the account (TOKI-143 R7).
 applyAppearance({ look: "calm", scheme: "device" });
 
+// The websocket follows the session and the conversation store (TOKI-039 R20).
+// Its code is loaded beside the first load, which has a size limit (TOKI-007
+// R7), so it binds a moment later and reads the state of that moment. A load
+// that fails leaves the page with no connection until it is loaded again.
+void import("./realtime")
+  .then(({ bindRealtime }) => bindRealtime())
+  .catch((error: unknown) => console.error(error));
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <AppProviders>
