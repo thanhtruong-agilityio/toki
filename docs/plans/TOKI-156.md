@@ -43,10 +43,10 @@
 - [x] Release exports, the prebuild in a scratch copy, README, `CLAUDE.md`, the two rule files.
 
 ### Task 4: the Android emulator run (R13)
-- [ ] `pnpm start:local --lan`, `pnpm --filter @toki/mobile android`, the route shows `ok`.
+- [x] `pnpm start:local --lan`, `pnpm --filter @toki/mobile android`, the route shows `ok`.
 
 ### Task 5: the phone run and the record (R14)
-- [ ] The run on an Android phone, or the statement that none was at hand; `docs/mobile-local-server.md`.
+- [x] The record `docs/mobile-local-server.md`; the phone run is not done (none at hand, R14).
 
 ### Task 6: checks (R16)
 - [ ] The four root commands.
