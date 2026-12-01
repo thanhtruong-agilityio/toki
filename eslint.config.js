@@ -199,6 +199,13 @@ export default tseslint.config(
     languageOptions: { globals: globals.node },
   },
   prettier,
+  {
+    // TOKI-151, R12: the one file that reaches a development-only screen with
+    // `if (__DEV__) require(...)`, so a release bundle holds none of it. Metro
+    // needs the static require; an import() would load the screen late.
+    files: ["apps/mobile/src/app/dev/intl-check.tsx"],
+    rules: { "@typescript-eslint/no-require-imports": "off" },
+  },
   rule1Block({
     files: [`${portableSrc}/**/${sourceFiles}`],
     ignores: [testFiles],

@@ -7,7 +7,8 @@
     "start": "expo start",
     "ios": "expo run:ios",
     "android": "expo run:android",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "intl:expected": "tsx scripts/intl-expected.ts"
   },
   "dependencies": {
     "@toki/i18n": "workspace:*",
@@ -25,6 +26,8 @@
     "react-native-screens": "4.30.1"
   },
   "devDependencies": {
-    "@types/react": "19.3.3"
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.3",
+    "tsx": "4.23.15"
   }
 }
