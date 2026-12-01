@@ -27,7 +27,7 @@ The console line of the route (the same in the Metro log and in `logcat`, tag `R
 {"intlCheck":{"platform":"android","osVersion":36,"hermes":"260318099.0.5","cases":846,"failing":[],"recordOnly":{"toki-intl-case-0844-collatorCompare":{"value":-1},"toki-intl-case-0845-collatorCompare":{"value":1},"toki-intl-case-0846-collatorCompare":{"value":1}}}}
 ```
 
-Screenshot of the route: ![The Intl check route on the Android emulator](mobile-intl-check-android.png)
+Screenshot of the route: ![The Intl check route on the Android emulator](mobile-intl-check/android.png)
 
 The expected results were written under Node 22.23.5 (ICU 78.3, time zone data 2026e).
 
