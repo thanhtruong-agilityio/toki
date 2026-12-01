@@ -248,6 +248,9 @@ print_addresses
 if [ "$lan" -eq 1 ]; then
   say "  Server for a phone on the same Wi-Fi: http://$lan_host:$(server_port) (address from $lan_source; set TOKI_LAN_HOST to use another one)"
   say "  Server for the Android emulator:      http://10.0.2.2:$(server_port)"
+  if [ "$(server_port)" != "3000" ]; then
+    say "  The app looks for the server on port 3000 unless EXPO_PUBLIC_TOKI_SERVER_PORT=$(server_port) is set when Metro starts (pnpm --filter @toki/mobile start)."
+  fi
   say "Every device on this network can reach the server until you press Ctrl+C."
 fi
 say "Press Ctrl+C to stop the server and the web app. The services keep running; stop them with pnpm dev:down."

@@ -810,6 +810,7 @@ expect_out "156 R5 the address for a phone" "http://192.168.1.20:3000"
 expect_out "156 R5 where the address came from" "TOKI_LAN_HOST"
 expect_out "156 R5 the address for the emulator" "http://10.0.2.2:3000"
 expect_out "156 R5 the warning" "Every device on this network can reach the server until you press Ctrl+C"
+expect_no_out "156 R5 the default port prints no port hint" "EXPO_PUBLIC_TOKI_SERVER_PORT"
 stop_bg
 
 # R2: with no option nothing changes: the server keeps the host of .env and no
@@ -866,6 +867,7 @@ start_bg "TOKI_LAN_HOST=192.168.1.20" start-local.sh --lan
 if wait_text "$C/out" "Every device on this network" 15; then pass; else flunk "156 R5 port: the run did not finish starting"; fi
 expect_out "156 R5 the phone address has the port of .env" "http://192.168.1.20:4100"
 expect_out "156 R5 the emulator address has the port of .env" "http://10.0.2.2:4100"
+expect_out "156 R5 a port other than 3000 names EXPO_PUBLIC_TOKI_SERVER_PORT" "EXPO_PUBLIC_TOKI_SERVER_PORT=4100"
 stop_bg
 
 # R6: an unknown option prints the usage, starts nothing, exits 2.

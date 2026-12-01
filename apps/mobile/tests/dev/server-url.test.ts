@@ -58,6 +58,18 @@ describe("buildServerUrl", () => {
     expect(buildServerUrl(undefined, env, true)).toBe("http://10.1.1.1:4000");
   });
 
+  it("drops a trailing slash of EXPO_PUBLIC_TOKI_SERVER_URL (R9)", () => {
+    for (const url of ["http://10.1.1.1:4000/", "http://10.1.1.1:4000///"]) {
+      expect(
+        buildServerUrl(
+          "192.168.1.20:8081",
+          { EXPO_PUBLIC_TOKI_SERVER_URL: url },
+          true,
+        ),
+      ).toBe("http://10.1.1.1:4000");
+    }
+  });
+
   it("returns null in a release build, whatever the variables say (R10)", () => {
     expect(buildServerUrl("192.168.1.20:8081", {}, false)).toBeNull();
     expect(

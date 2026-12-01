@@ -29,7 +29,7 @@ function hostOf(hostUri: string): string | null {
  * address to give: in a release build (`dev` is false, R10), or when Metro gave
  * no host. `hostUri` is `Constants.expoConfig?.hostUri`, the address the
  * bundle was served from. EXPO_PUBLIC_TOKI_SERVER_URL, when set, is the whole
- * answer (R9).
+ * answer (R9), without a trailing slash, so `/healthz` is appended once.
  */
 export function buildServerUrl(
   hostUri: string | null | undefined,
@@ -38,7 +38,7 @@ export function buildServerUrl(
 ): string | null {
   if (!dev) return null;
   const whole = env.EXPO_PUBLIC_TOKI_SERVER_URL?.trim();
-  if (whole) return whole;
+  if (whole) return whole.replace(/\/+$/, "");
   const host = hostUri ? hostOf(hostUri.trim()) : null;
   if (host === null) return null;
   const port = env.EXPO_PUBLIC_TOKI_SERVER_PORT?.trim();
