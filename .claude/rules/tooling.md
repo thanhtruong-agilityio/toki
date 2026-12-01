@@ -28,7 +28,7 @@ Each statement is followed by its source. All of them are rules of this project.
 
 ## Lint rules
 
-- `pnpm test:lint-rules` tests the lint rules of `tools/lint-rules/`: the name on an icon-only button and the import ban on the web implementation of `platform`.
+- `pnpm test:lint-rules` tests the lint rules of `tools/lint-rules/`: the name on an icon-only button, the import ban on the web implementation of `platform`, and the mobile boundaries (`mobile-boundary.test.mjs`).
   Source: root `package.json`.
 - A boundary is changed in `eslint.config.js` and `tools/lint-rules/` only.
   Source: header comment of `eslint.config.js`.

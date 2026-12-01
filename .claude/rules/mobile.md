@@ -21,6 +21,8 @@ Each statement is followed by its source. Rules of this project come first; rule
   Source: mobile-app-skeleton spec, R9 and concern 5.
 - Typed routes are on (`experiments.typedRoutes` in `apps/mobile/app.config.ts`), so Expo keeps `apps/mobile/tsconfig.json` as committed. Expo's own `apps/mobile/.gitignore` is committed as Expo writes it.
   Source: `apps/mobile/app.config.ts`; `docs/plans/TOKI-146.md`, SDK in use.
+- `apps/mobile` imports no web code: not `react-dom`, `@toki/ui-web`, a file of `apps/web` or the web build of `platform`; lint reports it and matches the import text, so `apps/mobile` keeps no folder of its own named `web`.
+  Source: `docs/specs/2026-11-30-mobile-boundary-rules-design.md`, R1 to R4; `eslint.config.js`.
 - The root `pnpm dev` does not start Metro: `@toki/mobile` has a `start` script and no `dev` script.
   Source: mobile-app-skeleton spec, R20 and concern 4.
 - The app id `dev.toki.mobile` (iOS bundle identifier and Android package) is a placeholder until store publishing is set up.

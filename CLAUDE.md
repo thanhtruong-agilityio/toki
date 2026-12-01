@@ -127,11 +127,12 @@ The commands of one area, and what to know before running them, are in the rule 
 
 ## Boundary rules
 
-Three rules, enforced by lint (`pnpm lint`):
+Four rules, enforced by lint (`pnpm lint`):
 
 1. Server modules call each other only through public interfaces, never each other's tables. Lint bans importing another server module's file other than its public entry file.
 2. `client-core` touches no DOM or browser API, so React Native can reuse it.
 3. Components reach platform features only through `platform`. Lint bans direct use of the notification, storage, service worker and audio APIs in `ui-web`; file picking cannot be caught by lint and relies on review.
+4. The phone app keeps the same boundaries. `apps/mobile` imports no web code (`react-dom`, `ui-web`, `apps/web`, the web build of `platform`); `client-core`, `shared`, `i18n`, `tokens`, the interface files of `platform`, `ui-web` and `apps/web` import no `react-native` or Expo package; only `apps/mobile` imports the native build of `platform`; and `packages/ui-native` reaches device features (notifications, storage, files, sound, haptics) only through `platform`.
 
 The rules live only in `eslint.config.js` and `tools/lint-rules/`. Change a boundary there, nowhere else.
 
