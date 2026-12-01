@@ -112,13 +112,20 @@ ok script android
 lines changed: 1	1	CLAUDE.md
 
 ## T16
-diff stat: []
-files changed by the merge:
-.claude/rules/mobile.md
-CLAUDE.md
-docs/plans/TOKI-148.md
+git diff --stat c626928 c600f44 -- .claude/settings.json .claude/hooks .claude/commands
+(no output: nothing changed; exit 0)
+git diff --stat c626928 c600f44   (the whole merge, to show what did change)
+ .claude/rules/mobile.md | 49 ++++++++++++++++++++++++++++++++++++++++++++++++
+ CLAUDE.md               |  2 +-
+ docs/plans/TOKI-148.md  | 50 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 100 insertions(+), 1 deletion(-)
 
-T17 format:check exit 0
+## T17
+Clone checked out at c600f44, pnpm install --frozen-lockfile, then pnpm format:check (last lines of its output):
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+exit: 0
 
 ## T18
 Mac mini, worktree at c600f44; claude --version: 2.1.308 (Claude Code). Two fresh processes from the worktree, Read tool only:
