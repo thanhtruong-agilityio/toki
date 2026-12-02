@@ -320,10 +320,29 @@ $ pnpm format:check
 Checking formatting...
 All matched files use Prettier code style!
 exit 0
-$ corepack pnpm typecheck   (Mac, worktree at 727c468, after pnpm install --frozen-lockfile)
-every package ends "typecheck: Done"; apps/mobile runs `tsc --noEmit && tsc --noEmit -p scripts`
-exit 0   (the exit code the Mac session reported; the full output was not kept)
-(On the Linux sandbox of the run above, apps/server alone fails, because the sandbox install lacks the type augmentation of @fastify/websocket; the Mac install does not.)
+$ corepack pnpm typecheck > /tmp/qa-tc-727c468.txt 2>&1; echo exit $?     (Mac, worktree at 727c468, after pnpm install --frozen-lockfile; the whole output, 20 lines)
+$ pnpm -r run typecheck && tsc --noEmit
+Scope: 9 of 10 workspace projects
+packages/i18n typecheck$ tsc --noEmit
+packages/shared typecheck$ tsc --noEmit
+packages/tokens typecheck$ tsc --noEmit
+packages/platform typecheck$ tsc --noEmit
+packages/tokens typecheck: Done
+packages/i18n typecheck: Done
+packages/platform typecheck: Done
+packages/shared typecheck: Done
+apps/mobile typecheck$ tsc --noEmit && tsc --noEmit -p scripts
+packages/ui-web typecheck$ tsc --noEmit
+packages/client-core typecheck$ tsc --noEmit
+apps/mobile typecheck: Done
+packages/client-core typecheck: Done
+apps/server typecheck$ tsc --noEmit
+packages/ui-web typecheck: Done
+apps/web typecheck$ tsc --noEmit
+apps/web typecheck: Done
+apps/server typecheck: Done
+exit 0
+(On the Linux sandbox only, apps/server fails with wsHandler and implicit-any errors, because that install lacks the type augmentation of @fastify/websocket; this ticket changes no file of apps/server. The Linux run is not the result of the row.)
 --- CI jobs on 727c468 (merge commit of #535), by gh api commits/<sha>/check-runs:
   ui parity: success
   tests: success
