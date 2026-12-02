@@ -1,0 +1,248 @@
+# Evidence for docs/qa/TOKI-151.md
+
+Version: 1a1df8a (the merge commit of PR #534). Base: c70134a (main before the merge). Run on 2026-12-02 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat. Rows T1 to T6: the cases read through `tsx` from `apps/mobile/src/dev/intl-cases.ts` at the Version. T7 to T9, T12, T18 to T20: a clone checked out at the Version, `pnpm install --frozen-lockfile`, Node 22.23.5 (ICU 78.3, time zone data 2026e). T10 and T11: the run on the Android emulator of 2026-12-01 (see the rows). T13, T14: `docs/mobile-intl-check.md` and `git diff` at the Version.
+
+## T1
+cases: 846  ids starting with toki-intl-case: 846
+every case has fn and args array: true
+first: {"id":"toki-intl-case-0001-formatTime","fn":"formatTime","args":[1798736340000,"Asia/Ho_Chi_Minh"]}
+last: {"id":"toki-intl-case-0846-collatorCompare","fn":"collatorCompare","args":["Ánh","anh"],"recordOnly":true}
+
+## T2
+{
+  formatTime: 75,
+  zonedParts: 75,
+  utcOffsetMinutes: 75,
+  formatDate: 147,
+  formatDateTime: 147,
+  formatDay: 99,
+  atLocalTime: 133,
+  quickTimeChoices: 27,
+  validateDateTime: 19,
+  validateDateNotPast: 20,
+  isValidTimeZone: 14,
+  formatNumber: 12,
+  collatorCompare: 3
+}
+formatNumber languages: [ 0, 999, 1000, 1234567, -42, 3.5 ]
+
+## T3
+""
+"+07:00"
+"America/New_York"
+"Asia/Ho_Chi_Minh"
+"Asia/Kathmandu"
+"Asia/Kolkata"
+"Australia/Lord_Howe"
+"Etc/GMT+12"
+"Etc/UTC"
+"Europe/London"
+"Mars/Phobos"
+"Pacific/Chatham"
+"asia/ho_chi_minh"
+
+## T4
+Asia/Ho_Chi_Minh: 6 instants -> 6 fixed
+Asia/Kolkata: 6 instants -> 6 fixed
+Asia/Kathmandu: 6 instants -> 6 fixed
+Europe/London: 12 instants -> 6 fixed + 6 around the changes (2 changes)
+America/New_York: 12 instants -> 6 fixed + 6 around the changes (2 changes)
+Australia/Lord_Howe: 12 instants -> 6 fixed + 6 around the changes (2 changes)
+Pacific/Chatham: 12 instants -> 6 fixed + 6 around the changes (2 changes)
+Etc/UTC: 6 instants -> 6 fixed
+Lord_Howe around changes: 2026-04-04T14:59:00.000Z 2026-04-04T15:00:00.000Z 2026-04-04T15:01:00.000Z 2026-10-03T15:29:00.000Z 2026-10-03T15:30:00.000Z 2026-10-03T15:31:00.000Z
+
+## T5
+toki-intl-case-0832-formatNumber ["en",0]
+toki-intl-case-0833-formatNumber ["en",999]
+toki-intl-case-0834-formatNumber ["en",1000]
+toki-intl-case-0835-formatNumber ["en",1234567]
+toki-intl-case-0836-formatNumber ["en",-42]
+toki-intl-case-0837-formatNumber ["en",3.5]
+toki-intl-case-0838-formatNumber ["vi",0]
+toki-intl-case-0839-formatNumber ["vi",999]
+toki-intl-case-0840-formatNumber ["vi",1000]
+toki-intl-case-0841-formatNumber ["vi",1234567]
+toki-intl-case-0842-formatNumber ["vi",-42]
+toki-intl-case-0843-formatNumber ["vi",3.5]
+
+## T6
+toki-intl-case-0844-collatorCompare ["a","á"] recordOnly: true
+toki-intl-case-0845-collatorCompare ["đ","d"] recordOnly: true
+toki-intl-case-0846-collatorCompare ["Ánh","anh"] recordOnly: true
+recordOnly count overall: 3
+
+## T7
+$ pnpm --filter @toki/mobile intl:expected
+$ tsx scripts/intl-expected.ts
+Wrote src/dev/intl-expected.json: 846 cases.
+exit 0
+(the written file equals the committed one when the line above is empty)
+keys at top: ['marker', 'node']
+marker: toki-intl-expected-file
+node: {'node': '22.23.5', 'icu': '78.3', 'tz': '2026e'}
+case entries: 846
+$ grep -n tsx apps/mobile/package.json
+31:    "tsx": "4.23.15"
+apps/server/package.json:38:    "tsx": "4.23.15",
+packages/i18n/package.json:23:    "tsx": "4.23.15",
+packages/tokens/package.json:16:    "tsx": "4.23.15",
+
+## T8
+(direct tsx, so the exit code is the script's own)
+$ tsx scripts/intl-expected.ts --check
+intl-expected.json matches: 846 cases.
+exit 0
+$ TOKI_INTL_EXPECTED_FILE=<copy with case 0001 changed> tsx scripts/intl-expected.ts --check
+src/dev/intl-expected.json is missing or is not JSON.
+exit 1
+$ same, and the node version in the copy also differs
+src/dev/intl-expected.json is missing or is not JSON.
+exit 1
+$ tsx scripts/intl-expected.ts --bogus
+Usage: intl:expected [--check]
+exit 2
+
+## T9
+26:const ZONES = ["UTC", "Pacific/Auckland"];
+39:      env: { ...process.env, TZ: timeZone },
+66:const [utc, auckland] = ZONES.map(runInZone) as [
+76:    `A case reads the machine zone (TZ=UTC and TZ=Pacific/Auckland differ):\n${zoneDiffers.join("\n")}`,
+7:// Exit codes: 0 done or matching, 1 differs (or the two zone runs differ, or a
+33:/** The results of one run in the machine zone `timeZone`. */
+65:// R9: the cases read no machine zone, so two machine zones give one result.
+70:const zoneDiffers = INTL_CASES.filter(
+73:if (zoneDiffers.length > 0) {
+76:    `A case reads the machine zone (TZ=UTC and TZ=Pacific/Auckland differ):\n${zoneDiffers.join("\n")}`,
+105:const different = INTL_CASES.filter(
+113:if (committed["marker"] !== MARKER) different.push("marker");
+114:if (different.length > 0 || extra.length > 0) {
+116:    "src/dev/intl-expected.json differs from the results under Node:",
+117:    ...different,
+$ --check (runs both zones)
+intl-expected.json matches: 846 cases.
+exit 0
+$ node --test apps/mobile/scripts/intl-expected.test.mjs
+# tests 5
+# pass 5
+# fail 0
+
+## T10
+Manual run on the Android emulator, 2026-12-01, at commit d3fdacf (docs/mobile-intl-check.md, Run table): route toki://dev/intl-check on development build dev.toki.mobile.
+On-screen summary: "846 cases, 846 match, 0 differ", the three record-only cases listed apart (docs/mobile-intl-check.md, Result).
+The app code of the route is the same at the Version. $ git diff --stat d3fdacf 1a1df8a -- apps/mobile/src apps/mobile/app.config.ts packages:
+(empty above: no file of the app source, its route or any package changed between the run and the Version; the later changes are in apps/mobile/scripts, package.json, tsconfig and vitest.config.ts)
+
+## T11
+Console line of the same run (Metro log and logcat, tag ReactNativeJS), from docs/mobile-intl-check.md:
+{"intlCheck":{"platform":"android","osVersion":36,"hermes":"260318099.0.5","cases":846,"failing":[],"recordOnly":{"toki-intl-case-0844-collatorCompare":{"value":-1},"toki-intl-case-0845-collatorCompare":{"value":1},"toki-intl-case-0846-collatorCompare":{"value":1}}}}
+
+## T12
+exp-ios  'toki-intl-case': 0 hits
+exp-ios  'toki-intl-expected-file': 0 hits
+exp-android  'toki-intl-case': 0 hits
+exp-android  'toki-intl-expected-file': 0 hits
+exp-dev-ios  'toki-intl-case': 847 hits
+exp-dev-ios  'toki-intl-expected-file': 1 hits
+exp-dev-android  'toki-intl-case': 847 hits
+exp-dev-android  'toki-intl-expected-file': 1 hits
+--- route file, src/app/dev/intl-check.tsx
+import { Redirect } from "expo-router";
+
+// The route of the Intl check (TOKI-151, R12). Expo Router registers every
+// file under src/app, so this file stays; everything heavy is outside it and is
+// reached only inside `if (__DEV__)`, which Metro replaces with `false` in a
+// release bundle and then drops, so a release holds no case and no expected file.
+export default function IntlCheckRoute() {
+  if (__DEV__) {
+    const { IntlCheckScreen } =
+      require("../../dev/intl-check-screen") as typeof import("../../dev/intl-check-screen");
+    return <IntlCheckScreen />;
+  }
+  return <Redirect href="/" />;
+}
+
+## T13
+[Result]
+
+All 846 cases match on the Android emulator, and none differs. No polyfill is needed for the tested API level (36); the API levels between the minimum supported level (24) and 36 are not checked. The ticket adds no dependency to the app.
+
+The three record-only cases (`Intl.Collator("vi", { sensitivity: "accent" })`, R6) are not counted. They gave `-1` for `"a"`/`"á"` and `1` for `"đ"`/`"d"` and for `"Ánh"`/`"anh"`, the same signs as Node. A gap there would be left to MOB-21 (`client-core` for apps).
+
+## T14
+[Result]
+
+All 846 cases match on the Android emulator, and none differs. No polyfill is needed for the tested API level (36); the API levels between the minimum supported level (24) and 36 are not checked. The ticket adds no dependency to the app.
+
+The three record-only cases (`Intl.Collator("vi", { sensitivity: "accent" })`, R6) are not counted. They gave `-1` for `"a"`/`"á"` and `1` for `"đ"`/`"d"` and for `"Ánh"`/`"anh"`, the same signs as Node. A gap there would be left to MOB-21 (`client-core` for apps).
+
+$ git diff c70134a 1a1df8a -- apps/mobile/package.json
+diff --git a/apps/mobile/package.json b/apps/mobile/package.json
+index 0c62a37..0780cbb 100644
+--- a/apps/mobile/package.json
++++ b/apps/mobile/package.json
+@@ -7,7 +7,8 @@
+     "start": "expo start",
+     "ios": "expo run:ios",
+     "android": "expo run:android",
+-    "typecheck": "tsc --noEmit"
++    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
++    "intl:expected": "tsx scripts/intl-expected.ts"
+   },
+   "dependencies": {
+     "@toki/i18n": "workspace:*",
+@@ -25,6 +26,8 @@
+     "react-native-screens": "4.30.1"
+   },
+   "devDependencies": {
+-    "@types/react": "19.3.3"
++    "@types/node": "22.20.5",
++    "@types/react": "19.3.3",
++    "tsx": "4.23.15"
+   }
+ }
+$ git diff c70134a 1a1df8a -- pnpm-workspace.yaml packages/*/package.json apps/web/package.json apps/server/package.json (dependencies of other workspaces)
+(empty above)
+
+## T18
+$ git diff --stat c70134a 1a1df8a -- packages apps/web
+(empty above)
+
+## T19
+$ pnpm lint
+$ eslint . --max-warnings 0
+exit 0
+$ pnpm format:check
+Checking formatting...
+All matched files use Prettier code style!
+exit 0
+$ pnpm -r --no-bail typecheck
+packages/tokens typecheck: Done
+packages/i18n typecheck: Done
+packages/platform typecheck: Done
+packages/shared typecheck: Done
+apps/mobile typecheck: Done
+packages/client-core typecheck: Done
+packages/ui-web typecheck: Done
+apps/server typecheck: Failed
+apps/web typecheck: Done
+--- apps/server, local only: tsc cannot see the wsHandler route option of @fastify/websocket (same as for TOKI-153); this ticket changes no file of apps/server. CI job 'type check' on 1a1df8a:
+  type check: success
+  bundle size: success
+  ui parity: success
+  end-to-end: success
+  tests: success
+  build: success
+  i18n: success
+  lint: success
+
+## T20
+37:- `pnpm --filter @toki/mobile intl:expected` runs `apps/mobile/scripts/intl-expected.ts` under Node and writes `apps/mobile/src/dev/intl-expected.json`, the expected results of the Intl cases; with `--check` it writes nothing and compares the committed file. Exit 0: the file matches or was written; 1: it differs, or the cases give different results under `TZ=UTC` and `TZ=Pacific/Auckland`; 2: a wrong call. When the Node data (ICU or time zone version) changed, regenerate the file and review its diff; no code changes. `pnpm test` runs `--check` through `apps/mobile/scripts/intl-expected.test.mjs`, so a stale file fails there.
+$ pnpm --filter @toki/mobile intl:expected --check
+$ tsx scripts/intl-expected.ts --check
+intl-expected.json matches: 846 cases.
+exit 0
+$ pnpm --filter @toki/mobile intl:expected
+$ tsx scripts/intl-expected.ts
+Wrote src/dev/intl-expected.json: 846 cases.
+exit 0
