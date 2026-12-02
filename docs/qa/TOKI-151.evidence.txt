@@ -24,7 +24,7 @@ last: {"id":"toki-intl-case-0846-collatorCompare","fn":"collatorCompare","args":
   formatNumber: 12,
   collatorCompare: 3
 }
-formatNumber languages: [ 0, 999, 1000, 1234567, -42, 3.5 ]
+formatNumber values (second argument): [ 0, 999, 1000, 1234567, -42, 3.5 ]
 
 ## T3
 ""
@@ -89,12 +89,11 @@ packages/i18n/package.json:23:    "tsx": "4.23.15",
 packages/tokens/package.json:16:    "tsx": "4.23.15",
 
 ## T8
-Run in a checkout of main (apps/mobile/scripts and src/dev/intl-* are the Version's, unchanged since), on 2026-12-02.
-(direct tsx, so the exit code is the script's own)
-$ tsx scripts/intl-expected.ts --check
+Commit: 1a1df8a (the Version, detached checkout of the clone; dependencies from pnpm install --frozen-lockfile)
+$ cd apps/mobile && pnpm exec tsx scripts/intl-expected.ts --check   (the script behind `pnpm --filter @toki/mobile intl:expected`; run directly so the exit code is the script's own)
 intl-expected.json matches: 846 cases.
 exit 0
-$ TOKI_INTL_EXPECTED_FILE=<copy of intl-expected.json with the value of case 0001 changed> tsx scripts/intl-expected.ts --check
+$ TOKI_INTL_EXPECTED_FILE=<copy of intl-expected.json with the value of case 0001 changed> pnpm exec tsx scripts/intl-expected.ts --check
 src/dev/intl-expected.json differs from the results under Node:
 toki-intl-case-0001-formatTime
 exit 1
@@ -104,7 +103,7 @@ toki-intl-case-0001-formatTime
 The Node data changed (file: {"node":"1.0.0","icu":"78.3","tz":"2026e"}, now: {"node":"22.23.5","icu":"78.3","tz":"2026e"}).
 Regenerate the file with `pnpm --filter @toki/mobile intl:expected` and review its diff in the pull request; no code needs to change.
 exit 1
-$ tsx scripts/intl-expected.ts --bogus
+$ pnpm exec tsx scripts/intl-expected.ts --bogus
 Usage: intl:expected [--check]
 exit 2
 
@@ -145,14 +144,23 @@ Console line of the run of 2026-12-02 at 1a1df8a (logcat, tag ReactNativeJS):
 {"intlCheck":{"platform":"android","osVersion":36,"hermes":"260318099.0.5","cases":846,"failing":[],"recordOnly":{"toki-intl-case-0844-collatorCompare":{"value":-1},"toki-intl-case-0845-collatorCompare":{"value":1},"toki-intl-case-0846-collatorCompare":{"value":1}}}}
 
 ## T12
-exp-ios  'toki-intl-case': 0 hits
-exp-ios  'toki-intl-expected-file': 0 hits
-exp-android  'toki-intl-case': 0 hits
-exp-android  'toki-intl-expected-file': 0 hits
-exp-dev-ios  'toki-intl-case': 847 hits
-exp-dev-ios  'toki-intl-expected-file': 1 hits
-exp-dev-android  'toki-intl-case': 847 hits
-exp-dev-android  'toki-intl-expected-file': 1 hits
+Commit: 1a1df8a (the Version). Run in apps/mobile of the clone, EXPO_OFFLINE=1 CI=1, output folders under /tmp/q (outside the repository).
+$ npx expo export --platform ios --output-dir /tmp/q/exp-ios
+  bundles: ./_expo/static/js/ios/entry-5d74b62a54dcb490153833abd3f0f90a.hbc 
+  $ grep -rao 'toki-intl-case' /tmp/q/exp-ios | wc -l  ->  0 hits
+  $ grep -rao 'toki-intl-expected-file' /tmp/q/exp-ios | wc -l  ->  0 hits
+$ npx expo export --platform android --output-dir /tmp/q/exp-android
+  bundles: ./_expo/static/js/android/entry-d3df7c6f519e1767578e248163cb8d54.hbc 
+  $ grep -rao 'toki-intl-case' /tmp/q/exp-android | wc -l  ->  0 hits
+  $ grep -rao 'toki-intl-expected-file' /tmp/q/exp-android | wc -l  ->  0 hits
+$ npx expo export --dev --platform ios --output-dir /tmp/q/exp-dev-ios
+  bundles: ./_expo/static/js/ios/entry-d41d8cd98f00b204e9800998ecf8427e.js 
+  $ grep -rao 'toki-intl-case' /tmp/q/exp-dev-ios | wc -l  ->  847 hits
+  $ grep -rao 'toki-intl-expected-file' /tmp/q/exp-dev-ios | wc -l  ->  1 hits
+$ npx expo export --dev --platform android --output-dir /tmp/q/exp-dev-android
+  bundles: ./_expo/static/js/android/entry-d41d8cd98f00b204e9800998ecf8427e.js 
+  $ grep -rao 'toki-intl-case' /tmp/q/exp-dev-android | wc -l  ->  847 hits
+  $ grep -rao 'toki-intl-expected-file' /tmp/q/exp-dev-android | wc -l  ->  1 hits
 --- route file, src/app/dev/intl-check.tsx
 import { Redirect } from "expo-router";
 
@@ -245,6 +253,7 @@ $ git diff --stat c70134a 1a1df8a -- packages apps/web
 (empty above)
 
 ## T19
+Commit: 1a1df8a (the Version). `pnpm lint` and `pnpm format:check` on the Linux clone at the Version; `pnpm typecheck` on the Mac (macOS, a worktree at 1a1df8a, after `corepack pnpm install --frozen-lockfile`).
 $ pnpm lint
 $ eslint . --max-warnings 0
 exit 0
@@ -252,18 +261,30 @@ $ pnpm format:check
 Checking formatting...
 All matched files use Prettier code style!
 exit 0
-$ corepack pnpm typecheck   (Mac, worktree at 1a1df8a, after pnpm install --frozen-lockfile)
-every package ends "typecheck: Done"; apps/mobile runs `tsc --noEmit && tsc --noEmit -p scripts`    exit 0
-(On the Linux sandbox, apps/server alone fails, because the sandbox install lacks the type augmentation of @fastify/websocket; the Mac install does not.)
-  type check: success
-  bundle size: success
-  ui parity: success
-  end-to-end: success
-  tests: success
-  build: success
-  i18n: success
-  lint: success
-
+$ corepack pnpm typecheck > /tmp/qa-tc-1a1df8a.txt 2>&1; echo exit $?     (Mac; the whole output, 20 lines)
+$ pnpm -r run typecheck && tsc --noEmit
+Scope: 9 of 10 workspace projects
+packages/i18n typecheck$ tsc --noEmit
+packages/shared typecheck$ tsc --noEmit
+packages/platform typecheck$ tsc --noEmit
+packages/tokens typecheck$ tsc --noEmit
+packages/tokens typecheck: Done
+packages/i18n typecheck: Done
+packages/platform typecheck: Done
+packages/shared typecheck: Done
+apps/mobile typecheck$ tsc --noEmit && tsc --noEmit -p scripts
+packages/ui-web typecheck$ tsc --noEmit
+packages/client-core typecheck$ tsc --noEmit
+apps/mobile typecheck: Done
+packages/client-core typecheck: Done
+apps/server typecheck$ tsc --noEmit
+packages/ui-web typecheck: Done
+apps/web typecheck$ tsc --noEmit
+apps/server typecheck: Done
+apps/web typecheck: Done
+exit 0
+(On the Linux sandbox only, `apps/server` fails with `wsHandler` / implicit-any errors, because that install lacks the type augmentation of @fastify/websocket; this ticket changes no file of apps/server. The Linux run is not the result of the row.)
+Also, for reference, the CI jobs on 1a1df8a by gh api commits/<sha>/check-runs: type check, lint, build, tests, i18n, bundle size, ui parity, end-to-end are all success. The row does not rest on them.
 ## T20
 37:- `pnpm --filter @toki/mobile intl:expected` runs `apps/mobile/scripts/intl-expected.ts` under Node and writes `apps/mobile/src/dev/intl-expected.json`, the expected results of the Intl cases; with `--check` it writes nothing and compares the committed file. Exit 0: the file matches or was written; 1: it differs, or the cases give different results under `TZ=UTC` and `TZ=Pacific/Auckland`; 2: a wrong call. When the Node data (ICU or time zone version) changed, regenerate the file and review its diff; no code changes. `pnpm test` runs `--check` through `apps/mobile/scripts/intl-expected.test.mjs`, so a stale file fails there.
 $ pnpm --filter @toki/mobile intl:expected --check

@@ -2,7 +2,7 @@
 Ticket: TOKI-151
 Spec: docs/specs/2026-11-30-mobile-datetime-hermes-design.md
 Version: 1a1df8a (the merge commit of PR #534)
-Environment: rows T1 to T9, T12 and T18 to T20 ran in a clone of the repository at the Version (Linux, Node 22.23.5, pnpm 12.21.0, `pnpm install --frozen-lockfile`); T10 and T11 ran on the Android emulator on 2026-12-02 (API 36, development build `dev.toki.mobile`, Metro from a worktree at the Version); T19 `pnpm typecheck` ran on the Mac; T13 and T14 read `docs/mobile-intl-check.md` and `git diff` at the Version
+Environment: rows T1 to T9, T12, T18 and T20 and the lint and format half of T19 ran in a clone of the repository at the Version (Linux, Node 22.23.5, pnpm 12.21.0, `pnpm install --frozen-lockfile`); T10 and T11 ran on the Android emulator on 2026-12-02 (API 36, development build `dev.toki.mobile`, Metro from a worktree at the Version); T19 `pnpm typecheck` ran on the Mac; T13 and T14 read `docs/mobile-intl-check.md` and `git diff` at the Version
 
 Role: Dev is Huy Nguyen with Claude. QA is Huy Nguyen. Claude drafted the rows; the QA approved all 17 in chat on 2026-12-02 before any row was run. Claude ran every row for the QA.
 
