@@ -30,11 +30,9 @@ Every device on this network can reach the server until you press Ctrl+C.
 
 `/healthz` also answered 200 from the computer itself, on `localhost` and on `192.168.0.9`. `adb reverse` was not needed.
 
-Screenshot of the route: ![The server check route on the Android emulator](mobile-local-server/android.png)
-
 ## Android phone
 
-Not run: no Android phone was at hand when the ticket was tested (spec R14). The product owner adds the run here when a phone is available: the phone's model and Android version, the host Metro gave, the address shown, the result and a screenshot, with the phone on the same Wi-Fi as the computer.
+Not run: no Android phone was at hand when the ticket was tested (spec R14). The product owner adds the run here when a phone is available: the phone's model and Android version, the host Metro gave, the address shown and the result, with the phone on the same Wi-Fi as the computer.
 
 ## iOS
 
