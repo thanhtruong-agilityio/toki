@@ -138,7 +138,7 @@ On-screen summary: "846 cases, 846 match, 0 differ"; under "Record only (not cou
 toki-intl-case-0844-collatorCompare {"value":-1}
 toki-intl-case-0845-collatorCompare {"value":1}
 toki-intl-case-0846-collatorCompare {"value":1}
-(The earlier run of 2026-12-01 at d3fdacf gave the same summary; see T13.)
+(The earlier run of 2026-12-01 at d3fdacf, quoted under T13, gave the same summary. `git diff --stat d3fdacf 1a1df8a -- apps/mobile/src apps/mobile/app.config.ts packages` is empty: the app source and the packages did not change between the two commits.)
 
 ## T11
 Console line of the run of 2026-12-02 at 1a1df8a (logcat, tag ReactNativeJS):
