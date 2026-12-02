@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Checks behind the rows of docs/qa/TOKI-016.md. No model. Network: the package registry through
-# `pnpm install --frozen-lockfile` (served from the pnpm store when it is warm) and, for one row, a
-# read-only `gh pr view`. Connections to a Vite dev server and to the server of the Playwright config on
-# 127.0.0.1. It writes nothing to GitHub and opens no pull request.
+# `pnpm install --frozen-lockfile` (served from the pnpm store when it is warm) and, for T53, T57 and T61,
+# read-only `gh` (`pr view`, `run list`, `run view`). Connections to a Vite dev server and to the server of
+# the Playwright config on 127.0.0.1. It writes nothing to GitHub and opens no pull request.
+# Second run (2026-11-30, approved by the QA): T8, T11, T27, T53, T55, T57, T61 and the port check changed.
+# The script of the first run is the one of commit 2764c7d.
 # Usage (from the repository root): V=<commit> bash docs/qa/TOKI-016.checks.sh [T1 T2 ...]
 #   V=<commit> bash docs/qa/TOKI-016.checks.sh serve   starts the preview page for the manual rows, prints
 #                                                      its addresses and waits for Enter.
@@ -73,7 +75,19 @@ reset_wt() { ( cd "$WT" && git checkout -q -- . && git clean -fdq ); }
 # mut <file> <perl expression>: changes a file of the worktree; true when it changed
 mut() { perl -0pi -e "$2" "$WT/$1"; ( cd "$WT" && ! git diff --quiet -- "$1" ); }
 freeport() { python3 -c 'import socket; s = socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()'; }
-portbusy() { python3 -c 'import socket,sys; s = socket.socket(); s.settimeout(1); r = s.connect_ex(("127.0.0.1", int(sys.argv[1]))); print("busy" if r == 0 else "free")' "$1"; }
+# portbusy <port>: busy when something answers on 127.0.0.1 or on ::1
+portbusy() {
+  python3 -c '
+import socket, sys
+state = "free"
+for family, host in ((socket.AF_INET, "127.0.0.1"), (socket.AF_INET6, "::1")):
+    s = socket.socket(family)
+    s.settimeout(1)
+    if s.connect_ex((host, int(sys.argv[1]))) == 0:
+        state = "busy"
+    s.close()
+print(state)' "$1"
+}
 firstline() { head -1 | tr -d '\r' | cut -c1-160; }
 
 # ---- the helpers written into the temporary folder ----------------------------------------------------------
@@ -252,6 +266,48 @@ build_need() {
 }
 DIST() { echo "$WT/$WEB/dist"; }
 
+# ---- CI: the end-to-end job of the push run of CI on V, read with read-only gh --------------------------------
+# The screenshot test skips itself anywhere but Linux x64, so T57 and T61 read the run of CI on V. ci_need sets
+# CI_STEP (0 when the step `Run pnpm test:e2e` succeeded, else 1), CI_RUNNING, CI_PASSED, CI_FAILED (failed,
+# flaky, interrupted) and CI_SKIPPED (skipped, did not run), and writes them to standard error as context.
+CI_DONE=""; CI_ERR=""; CI_STEP=""; CI_RUNNING=0; CI_PASSED=0; CI_FAILED=0; CI_SKIPPED=0
+ci_sum() { # <words regex>: the sum of the summary lines "  N <word>" of the step
+  sed -nE "s/^ +([0-9]+) ($1)( \\(.*\\))?\$/\\1/p" "$BASE/ci-step.log" | awk '{ n += $1 } END { print n + 0 }'
+}
+ci_read() {
+  command -v gh >/dev/null 2>&1 || { CI_ERR="gh is not installed"; return 1; }
+  local sha run job
+  sha=$(git rev-parse -q --verify "$V^{commit}") || { CI_ERR="$V is not a commit"; return 1; }
+  run=$(gh run list --commit "$sha" --workflow ci.yml --event push --json databaseId -q 'if length == 1 then .[0].databaseId else empty end' 2>/dev/null)
+  [ -n "$run" ] || { CI_ERR="there is not exactly one push run of CI on $V"; return 1; }
+  job=$(gh run view "$run" --json jobs -q '.jobs[] | select(.name == "end-to-end") | .databaseId' 2>/dev/null)
+  CI_STEP=$(gh run view "$run" --json jobs -q '.jobs[] | select(.name == "end-to-end") | .steps[] | select(.name == "Run pnpm test:e2e") | .conclusion' 2>/dev/null)
+  case "$CI_STEP" in
+    success) CI_STEP=0 ;;
+    failure) CI_STEP=1 ;;
+    *) CI_ERR="run $run has no finished end-to-end test step (${CI_STEP:-none})"; return 1 ;;
+  esac
+  gh run view --job "$job" --log > "$BASE/ci-job.log" 2>/dev/null || { CI_ERR="the log of job $job could not be read"; return 1; }
+  # the lines of the step, from its "##[group]Run" line to the next one, without time stamp and colour codes
+  # (gh names the step "UNKNOWN STEP" in some logs, so the step column is not read); a line with no time
+  # stamp repeats a notice and is left out
+  awk -F '\t' '{
+    line = $3
+    if (!sub(/^[^0-9 ]*[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]T[0-9:.]+Z /, "", line)) next
+    if (line ~ /^##\[group\]Run /) { on = (line ~ /^##\[group\]Run pnpm test:e2e[ \r]*$/); next }
+    if (on) print line
+  }' "$BASE/ci-job.log" | perl -pe 's/\e\[[0-9;]*m//g' > "$BASE/ci-step.log"
+  CI_RUNNING=$(sed -nE 's/^Running ([0-9]+) tests? using .*/\1/p' "$BASE/ci-step.log" | head -1)
+  [ -n "$CI_RUNNING" ] || { CI_ERR="the log of job $job does not say how many tests ran"; return 1; }
+  CI_PASSED=$(ci_sum 'passed'); CI_FAILED=$(ci_sum 'failed|flaky|interrupted'); CI_SKIPPED=$(ci_sum 'skipped|did not run')
+  echo "CONTEXT CI run $run job $job commit $sha step $CI_STEP running $CI_RUNNING passed $CI_PASSED failed $CI_FAILED skipped $CI_SKIPPED" >&2
+}
+ci_need() {
+  [ -n "$CI_DONE" ] && return 0
+  [ -n "$CI_ERR" ] || { ci_read && CI_DONE=1 && return 0; }
+  echo "$1 the CI run could not be read: $CI_ERR (Blocked)"; return 1
+}
+
 # ===========================================================================================================
 # R1
 t1() {
@@ -315,7 +371,7 @@ t7() {
   echo "T7 $rc"
 }
 # R3
-t8() { echo "T8 $(cnt $WEB/preview.html 'rel="stylesheet"[^>]*/src/fonts/fonts\.css|/src/fonts/fonts\.css[^>]*rel="stylesheet"')"; }
+t8() { echo "T8 $(cnt $WEB/preview.html 'rel="stylesheet"[^>]*/assets/fonts/fonts\.css|/assets/fonts/fonts\.css[^>]*rel="stylesheet"')"; }
 t9() {
   vt_need T9 || return
   local r
@@ -333,7 +389,7 @@ t10() {
   echo "T10 $n $hits $(sumvt full 'style order \(R3\) > only src/main.tsx')"
 }
 t11() {
-  ensure || { echo "T11 needs Node 22 and an installed worktree of $V (Blocked)"; return; }
+  build_need T11 || return # check:fonts reads dist
   local has=0
   doc $WEB/package.json | grep -q '"check:fonts"' && has=1
   [ "$has" = 0 ] && doc package.json | grep -q '"check:fonts"' && has=1
@@ -394,7 +450,7 @@ t26() {
 # R10
 t27() {
   pw_need T27 || return
-  local ex=0 css=0; exists $PV/FontsSection.tsx && ex=1; exists $WEB/src/fonts/fonts.css && css=1
+  local ex=0 css=0; exists $PV/FontsSection.tsx && ex=1; exists $WEB/assets/fonts/fonts.css && css=1
   echo "T27 $ex $css $(sumpw full 'R5, R10: the fonts section comes between' | cut -d' ' -f1-3)"
 }
 # R11
@@ -482,16 +538,17 @@ t51() { echo "T51 (Blocked) manual row: the QA compares indigo, clay and violet 
 t52() { echo "T52 (Blocked) manual row: the QA opens the page in Safari and in Firefox, Calm at 1100 px, and pastes the result"; }
 t53() {
   command -v gh >/dev/null 2>&1 || { echo "T53 gh is not installed (Blocked)"; return; }
-  local n; n=$(git log -1 --format=%s "$V" | sed -nE 's/^Merge pull request #([0-9]+) .*/\1/p')
-  [ -n "$n" ] || { echo "T53 $V is not a merge commit of a pull request (Blocked)"; return; }
-  gh pr view "$n" --json body,author,reviews > "$BASE/pr.json" 2>/dev/null || { echo "T53 the pull request could not be read with gh (Blocked)"; return; }
+  # a merge commit ("Merge pull request #N ...") or a squash commit ("... (#N)")
+  local n; n=$(git log -1 --format=%s "$V" | sed -nE -e 's/^Merge pull request #([0-9]+) .*/\1/p' -e 's/^.*\(#([0-9]+)\)$/\1/p' | head -1)
+  [ -n "$n" ] || { echo "T53 $V names no pull request (Blocked)"; return; }
+  gh pr view "$n" --json body > "$BASE/pr.json" 2>/dev/null || { echo "T53 the pull request could not be read with gh (Blocked)"; return; }
   nodebin -e '
     const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
     const lines = (d.body || "").split("\n").filter((l) => /^\s*\|/.test(l));
     const seps = lines.filter((l) => /^\s*\|[\s:|-]+\|\s*$/.test(l) && /---/.test(l)).length;
     const rows = Math.max(0, lines.length - 2 * seps);
-    const others = (d.reviews || []).filter((r) => r.author && r.author.login !== d.author.login).length;
-    console.log(`T53 ${seps} ${rows} ${others}`);
+    const signed = /^[ \t]*Signed by:[ \t]*Thanh Truong\b/m.test(d.body || "") ? 1 : 0;
+    console.log(`T53 ${seps} ${rows} ${signed}`);
   ' "$BASE/pr.json"
 }
 # R22
@@ -506,8 +563,8 @@ t54() {
 }
 t55() {
   need T55 || return
-  local has=0; doc package.json | grep -q '"lint:boundaries"' && has=1
-  pnenv -- run lint:boundaries > "$BASE/t55.out" 2>&1; local rc=$?
+  local has=0; doc package.json | grep -qE '"lint"[[:space:]]*:' && has=1
+  pnenv -- run lint > "$BASE/t55.out" 2>&1; local rc=$?
   echo "T55 $has $rc"
 }
 t56() {
@@ -518,14 +575,10 @@ t56() {
   echo "T56 the whole of \`pnpm test\` also runs the server database project, which needs a PostgreSQL test database that this machine does not provide (Blocked); database-free Vitest exit $rc1, passed/failed/skipped $r; node --test exit $rc2"
 }
 t57() {
-  need T57 || return
-  local p
-  for p in 5173 3000; do [ "$(portbusy "$p")" = busy ] && { echo "T57 port $p is busy and the script never stops another process (Blocked)"; return; }; done
-  pnenv -- run test:e2e > "$BASE/t57.out" 2>&1; local rc=$?
-  local fa sk shot=0
-  fa=$(grep -oE '[0-9]+ failed' "$BASE/t57.out" | tail -1 | cut -d' ' -f1); sk=$(grep -oE '[0-9]+ skipped' "$BASE/t57.out" | tail -1 | cut -d' ' -f1)
-  exists e2e/component-preview-screenshots.spec.ts && shot=1
-  echo "T57 $rc ${fa:-0} ${sk:-0} $shot"
+  ci_need T57 || return
+  local shot=0; exists e2e/component-preview-screenshots.spec.ts && shot=1
+  [ $((CI_PASSED + CI_FAILED + CI_SKIPPED)) = "$CI_RUNNING" ] || { echo "T57 the counts of the CI log do not add up: running $CI_RUNNING, passed $CI_PASSED, failed $CI_FAILED, skipped $CI_SKIPPED (Blocked)"; return; }
+  echo "T57 $CI_STEP $CI_FAILED $CI_SKIPPED $shot"
 }
 t58() {
   local f n=0 dis=0
@@ -536,11 +589,24 @@ t58() {
 t59() { pw_need T59 || return; echo "T59 $(sumpw full 'the 13 overlay examples \(R23\)' | cut -d' ' -f1-3)"; }
 t60() { pw_need T60 || return; echo "T60 $(sumpw full 'the panel stays inside the window \(R23\)' | cut -d' ' -f1-3)"; }
 # R24
+# The log of CI names no passed test, so the six screenshot tests are counted as passed only when the tests
+# that `playwright test --list` gives for V are all of those the job ran and all of them passed.
 t61() {
-  pw_need T61 || return
   local spec=0 png=0; exists e2e/component-preview-screenshots.spec.ts && spec=1
   png=$(files e2e | grep -cE 'component-preview-screenshots.*\.png$')
-  echo "T61 $spec $png $(sumpw full 'R24: the screenshots of the six views' | cut -d' ' -f1-3)"
+  [ "$spec" = 1 ] || { echo "T61 $spec $png 0 0 0"; return; }
+  ci_need T61 || return
+  need T61 || return
+  pnenv -- exec playwright test --list > "$BASE/list.out" 2>&1 || { echo "T61 the tests of $V could not be listed (Blocked)"; return; }
+  local total mine
+  total=$(sed -nE 's/^Total: ([0-9]+) tests? in .*/\1/p' "$BASE/list.out")
+  mine=$(grep -cE 'component-preview-screenshots\.spec\.ts:[0-9]+:[0-9]+ .*R24: the screenshots of the six views' "$BASE/list.out")
+  echo "CONTEXT T61 listed ${total:-0} screenshot-tests $mine" >&2
+  if [ "$CI_STEP" = 0 ] && [ "${total:-0}" = "$CI_RUNNING" ] && [ "$CI_PASSED" = "$CI_RUNNING" ] && [ "$CI_FAILED" = 0 ] && [ "$CI_SKIPPED" = 0 ]; then
+    echo "T61 $spec $png $mine 0 0"
+  else
+    echo "T61 the CI result cannot be given to the screenshot tests: step $CI_STEP, listed ${total:-0}, running $CI_RUNNING, passed $CI_PASSED, failed $CI_FAILED, skipped $CI_SKIPPED (Blocked)"
+  fi
 }
 
 # ---- serve: the preview page for the manual rows ---------------------------------------------------------------
