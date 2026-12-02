@@ -21,12 +21,22 @@ $ bash scripts/local-run.test.sh        exit 1
 FAIL: 156 R1 the server gets SERVER_HOST=0.0.0.0: expected 'SERVER_HOST=0.0.0.0', got 'SERVER_HOST=unset'
 (the other R1 checks passed; the file was restored and `git status --short` is empty)
 
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R1:
+ok   156 R1 the server gets SERVER_HOST=0.0.0.0
+ok   156 R1 .env is unchanged
+ok   156 R1 still prints the web address
+
 ## T2
 Same run: all 322 checks passed, exit 0 (322 checks; 169 of them do not carry a `156 ` label, so they are the earlier cases, and none failed). Labels of R2:
 821:if wait_text "$C/out" "Toki is running." 15; then pass; else flunk "156 R2 no option: the run did not finish starting"; fi
 823:expect_equal "156 R2 the server gets no SERVER_HOST" "SERVER_HOST=unset" "$(cat "$C/dev.env" 2>/dev/null)"
 824:expect_no_out "156 R2 no emulator address" "10.0.2.2"
 825:expect_no_out "156 R2 no warning" "Every device on this network"
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R2:
+ok   156 R2 the server gets no SERVER_HOST
+ok   156 R2 no emulator address
+ok   156 R2 no warning
 
 ## T3
 Same run, 0 failed. Labels and sources of R3 (the loop runs once per source; link-local en0 is its own case):
@@ -54,6 +64,18 @@ lan_case "hostname -I" "FAKE_HOSTNAME_I=fe80::1,127.0.0.1,172.20.1.5,192.168.1.3
 new_case
 write_env
 
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R3:
+ok   156 R3 TOKI_LAN_HOST address
+ok   156 R3 TOKI_LAN_HOST source
+ok   156 R3 en0 address
+ok   156 R3 en0 source
+ok   156 R3 en1 address
+ok   156 R3 en1 source
+ok   156 R3 link-local en0 is skipped address
+ok   156 R3 link-local en0 is skipped source
+ok   156 R3 hostname -I address
+ok   156 R3 hostname -I source
+
 ## T4
 Same run, 0 failed. Labels of R4:
 849:expect_rc "156 R4 no address" 1
@@ -69,6 +91,41 @@ for bad in not-an-ip 127.0.0.1 169.254.1.1 999.1.1.1 1.2.3 1.2.3.4.5 0.0.0.0; do
   run "TOKI_LAN_HOST=$bad FAKE_IPCONFIG_EN0=192.168.1.21" start-local.sh --lan
   expect_rc "156 R4 TOKI_LAN_HOST=$bad" 1
 
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R4:
+ok   156 R4 no address (exit code)
+ok   156 R4 no address
+ok   156 R4 no address names TOKI_LAN_HOST
+ok   156 R4 no address starts nothing
+ok   156 R4 no address starts no docker
+ok   156 R4 TOKI_LAN_HOST=not-an-ip (exit code)
+ok   156 R4 TOKI_LAN_HOST=not-an-ip
+ok   156 R4 TOKI_LAN_HOST=not-an-ip says what to set
+ok   156 R4 TOKI_LAN_HOST=not-an-ip starts nothing
+ok   156 R4 TOKI_LAN_HOST=127.0.0.1 (exit code)
+ok   156 R4 TOKI_LAN_HOST=127.0.0.1
+ok   156 R4 TOKI_LAN_HOST=127.0.0.1 says what to set
+ok   156 R4 TOKI_LAN_HOST=127.0.0.1 starts nothing
+ok   156 R4 TOKI_LAN_HOST=169.254.1.1 (exit code)
+ok   156 R4 TOKI_LAN_HOST=169.254.1.1
+ok   156 R4 TOKI_LAN_HOST=169.254.1.1 says what to set
+ok   156 R4 TOKI_LAN_HOST=169.254.1.1 starts nothing
+ok   156 R4 TOKI_LAN_HOST=999.1.1.1 (exit code)
+ok   156 R4 TOKI_LAN_HOST=999.1.1.1
+ok   156 R4 TOKI_LAN_HOST=999.1.1.1 says what to set
+ok   156 R4 TOKI_LAN_HOST=999.1.1.1 starts nothing
+ok   156 R4 TOKI_LAN_HOST=1.2.3 (exit code)
+ok   156 R4 TOKI_LAN_HOST=1.2.3
+ok   156 R4 TOKI_LAN_HOST=1.2.3 says what to set
+ok   156 R4 TOKI_LAN_HOST=1.2.3 starts nothing
+ok   156 R4 TOKI_LAN_HOST=1.2.3.4.5 (exit code)
+ok   156 R4 TOKI_LAN_HOST=1.2.3.4.5
+ok   156 R4 TOKI_LAN_HOST=1.2.3.4.5 says what to set
+ok   156 R4 TOKI_LAN_HOST=1.2.3.4.5 starts nothing
+ok   156 R4 TOKI_LAN_HOST=0.0.0.0 (exit code)
+ok   156 R4 TOKI_LAN_HOST=0.0.0.0
+ok   156 R4 TOKI_LAN_HOST=0.0.0.0 says what to set
+ok   156 R4 TOKI_LAN_HOST=0.0.0.0 starts nothing
+
 ## T5
 Same run, 0 failed. Labels of R5:
 809:expect_out "156 R5 the address for a phone" "http://192.168.1.20:3000"
@@ -81,6 +138,16 @@ Same run, 0 failed. Labels of R5:
 869:expect_out "156 R5 the emulator address has the port of .env" "http://10.0.2.2:4100"
 870:expect_out "156 R5 a port other than 3000 names EXPO_PUBLIC_TOKI_SERVER_PORT" "EXPO_PUBLIC_TOKI_SERVER_PORT=4100"
 
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R5:
+ok   156 R5 the address for a phone
+ok   156 R5 where the address came from
+ok   156 R5 the address for the emulator
+ok   156 R5 the warning
+ok   156 R5 the default port prints no port hint
+ok   156 R5 the phone address has the port of .env
+ok   156 R5 the emulator address has the port of .env
+ok   156 R5 a port other than 3000 names EXPO_PUBLIC_TOKI_SERVER_PORT
+
 ## T6
 Same run, 0 failed. Labels of R6:
 879:  expect_rc "156 R6 $option" 2
@@ -91,6 +158,23 @@ $ pnpm start:local --nope          Usage: pnpm start:local [--lan]    exit 2
 $ pnpm start:local --lan --nope    Usage: pnpm start:local [--lan]    exit 2
 $ pnpm start:local -lan            Usage: pnpm start:local [--lan]    exit 2
 (Mac, worktree at 727c468, no .env there; the usage text came before the .env check)
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R6:
+ok   156 R6 --nope (exit code)
+ok   156 R6 --nope
+ok   156 R6 --nope prints the usage
+ok   156 R6 --nope starts no docker
+ok   156 R6 --nope starts nothing
+ok   156 R6 --lan --nope (exit code)
+ok   156 R6 --lan --nope
+ok   156 R6 --lan --nope prints the usage
+ok   156 R6 --lan --nope starts no docker
+ok   156 R6 --lan --nope starts nothing
+ok   156 R6 -lan (exit code)
+ok   156 R6 -lan
+ok   156 R6 -lan prints the usage
+ok   156 R6 -lan starts no docker
+ok   156 R6 -lan starts nothing
 
 ## T7
 Same run, 0 failed. Labels of R7:
@@ -103,6 +187,17 @@ Same run, 0 failed. Labels of R7:
 907:expect_rc_nonzero "156 R7 a foreign listener on the server port"
 908:expect_out "156 R7 a foreign listener names the port" "3000"
 909:expect_no_call "156 R7 a foreign listener starts nothing" "pnpm dev:up"
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R7:
+ok   156 R7 production in the shell
+ok   156 R7 production starts nothing
+ok   156 R7 production in .env
+ok   156 R7 production in .env starts nothing
+ok   156 R7 --lan under xtrace prints no value
+ok   156 R7 --lan under xtrace still runs
+ok   156 R7 a foreign listener on the server port
+ok   156 R7 a foreign listener names the port
+ok   156 R7 a foreign listener starts nothing
 
 ## T8
 $ pnpm exec vitest run --root apps/mobile tests/dev --reporter=verbose
