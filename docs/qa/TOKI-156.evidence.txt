@@ -192,6 +192,7 @@ Every device on this network can reach the server until you press Ctrl+C.
 `/healthz` also answered 200 from the computer itself, on `localhost` and on `192.168.0.9`. `adb reverse` was not needed.
 
 [Android phone]
+not run: no Android phone at hand (R14, under Not covered in the record)
 
 ## T15
 $ git diff 1a1df8a 727c468 -- README.md
@@ -225,7 +226,8 @@ Checking formatting...
 All matched files use Prettier code style!
 exit 0
 $ corepack pnpm typecheck   (Mac, worktree at 727c468, after pnpm install --frozen-lockfile)
-every package ends "typecheck: Done"; apps/mobile runs `tsc --noEmit && tsc --noEmit -p scripts`    exit 0
+every package ends "typecheck: Done"; apps/mobile runs `tsc --noEmit && tsc --noEmit -p scripts`
+exit 0   (the exit code the Mac session reported; the full output was not kept)
 (On the Linux sandbox of the run above, apps/server alone fails, because the sandbox install lacks the type augmentation of @fastify/websocket; the Mac install does not.)
 --- CI jobs on 727c468 (merge commit of #535), by gh api commits/<sha>/check-runs:
   ui parity: success
