@@ -34,7 +34,7 @@ The shared date and time rules (TOKI-094) and the number format of `@toki/i18n` 
 - R10. A screen `apps/mobile/src/dev/intl-check-screen.tsx`, opened by the route `apps/mobile/src/app/dev/intl-check.tsx`, runs every case on Hermes and shows the number of cases, the number that match the expected file, and the id, expected value and actual value of each case that does not. The record-only cases of R6 are listed apart, under their own heading, and are not counted as failing.
 - R11. The route logs one JSON line to the Metro console with the platform, its OS version, the Hermes version, the number of cases, the list of failing case ids, which leaves out the record-only cases of R6, and the results of those cases in a field of their own.
 - R12. The route file renders the screen only when `__DEV__` is true and otherwise redirects to `/`, and it reaches the screen through `if (__DEV__) require(...)`, so a release bundle, where `__DEV__` is `false` and the branch is removed, holds no code of the screen, the case file or the expected file.
-- R13. The check is run once on an Android emulator with the SDK's default system image, and `docs/mobile-intl-check.md` records: the date, the commit, the device, the OS version and its API level, the app's minimum supported API level (`minSdkVersion` of the generated Android project), the Hermes version, the console line of R11, and a screenshot of the route.
+- R13. The check is run once on an Android emulator with the SDK's default system image, and `docs/mobile-intl-check.md` records: the date, the commit, the device, the OS version and its API level, the app's minimum supported API level (`minSdkVersion` of the generated Android project), the Hermes version, the console line of R11, and the summary text the route shows.
 - R14. When every case other than the record-only cases of R6 matches on Android, `docs/mobile-intl-check.md` states that no polyfill is needed for the tested API level, that levels between the minimum and the tested one are not checked, and the ticket adds no dependency.
 - R15. When a case fails (a record-only case of R6 never triggers a polyfill), the fix is a polyfill from `@formatjs` that covers only the failing `Intl` feature (and its locale or zone data), added to `apps/mobile/package.json` alone and loaded from `apps/mobile/src/polyfills.ts`, which a new entry file `apps/mobile/index.ts` imports on its first line before it imports `expo-router/entry`, with `"main"` of `apps/mobile/package.json` changed from `expo-router/entry` to `./index.ts`, so it loads before any code of `@toki/shared`, `@toki/i18n` or `@toki/client-core`.
 - R16. After a polyfill is added, the check of R13 is run again on Android and every case other than the record-only cases of R6 matches; those cases are recorded again, as in R13.
@@ -83,7 +83,7 @@ In the development build on the Android emulator (concern 1); the iOS simulator 
 - No data of a member is used; the cases are fixed values.
 
 ## Data safety
-- The cases and the record hold no secret and no personal data. Screenshots show only case ids and values.
+- The cases and the record hold no secret and no personal data.
 
 ## How each constraint in the intent is met
 | Constraint | Met by |

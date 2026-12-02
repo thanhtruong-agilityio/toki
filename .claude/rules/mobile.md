@@ -34,6 +34,8 @@ Each statement is followed by its source. Rules of this project come first; rule
   - `pnpm --filter @toki/mobile ios` builds and launches the development build on an iOS simulator (needs a Mac with Xcode); it runs `expo prebuild` first when `apps/mobile/ios` is missing.
   - `pnpm --filter @toki/mobile android` builds and launches the development build on an Android emulator (needs the Android SDK: Android Studio, or its command-line tools); it runs `expo prebuild` first when `apps/mobile/android` is missing.
   Source: `apps/mobile/package.json` (the scripts); `CLAUDE.md`, Commands (what each needs, and the prebuild); `docs/plans/TOKI-146.md`, Task 4 (the Android command-line tools).
+- `pnpm --filter @toki/mobile intl:expected` runs `apps/mobile/scripts/intl-expected.ts` under Node and writes `apps/mobile/src/dev/intl-expected.json`, the expected results of the Intl cases; with `--check` it writes nothing and compares the committed file. Exit 0: the file matches or was written; 1: it differs, or the cases give different results under `TZ=UTC` and `TZ=Pacific/Auckland`; 2: a wrong call. When the Node data (ICU or time zone version) changed, regenerate the file and review its diff; no code changes. `pnpm test` runs `--check` through `apps/mobile/scripts/intl-expected.test.mjs`, so a stale file fails there.
+  Source: `docs/specs/2026-11-30-mobile-datetime-hermes-design.md`, R7 to R9 and R20; `apps/mobile/package.json`.
 
 ## External standard
 

@@ -1,0 +1,3541 @@
+{
+  "marker": "toki-intl-expected-file",
+  "node": {
+    "node": "22.23.5",
+    "icu": "78.3",
+    "tz": "2026e"
+  },
+  "toki-intl-case-0001-formatTime": {
+    "value": "23:59"
+  },
+  "toki-intl-case-0002-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0003-utcOffsetMinutes": {
+    "value": 420
+  },
+  "toki-intl-case-0004-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0005-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0006-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0007-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0008-formatDay": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0009-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0010-zonedParts": {
+    "value": {
+      "year": 2027,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0011-utcOffsetMinutes": {
+    "value": 420
+  },
+  "toki-intl-case-0012-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0013-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0014-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0015-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0016-formatDay": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0017-formatTime": {
+    "value": "12:00"
+  },
+  "toki-intl-case-0018-zonedParts": {
+    "value": {
+      "year": 2028,
+      "month": 2,
+      "day": 29,
+      "hour": 12,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0019-utcOffsetMinutes": {
+    "value": 420
+  },
+  "toki-intl-case-0020-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0021-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0022-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0023-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0024-formatDay": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0025-formatTime": {
+    "value": "08:00"
+  },
+  "toki-intl-case-0026-zonedParts": {
+    "value": {
+      "year": 1970,
+      "month": 1,
+      "day": 1,
+      "hour": 8,
+      "minute": 0,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0027-utcOffsetMinutes": {
+    "value": 480
+  },
+  "toki-intl-case-0028-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0029-formatDateTime": {
+    "value": "Thu 1 Jan 1970 08:00"
+  },
+  "toki-intl-case-0030-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0031-formatDateTime": {
+    "value": "Thu 1 Jan 1970 08:00"
+  },
+  "toki-intl-case-0032-formatDay": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0033-formatTime": {
+    "value": "08:00"
+  },
+  "toki-intl-case-0034-zonedParts": {
+    "value": {
+      "year": 1968,
+      "month": 11,
+      "day": 27,
+      "hour": 8,
+      "minute": 0,
+      "second": 0,
+      "weekday": 3
+    }
+  },
+  "toki-intl-case-0035-utcOffsetMinutes": {
+    "value": 480
+  },
+  "toki-intl-case-0036-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0037-formatDateTime": {
+    "value": "Wed 27 Nov 1968 08:00"
+  },
+  "toki-intl-case-0038-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0039-formatDateTime": {
+    "value": "Wed 27 Nov 1968 08:00"
+  },
+  "toki-intl-case-0040-formatDay": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0041-formatTime": {
+    "value": "07:00"
+  },
+  "toki-intl-case-0042-zonedParts": {
+    "value": {
+      "year": 275760,
+      "month": 9,
+      "day": 13,
+      "hour": 7,
+      "minute": 0,
+      "second": 0,
+      "weekday": 6
+    }
+  },
+  "toki-intl-case-0043-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0044-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0045-formatDateTime": {
+    "value": "Sat 13 Sep 275760 07:00"
+  },
+  "toki-intl-case-0046-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0047-formatDateTime": {
+    "value": "Sat 13 Sep 275760 07:00"
+  },
+  "toki-intl-case-0048-formatDay": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0049-formatDay": {
+    "value": "Yesterday"
+  },
+  "toki-intl-case-0050-formatDay": {
+    "value": "Today"
+  },
+  "toki-intl-case-0051-formatDay": {
+    "value": "Tomorrow"
+  },
+  "toki-intl-case-0052-formatTime": {
+    "value": "23:59"
+  },
+  "toki-intl-case-0053-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0054-utcOffsetMinutes": {
+    "value": 330
+  },
+  "toki-intl-case-0055-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0056-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0057-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0058-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0059-formatDay": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0060-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0061-zonedParts": {
+    "value": {
+      "year": 2027,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0062-utcOffsetMinutes": {
+    "value": 330
+  },
+  "toki-intl-case-0063-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0064-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0065-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0066-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0067-formatDay": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0068-formatTime": {
+    "value": "12:00"
+  },
+  "toki-intl-case-0069-zonedParts": {
+    "value": {
+      "year": 2028,
+      "month": 2,
+      "day": 29,
+      "hour": 12,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0070-utcOffsetMinutes": {
+    "value": 330
+  },
+  "toki-intl-case-0071-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0072-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0073-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0074-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0075-formatDay": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0076-formatTime": {
+    "value": "05:30"
+  },
+  "toki-intl-case-0077-zonedParts": {
+    "value": {
+      "year": 1970,
+      "month": 1,
+      "day": 1,
+      "hour": 5,
+      "minute": 30,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0078-utcOffsetMinutes": {
+    "value": 330
+  },
+  "toki-intl-case-0079-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0080-formatDateTime": {
+    "value": "Thu 1 Jan 1970 05:30"
+  },
+  "toki-intl-case-0081-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0082-formatDateTime": {
+    "value": "Thu 1 Jan 1970 05:30"
+  },
+  "toki-intl-case-0083-formatDay": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0084-formatTime": {
+    "value": "05:30"
+  },
+  "toki-intl-case-0085-zonedParts": {
+    "value": {
+      "year": 1968,
+      "month": 11,
+      "day": 27,
+      "hour": 5,
+      "minute": 30,
+      "second": 0,
+      "weekday": 3
+    }
+  },
+  "toki-intl-case-0086-utcOffsetMinutes": {
+    "value": 330
+  },
+  "toki-intl-case-0087-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0088-formatDateTime": {
+    "value": "Wed 27 Nov 1968 05:30"
+  },
+  "toki-intl-case-0089-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0090-formatDateTime": {
+    "value": "Wed 27 Nov 1968 05:30"
+  },
+  "toki-intl-case-0091-formatDay": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0092-formatTime": {
+    "value": "05:30"
+  },
+  "toki-intl-case-0093-zonedParts": {
+    "value": {
+      "year": 275760,
+      "month": 9,
+      "day": 13,
+      "hour": 5,
+      "minute": 30,
+      "second": 0,
+      "weekday": 6
+    }
+  },
+  "toki-intl-case-0094-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0095-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0096-formatDateTime": {
+    "value": "Sat 13 Sep 275760 05:30"
+  },
+  "toki-intl-case-0097-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0098-formatDateTime": {
+    "value": "Sat 13 Sep 275760 05:30"
+  },
+  "toki-intl-case-0099-formatDay": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0100-formatDay": {
+    "value": "Yesterday"
+  },
+  "toki-intl-case-0101-formatDay": {
+    "value": "Today"
+  },
+  "toki-intl-case-0102-formatDay": {
+    "value": "Tomorrow"
+  },
+  "toki-intl-case-0103-formatTime": {
+    "value": "23:59"
+  },
+  "toki-intl-case-0104-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0105-utcOffsetMinutes": {
+    "value": 345
+  },
+  "toki-intl-case-0106-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0107-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0108-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0109-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0110-formatDay": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0111-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0112-zonedParts": {
+    "value": {
+      "year": 2027,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0113-utcOffsetMinutes": {
+    "value": 345
+  },
+  "toki-intl-case-0114-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0115-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0116-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0117-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0118-formatDay": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0119-formatTime": {
+    "value": "12:00"
+  },
+  "toki-intl-case-0120-zonedParts": {
+    "value": {
+      "year": 2028,
+      "month": 2,
+      "day": 29,
+      "hour": 12,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0121-utcOffsetMinutes": {
+    "value": 345
+  },
+  "toki-intl-case-0122-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0123-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0124-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0125-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0126-formatDay": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0127-formatTime": {
+    "value": "05:30"
+  },
+  "toki-intl-case-0128-zonedParts": {
+    "value": {
+      "year": 1970,
+      "month": 1,
+      "day": 1,
+      "hour": 5,
+      "minute": 30,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0129-utcOffsetMinutes": {
+    "value": 330
+  },
+  "toki-intl-case-0130-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0131-formatDateTime": {
+    "value": "Thu 1 Jan 1970 05:30"
+  },
+  "toki-intl-case-0132-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0133-formatDateTime": {
+    "value": "Thu 1 Jan 1970 05:30"
+  },
+  "toki-intl-case-0134-formatDay": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0135-formatTime": {
+    "value": "05:30"
+  },
+  "toki-intl-case-0136-zonedParts": {
+    "value": {
+      "year": 1968,
+      "month": 11,
+      "day": 27,
+      "hour": 5,
+      "minute": 30,
+      "second": 0,
+      "weekday": 3
+    }
+  },
+  "toki-intl-case-0137-utcOffsetMinutes": {
+    "value": 330
+  },
+  "toki-intl-case-0138-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0139-formatDateTime": {
+    "value": "Wed 27 Nov 1968 05:30"
+  },
+  "toki-intl-case-0140-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0141-formatDateTime": {
+    "value": "Wed 27 Nov 1968 05:30"
+  },
+  "toki-intl-case-0142-formatDay": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0143-formatTime": {
+    "value": "05:45"
+  },
+  "toki-intl-case-0144-zonedParts": {
+    "value": {
+      "year": 275760,
+      "month": 9,
+      "day": 13,
+      "hour": 5,
+      "minute": 45,
+      "second": 0,
+      "weekday": 6
+    }
+  },
+  "toki-intl-case-0145-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0146-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0147-formatDateTime": {
+    "value": "Sat 13 Sep 275760 05:45"
+  },
+  "toki-intl-case-0148-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0149-formatDateTime": {
+    "value": "Sat 13 Sep 275760 05:45"
+  },
+  "toki-intl-case-0150-formatDay": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0151-formatDay": {
+    "value": "Yesterday"
+  },
+  "toki-intl-case-0152-formatDay": {
+    "value": "Today"
+  },
+  "toki-intl-case-0153-formatDay": {
+    "value": "Tomorrow"
+  },
+  "toki-intl-case-0154-formatTime": {
+    "value": "23:59"
+  },
+  "toki-intl-case-0155-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0156-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0157-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0158-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0159-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0160-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0161-formatDay": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0162-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0163-zonedParts": {
+    "value": {
+      "year": 2027,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0164-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0165-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0166-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0167-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0168-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0169-formatDay": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0170-formatTime": {
+    "value": "12:00"
+  },
+  "toki-intl-case-0171-zonedParts": {
+    "value": {
+      "year": 2028,
+      "month": 2,
+      "day": 29,
+      "hour": 12,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0172-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0173-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0174-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0175-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0176-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0177-formatDay": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0178-formatTime": {
+    "value": "01:00"
+  },
+  "toki-intl-case-0179-zonedParts": {
+    "value": {
+      "year": 1970,
+      "month": 1,
+      "day": 1,
+      "hour": 1,
+      "minute": 0,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0180-utcOffsetMinutes": {
+    "value": 60
+  },
+  "toki-intl-case-0181-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0182-formatDateTime": {
+    "value": "Thu 1 Jan 1970 01:00"
+  },
+  "toki-intl-case-0183-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0184-formatDateTime": {
+    "value": "Thu 1 Jan 1970 01:00"
+  },
+  "toki-intl-case-0185-formatDay": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0186-formatTime": {
+    "value": "01:00"
+  },
+  "toki-intl-case-0187-zonedParts": {
+    "value": {
+      "year": 1968,
+      "month": 11,
+      "day": 27,
+      "hour": 1,
+      "minute": 0,
+      "second": 0,
+      "weekday": 3
+    }
+  },
+  "toki-intl-case-0188-utcOffsetMinutes": {
+    "value": 60
+  },
+  "toki-intl-case-0189-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0190-formatDateTime": {
+    "value": "Wed 27 Nov 1968 01:00"
+  },
+  "toki-intl-case-0191-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0192-formatDateTime": {
+    "value": "Wed 27 Nov 1968 01:00"
+  },
+  "toki-intl-case-0193-formatDay": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0194-formatTime": {
+    "value": "01:00"
+  },
+  "toki-intl-case-0195-zonedParts": {
+    "value": {
+      "year": 275760,
+      "month": 9,
+      "day": 13,
+      "hour": 1,
+      "minute": 0,
+      "second": 0,
+      "weekday": 6
+    }
+  },
+  "toki-intl-case-0196-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0197-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0198-formatDateTime": {
+    "value": "Sat 13 Sep 275760 01:00"
+  },
+  "toki-intl-case-0199-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0200-formatDateTime": {
+    "value": "Sat 13 Sep 275760 01:00"
+  },
+  "toki-intl-case-0201-formatDay": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0202-formatTime": {
+    "value": "00:59"
+  },
+  "toki-intl-case-0203-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 3,
+      "day": 29,
+      "hour": 0,
+      "minute": 59,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0204-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0205-formatDate": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0206-formatDateTime": {
+    "value": "Sun 29 Mar 00:59"
+  },
+  "toki-intl-case-0207-formatDate": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0208-formatDateTime": {
+    "value": "Sun 29 Mar 00:59"
+  },
+  "toki-intl-case-0209-formatDay": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0210-formatTime": {
+    "value": "02:00"
+  },
+  "toki-intl-case-0211-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 3,
+      "day": 29,
+      "hour": 2,
+      "minute": 0,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0212-utcOffsetMinutes": {
+    "value": 60
+  },
+  "toki-intl-case-0213-formatDate": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0214-formatDateTime": {
+    "value": "Sun 29 Mar 02:00"
+  },
+  "toki-intl-case-0215-formatDate": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0216-formatDateTime": {
+    "value": "Sun 29 Mar 02:00"
+  },
+  "toki-intl-case-0217-formatDay": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0218-formatTime": {
+    "value": "02:01"
+  },
+  "toki-intl-case-0219-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 3,
+      "day": 29,
+      "hour": 2,
+      "minute": 1,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0220-utcOffsetMinutes": {
+    "value": 60
+  },
+  "toki-intl-case-0221-formatDate": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0222-formatDateTime": {
+    "value": "Sun 29 Mar 02:01"
+  },
+  "toki-intl-case-0223-formatDate": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0224-formatDateTime": {
+    "value": "Sun 29 Mar 02:01"
+  },
+  "toki-intl-case-0225-formatDay": {
+    "value": "Sun 29 Mar"
+  },
+  "toki-intl-case-0226-formatTime": {
+    "value": "01:59"
+  },
+  "toki-intl-case-0227-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 10,
+      "day": 25,
+      "hour": 1,
+      "minute": 59,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0228-utcOffsetMinutes": {
+    "value": 60
+  },
+  "toki-intl-case-0229-formatDate": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0230-formatDateTime": {
+    "value": "Sun 25 Oct 01:59"
+  },
+  "toki-intl-case-0231-formatDate": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0232-formatDateTime": {
+    "value": "Sun 25 Oct 01:59"
+  },
+  "toki-intl-case-0233-formatDay": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0234-formatTime": {
+    "value": "01:00"
+  },
+  "toki-intl-case-0235-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 10,
+      "day": 25,
+      "hour": 1,
+      "minute": 0,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0236-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0237-formatDate": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0238-formatDateTime": {
+    "value": "Sun 25 Oct 01:00"
+  },
+  "toki-intl-case-0239-formatDate": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0240-formatDateTime": {
+    "value": "Sun 25 Oct 01:00"
+  },
+  "toki-intl-case-0241-formatDay": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0242-formatTime": {
+    "value": "01:01"
+  },
+  "toki-intl-case-0243-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 10,
+      "day": 25,
+      "hour": 1,
+      "minute": 1,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0244-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0245-formatDate": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0246-formatDateTime": {
+    "value": "Sun 25 Oct 01:01"
+  },
+  "toki-intl-case-0247-formatDate": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0248-formatDateTime": {
+    "value": "Sun 25 Oct 01:01"
+  },
+  "toki-intl-case-0249-formatDay": {
+    "value": "Sun 25 Oct"
+  },
+  "toki-intl-case-0250-formatDay": {
+    "value": "Yesterday"
+  },
+  "toki-intl-case-0251-formatDay": {
+    "value": "Today"
+  },
+  "toki-intl-case-0252-formatDay": {
+    "value": "Tomorrow"
+  },
+  "toki-intl-case-0253-formatTime": {
+    "value": "23:59"
+  },
+  "toki-intl-case-0254-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0255-utcOffsetMinutes": {
+    "value": -300
+  },
+  "toki-intl-case-0256-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0257-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0258-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0259-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0260-formatDay": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0261-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0262-zonedParts": {
+    "value": {
+      "year": 2027,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0263-utcOffsetMinutes": {
+    "value": -300
+  },
+  "toki-intl-case-0264-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0265-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0266-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0267-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0268-formatDay": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0269-formatTime": {
+    "value": "12:00"
+  },
+  "toki-intl-case-0270-zonedParts": {
+    "value": {
+      "year": 2028,
+      "month": 2,
+      "day": 29,
+      "hour": 12,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0271-utcOffsetMinutes": {
+    "value": -300
+  },
+  "toki-intl-case-0272-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0273-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0274-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0275-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0276-formatDay": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0277-formatTime": {
+    "value": "19:00"
+  },
+  "toki-intl-case-0278-zonedParts": {
+    "value": {
+      "year": 1969,
+      "month": 12,
+      "day": 31,
+      "hour": 19,
+      "minute": 0,
+      "second": 0,
+      "weekday": 3
+    }
+  },
+  "toki-intl-case-0279-utcOffsetMinutes": {
+    "value": -300
+  },
+  "toki-intl-case-0280-formatDate": {
+    "value": "Wed 31 Dec 1969"
+  },
+  "toki-intl-case-0281-formatDateTime": {
+    "value": "Wed 31 Dec 1969 19:00"
+  },
+  "toki-intl-case-0282-formatDate": {
+    "value": "Wed 31 Dec 1969"
+  },
+  "toki-intl-case-0283-formatDateTime": {
+    "value": "Wed 31 Dec 1969 19:00"
+  },
+  "toki-intl-case-0284-formatDay": {
+    "value": "Wed 31 Dec 1969"
+  },
+  "toki-intl-case-0285-formatTime": {
+    "value": "19:00"
+  },
+  "toki-intl-case-0286-zonedParts": {
+    "value": {
+      "year": 1968,
+      "month": 11,
+      "day": 26,
+      "hour": 19,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0287-utcOffsetMinutes": {
+    "value": -300
+  },
+  "toki-intl-case-0288-formatDate": {
+    "value": "Tue 26 Nov 1968"
+  },
+  "toki-intl-case-0289-formatDateTime": {
+    "value": "Tue 26 Nov 1968 19:00"
+  },
+  "toki-intl-case-0290-formatDate": {
+    "value": "Tue 26 Nov 1968"
+  },
+  "toki-intl-case-0291-formatDateTime": {
+    "value": "Tue 26 Nov 1968 19:00"
+  },
+  "toki-intl-case-0292-formatDay": {
+    "value": "Tue 26 Nov 1968"
+  },
+  "toki-intl-case-0293-formatTime": {
+    "value": "20:00"
+  },
+  "toki-intl-case-0294-zonedParts": {
+    "value": {
+      "year": 275760,
+      "month": 9,
+      "day": 12,
+      "hour": 20,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0295-utcOffsetMinutes": {
+    "value": -240
+  },
+  "toki-intl-case-0296-formatDate": {
+    "value": "Fri 12 Sep 275760"
+  },
+  "toki-intl-case-0297-formatDateTime": {
+    "value": "Fri 12 Sep 275760 20:00"
+  },
+  "toki-intl-case-0298-formatDate": {
+    "value": "Fri 12 Sep 275760"
+  },
+  "toki-intl-case-0299-formatDateTime": {
+    "value": "Fri 12 Sep 275760 20:00"
+  },
+  "toki-intl-case-0300-formatDay": {
+    "value": "Fri 12 Sep 275760"
+  },
+  "toki-intl-case-0301-formatTime": {
+    "value": "01:59"
+  },
+  "toki-intl-case-0302-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 3,
+      "day": 8,
+      "hour": 1,
+      "minute": 59,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0303-utcOffsetMinutes": {
+    "value": -300
+  },
+  "toki-intl-case-0304-formatDate": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0305-formatDateTime": {
+    "value": "Sun 8 Mar 01:59"
+  },
+  "toki-intl-case-0306-formatDate": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0307-formatDateTime": {
+    "value": "Sun 8 Mar 01:59"
+  },
+  "toki-intl-case-0308-formatDay": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0309-formatTime": {
+    "value": "03:00"
+  },
+  "toki-intl-case-0310-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 3,
+      "day": 8,
+      "hour": 3,
+      "minute": 0,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0311-utcOffsetMinutes": {
+    "value": -240
+  },
+  "toki-intl-case-0312-formatDate": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0313-formatDateTime": {
+    "value": "Sun 8 Mar 03:00"
+  },
+  "toki-intl-case-0314-formatDate": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0315-formatDateTime": {
+    "value": "Sun 8 Mar 03:00"
+  },
+  "toki-intl-case-0316-formatDay": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0317-formatTime": {
+    "value": "03:01"
+  },
+  "toki-intl-case-0318-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 3,
+      "day": 8,
+      "hour": 3,
+      "minute": 1,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0319-utcOffsetMinutes": {
+    "value": -240
+  },
+  "toki-intl-case-0320-formatDate": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0321-formatDateTime": {
+    "value": "Sun 8 Mar 03:01"
+  },
+  "toki-intl-case-0322-formatDate": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0323-formatDateTime": {
+    "value": "Sun 8 Mar 03:01"
+  },
+  "toki-intl-case-0324-formatDay": {
+    "value": "Sun 8 Mar"
+  },
+  "toki-intl-case-0325-formatTime": {
+    "value": "01:59"
+  },
+  "toki-intl-case-0326-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 11,
+      "day": 1,
+      "hour": 1,
+      "minute": 59,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0327-utcOffsetMinutes": {
+    "value": -240
+  },
+  "toki-intl-case-0328-formatDate": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0329-formatDateTime": {
+    "value": "Sun 1 Nov 01:59"
+  },
+  "toki-intl-case-0330-formatDate": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0331-formatDateTime": {
+    "value": "Sun 1 Nov 01:59"
+  },
+  "toki-intl-case-0332-formatDay": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0333-formatTime": {
+    "value": "01:00"
+  },
+  "toki-intl-case-0334-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 11,
+      "day": 1,
+      "hour": 1,
+      "minute": 0,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0335-utcOffsetMinutes": {
+    "value": -300
+  },
+  "toki-intl-case-0336-formatDate": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0337-formatDateTime": {
+    "value": "Sun 1 Nov 01:00"
+  },
+  "toki-intl-case-0338-formatDate": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0339-formatDateTime": {
+    "value": "Sun 1 Nov 01:00"
+  },
+  "toki-intl-case-0340-formatDay": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0341-formatTime": {
+    "value": "01:01"
+  },
+  "toki-intl-case-0342-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 11,
+      "day": 1,
+      "hour": 1,
+      "minute": 1,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0343-utcOffsetMinutes": {
+    "value": -300
+  },
+  "toki-intl-case-0344-formatDate": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0345-formatDateTime": {
+    "value": "Sun 1 Nov 01:01"
+  },
+  "toki-intl-case-0346-formatDate": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0347-formatDateTime": {
+    "value": "Sun 1 Nov 01:01"
+  },
+  "toki-intl-case-0348-formatDay": {
+    "value": "Sun 1 Nov"
+  },
+  "toki-intl-case-0349-formatDay": {
+    "value": "Yesterday"
+  },
+  "toki-intl-case-0350-formatDay": {
+    "value": "Today"
+  },
+  "toki-intl-case-0351-formatDay": {
+    "value": "Tomorrow"
+  },
+  "toki-intl-case-0352-formatTime": {
+    "value": "23:59"
+  },
+  "toki-intl-case-0353-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0354-utcOffsetMinutes": {
+    "value": 660
+  },
+  "toki-intl-case-0355-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0356-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0357-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0358-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0359-formatDay": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0360-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0361-zonedParts": {
+    "value": {
+      "year": 2027,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0362-utcOffsetMinutes": {
+    "value": 660
+  },
+  "toki-intl-case-0363-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0364-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0365-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0366-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0367-formatDay": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0368-formatTime": {
+    "value": "12:00"
+  },
+  "toki-intl-case-0369-zonedParts": {
+    "value": {
+      "year": 2028,
+      "month": 2,
+      "day": 29,
+      "hour": 12,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0370-utcOffsetMinutes": {
+    "value": 660
+  },
+  "toki-intl-case-0371-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0372-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0373-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0374-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0375-formatDay": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0376-formatTime": {
+    "value": "10:00"
+  },
+  "toki-intl-case-0377-zonedParts": {
+    "value": {
+      "year": 1970,
+      "month": 1,
+      "day": 1,
+      "hour": 10,
+      "minute": 0,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0378-utcOffsetMinutes": {
+    "value": 600
+  },
+  "toki-intl-case-0379-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0380-formatDateTime": {
+    "value": "Thu 1 Jan 1970 10:00"
+  },
+  "toki-intl-case-0381-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0382-formatDateTime": {
+    "value": "Thu 1 Jan 1970 10:00"
+  },
+  "toki-intl-case-0383-formatDay": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0384-formatTime": {
+    "value": "10:00"
+  },
+  "toki-intl-case-0385-zonedParts": {
+    "value": {
+      "year": 1968,
+      "month": 11,
+      "day": 27,
+      "hour": 10,
+      "minute": 0,
+      "second": 0,
+      "weekday": 3
+    }
+  },
+  "toki-intl-case-0386-utcOffsetMinutes": {
+    "value": 600
+  },
+  "toki-intl-case-0387-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0388-formatDateTime": {
+    "value": "Wed 27 Nov 1968 10:00"
+  },
+  "toki-intl-case-0389-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0390-formatDateTime": {
+    "value": "Wed 27 Nov 1968 10:00"
+  },
+  "toki-intl-case-0391-formatDay": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0392-formatTime": {
+    "value": "10:30"
+  },
+  "toki-intl-case-0393-zonedParts": {
+    "value": {
+      "year": 275760,
+      "month": 9,
+      "day": 13,
+      "hour": 10,
+      "minute": 30,
+      "second": 0,
+      "weekday": 6
+    }
+  },
+  "toki-intl-case-0394-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0395-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0396-formatDateTime": {
+    "value": "Sat 13 Sep 275760 10:30"
+  },
+  "toki-intl-case-0397-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0398-formatDateTime": {
+    "value": "Sat 13 Sep 275760 10:30"
+  },
+  "toki-intl-case-0399-formatDay": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0400-formatTime": {
+    "value": "01:59"
+  },
+  "toki-intl-case-0401-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 4,
+      "day": 5,
+      "hour": 1,
+      "minute": 59,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0402-utcOffsetMinutes": {
+    "value": 660
+  },
+  "toki-intl-case-0403-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0404-formatDateTime": {
+    "value": "Sun 5 Apr 01:59"
+  },
+  "toki-intl-case-0405-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0406-formatDateTime": {
+    "value": "Sun 5 Apr 01:59"
+  },
+  "toki-intl-case-0407-formatDay": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0408-formatTime": {
+    "value": "01:30"
+  },
+  "toki-intl-case-0409-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 4,
+      "day": 5,
+      "hour": 1,
+      "minute": 30,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0410-utcOffsetMinutes": {
+    "value": 630
+  },
+  "toki-intl-case-0411-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0412-formatDateTime": {
+    "value": "Sun 5 Apr 01:30"
+  },
+  "toki-intl-case-0413-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0414-formatDateTime": {
+    "value": "Sun 5 Apr 01:30"
+  },
+  "toki-intl-case-0415-formatDay": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0416-formatTime": {
+    "value": "01:31"
+  },
+  "toki-intl-case-0417-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 4,
+      "day": 5,
+      "hour": 1,
+      "minute": 31,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0418-utcOffsetMinutes": {
+    "value": 630
+  },
+  "toki-intl-case-0419-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0420-formatDateTime": {
+    "value": "Sun 5 Apr 01:31"
+  },
+  "toki-intl-case-0421-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0422-formatDateTime": {
+    "value": "Sun 5 Apr 01:31"
+  },
+  "toki-intl-case-0423-formatDay": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0424-formatTime": {
+    "value": "01:59"
+  },
+  "toki-intl-case-0425-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 10,
+      "day": 4,
+      "hour": 1,
+      "minute": 59,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0426-utcOffsetMinutes": {
+    "value": 630
+  },
+  "toki-intl-case-0427-formatDate": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0428-formatDateTime": {
+    "value": "Sun 4 Oct 01:59"
+  },
+  "toki-intl-case-0429-formatDate": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0430-formatDateTime": {
+    "value": "Sun 4 Oct 01:59"
+  },
+  "toki-intl-case-0431-formatDay": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0432-formatTime": {
+    "value": "02:30"
+  },
+  "toki-intl-case-0433-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 10,
+      "day": 4,
+      "hour": 2,
+      "minute": 30,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0434-utcOffsetMinutes": {
+    "value": 660
+  },
+  "toki-intl-case-0435-formatDate": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0436-formatDateTime": {
+    "value": "Sun 4 Oct 02:30"
+  },
+  "toki-intl-case-0437-formatDate": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0438-formatDateTime": {
+    "value": "Sun 4 Oct 02:30"
+  },
+  "toki-intl-case-0439-formatDay": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0440-formatTime": {
+    "value": "02:31"
+  },
+  "toki-intl-case-0441-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 10,
+      "day": 4,
+      "hour": 2,
+      "minute": 31,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0442-utcOffsetMinutes": {
+    "value": 660
+  },
+  "toki-intl-case-0443-formatDate": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0444-formatDateTime": {
+    "value": "Sun 4 Oct 02:31"
+  },
+  "toki-intl-case-0445-formatDate": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0446-formatDateTime": {
+    "value": "Sun 4 Oct 02:31"
+  },
+  "toki-intl-case-0447-formatDay": {
+    "value": "Sun 4 Oct"
+  },
+  "toki-intl-case-0448-formatDay": {
+    "value": "Yesterday"
+  },
+  "toki-intl-case-0449-formatDay": {
+    "value": "Today"
+  },
+  "toki-intl-case-0450-formatDay": {
+    "value": "Tomorrow"
+  },
+  "toki-intl-case-0451-formatTime": {
+    "value": "23:59"
+  },
+  "toki-intl-case-0452-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0453-utcOffsetMinutes": {
+    "value": 825
+  },
+  "toki-intl-case-0454-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0455-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0456-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0457-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0458-formatDay": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0459-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0460-zonedParts": {
+    "value": {
+      "year": 2027,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0461-utcOffsetMinutes": {
+    "value": 825
+  },
+  "toki-intl-case-0462-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0463-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0464-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0465-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0466-formatDay": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0467-formatTime": {
+    "value": "12:00"
+  },
+  "toki-intl-case-0468-zonedParts": {
+    "value": {
+      "year": 2028,
+      "month": 2,
+      "day": 29,
+      "hour": 12,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0469-utcOffsetMinutes": {
+    "value": 825
+  },
+  "toki-intl-case-0470-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0471-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0472-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0473-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0474-formatDay": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0475-formatTime": {
+    "value": "12:45"
+  },
+  "toki-intl-case-0476-zonedParts": {
+    "value": {
+      "year": 1970,
+      "month": 1,
+      "day": 1,
+      "hour": 12,
+      "minute": 45,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0477-utcOffsetMinutes": {
+    "value": 765
+  },
+  "toki-intl-case-0478-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0479-formatDateTime": {
+    "value": "Thu 1 Jan 1970 12:45"
+  },
+  "toki-intl-case-0480-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0481-formatDateTime": {
+    "value": "Thu 1 Jan 1970 12:45"
+  },
+  "toki-intl-case-0482-formatDay": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0483-formatTime": {
+    "value": "12:45"
+  },
+  "toki-intl-case-0484-zonedParts": {
+    "value": {
+      "year": 1968,
+      "month": 11,
+      "day": 27,
+      "hour": 12,
+      "minute": 45,
+      "second": 0,
+      "weekday": 3
+    }
+  },
+  "toki-intl-case-0485-utcOffsetMinutes": {
+    "value": 765
+  },
+  "toki-intl-case-0486-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0487-formatDateTime": {
+    "value": "Wed 27 Nov 1968 12:45"
+  },
+  "toki-intl-case-0488-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0489-formatDateTime": {
+    "value": "Wed 27 Nov 1968 12:45"
+  },
+  "toki-intl-case-0490-formatDay": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0491-formatTime": {
+    "value": "12:45"
+  },
+  "toki-intl-case-0492-zonedParts": {
+    "value": {
+      "year": 275760,
+      "month": 9,
+      "day": 13,
+      "hour": 12,
+      "minute": 45,
+      "second": 0,
+      "weekday": 6
+    }
+  },
+  "toki-intl-case-0493-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0494-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0495-formatDateTime": {
+    "value": "Sat 13 Sep 275760 12:45"
+  },
+  "toki-intl-case-0496-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0497-formatDateTime": {
+    "value": "Sat 13 Sep 275760 12:45"
+  },
+  "toki-intl-case-0498-formatDay": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0499-formatTime": {
+    "value": "03:44"
+  },
+  "toki-intl-case-0500-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 4,
+      "day": 5,
+      "hour": 3,
+      "minute": 44,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0501-utcOffsetMinutes": {
+    "value": 825
+  },
+  "toki-intl-case-0502-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0503-formatDateTime": {
+    "value": "Sun 5 Apr 03:44"
+  },
+  "toki-intl-case-0504-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0505-formatDateTime": {
+    "value": "Sun 5 Apr 03:44"
+  },
+  "toki-intl-case-0506-formatDay": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0507-formatTime": {
+    "value": "02:45"
+  },
+  "toki-intl-case-0508-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 4,
+      "day": 5,
+      "hour": 2,
+      "minute": 45,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0509-utcOffsetMinutes": {
+    "value": 765
+  },
+  "toki-intl-case-0510-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0511-formatDateTime": {
+    "value": "Sun 5 Apr 02:45"
+  },
+  "toki-intl-case-0512-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0513-formatDateTime": {
+    "value": "Sun 5 Apr 02:45"
+  },
+  "toki-intl-case-0514-formatDay": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0515-formatTime": {
+    "value": "02:46"
+  },
+  "toki-intl-case-0516-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 4,
+      "day": 5,
+      "hour": 2,
+      "minute": 46,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0517-utcOffsetMinutes": {
+    "value": 765
+  },
+  "toki-intl-case-0518-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0519-formatDateTime": {
+    "value": "Sun 5 Apr 02:46"
+  },
+  "toki-intl-case-0520-formatDate": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0521-formatDateTime": {
+    "value": "Sun 5 Apr 02:46"
+  },
+  "toki-intl-case-0522-formatDay": {
+    "value": "Sun 5 Apr"
+  },
+  "toki-intl-case-0523-formatTime": {
+    "value": "02:44"
+  },
+  "toki-intl-case-0524-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 9,
+      "day": 27,
+      "hour": 2,
+      "minute": 44,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0525-utcOffsetMinutes": {
+    "value": 765
+  },
+  "toki-intl-case-0526-formatDate": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0527-formatDateTime": {
+    "value": "Sun 27 Sep 02:44"
+  },
+  "toki-intl-case-0528-formatDate": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0529-formatDateTime": {
+    "value": "Sun 27 Sep 02:44"
+  },
+  "toki-intl-case-0530-formatDay": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0531-formatTime": {
+    "value": "03:45"
+  },
+  "toki-intl-case-0532-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 9,
+      "day": 27,
+      "hour": 3,
+      "minute": 45,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0533-utcOffsetMinutes": {
+    "value": 825
+  },
+  "toki-intl-case-0534-formatDate": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0535-formatDateTime": {
+    "value": "Sun 27 Sep 03:45"
+  },
+  "toki-intl-case-0536-formatDate": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0537-formatDateTime": {
+    "value": "Sun 27 Sep 03:45"
+  },
+  "toki-intl-case-0538-formatDay": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0539-formatTime": {
+    "value": "03:46"
+  },
+  "toki-intl-case-0540-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 9,
+      "day": 27,
+      "hour": 3,
+      "minute": 46,
+      "second": 0,
+      "weekday": 0
+    }
+  },
+  "toki-intl-case-0541-utcOffsetMinutes": {
+    "value": 825
+  },
+  "toki-intl-case-0542-formatDate": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0543-formatDateTime": {
+    "value": "Sun 27 Sep 03:46"
+  },
+  "toki-intl-case-0544-formatDate": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0545-formatDateTime": {
+    "value": "Sun 27 Sep 03:46"
+  },
+  "toki-intl-case-0546-formatDay": {
+    "value": "Sun 27 Sep"
+  },
+  "toki-intl-case-0547-formatDay": {
+    "value": "Yesterday"
+  },
+  "toki-intl-case-0548-formatDay": {
+    "value": "Today"
+  },
+  "toki-intl-case-0549-formatDay": {
+    "value": "Tomorrow"
+  },
+  "toki-intl-case-0550-formatTime": {
+    "value": "23:59"
+  },
+  "toki-intl-case-0551-zonedParts": {
+    "value": {
+      "year": 2026,
+      "month": 12,
+      "day": 31,
+      "hour": 23,
+      "minute": 59,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0552-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0553-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0554-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0555-formatDate": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0556-formatDateTime": {
+    "value": "Thu 31 Dec 23:59"
+  },
+  "toki-intl-case-0557-formatDay": {
+    "value": "Thu 31 Dec"
+  },
+  "toki-intl-case-0558-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0559-zonedParts": {
+    "value": {
+      "year": 2027,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 5
+    }
+  },
+  "toki-intl-case-0560-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0561-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0562-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0563-formatDate": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0564-formatDateTime": {
+    "value": "Fri 1 Jan 2027 00:00"
+  },
+  "toki-intl-case-0565-formatDay": {
+    "value": "Fri 1 Jan 2027"
+  },
+  "toki-intl-case-0566-formatTime": {
+    "value": "12:00"
+  },
+  "toki-intl-case-0567-zonedParts": {
+    "value": {
+      "year": 2028,
+      "month": 2,
+      "day": 29,
+      "hour": 12,
+      "minute": 0,
+      "second": 0,
+      "weekday": 2
+    }
+  },
+  "toki-intl-case-0568-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0569-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0570-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0571-formatDate": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0572-formatDateTime": {
+    "value": "Tue 29 Feb 2028 12:00"
+  },
+  "toki-intl-case-0573-formatDay": {
+    "value": "Tue 29 Feb 2028"
+  },
+  "toki-intl-case-0574-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0575-zonedParts": {
+    "value": {
+      "year": 1970,
+      "month": 1,
+      "day": 1,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 4
+    }
+  },
+  "toki-intl-case-0576-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0577-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0578-formatDateTime": {
+    "value": "Thu 1 Jan 1970 00:00"
+  },
+  "toki-intl-case-0579-formatDate": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0580-formatDateTime": {
+    "value": "Thu 1 Jan 1970 00:00"
+  },
+  "toki-intl-case-0581-formatDay": {
+    "value": "Thu 1 Jan 1970"
+  },
+  "toki-intl-case-0582-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0583-zonedParts": {
+    "value": {
+      "year": 1968,
+      "month": 11,
+      "day": 27,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 3
+    }
+  },
+  "toki-intl-case-0584-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0585-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0586-formatDateTime": {
+    "value": "Wed 27 Nov 1968 00:00"
+  },
+  "toki-intl-case-0587-formatDate": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0588-formatDateTime": {
+    "value": "Wed 27 Nov 1968 00:00"
+  },
+  "toki-intl-case-0589-formatDay": {
+    "value": "Wed 27 Nov 1968"
+  },
+  "toki-intl-case-0590-formatTime": {
+    "value": "00:00"
+  },
+  "toki-intl-case-0591-zonedParts": {
+    "value": {
+      "year": 275760,
+      "month": 9,
+      "day": 13,
+      "hour": 0,
+      "minute": 0,
+      "second": 0,
+      "weekday": 6
+    }
+  },
+  "toki-intl-case-0592-utcOffsetMinutes": {
+    "value": 0
+  },
+  "toki-intl-case-0593-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0594-formatDateTime": {
+    "value": "Sat 13 Sep 275760 00:00"
+  },
+  "toki-intl-case-0595-formatDate": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0596-formatDateTime": {
+    "value": "Sat 13 Sep 275760 00:00"
+  },
+  "toki-intl-case-0597-formatDay": {
+    "value": "Sat 13 Sep 275760"
+  },
+  "toki-intl-case-0598-formatDay": {
+    "value": "Yesterday"
+  },
+  "toki-intl-case-0599-formatDay": {
+    "value": "Today"
+  },
+  "toki-intl-case-0600-formatDay": {
+    "value": "Tomorrow"
+  },
+  "toki-intl-case-0601-formatTime": {
+    "value": null
+  },
+  "toki-intl-case-0602-zonedParts": {
+    "value": null
+  },
+  "toki-intl-case-0603-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0604-formatDate": {
+    "value": null
+  },
+  "toki-intl-case-0605-formatDay": {
+    "value": null
+  },
+  "toki-intl-case-0606-formatDateTime": {
+    "value": null
+  },
+  "toki-intl-case-0607-atLocalTime": {
+    "value": null
+  },
+  "toki-intl-case-0608-quickTimeChoices": {
+    "error": "Unknown time zone: \"Mars/Phobos\""
+  },
+  "toki-intl-case-0609-validateDateTime": {
+    "error": "Unknown time zone: \"Mars/Phobos\""
+  },
+  "toki-intl-case-0610-validateDateNotPast": {
+    "error": "Unknown time zone: \"Mars/Phobos\""
+  },
+  "toki-intl-case-0611-formatTime": {
+    "value": null
+  },
+  "toki-intl-case-0612-zonedParts": {
+    "value": null
+  },
+  "toki-intl-case-0613-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0614-formatDate": {
+    "value": null
+  },
+  "toki-intl-case-0615-formatDay": {
+    "value": null
+  },
+  "toki-intl-case-0616-formatDateTime": {
+    "value": null
+  },
+  "toki-intl-case-0617-atLocalTime": {
+    "value": null
+  },
+  "toki-intl-case-0618-quickTimeChoices": {
+    "error": "Unknown time zone: \"\""
+  },
+  "toki-intl-case-0619-validateDateTime": {
+    "error": "Unknown time zone: \"\""
+  },
+  "toki-intl-case-0620-validateDateNotPast": {
+    "error": "Unknown time zone: \"\""
+  },
+  "toki-intl-case-0621-formatTime": {
+    "value": null
+  },
+  "toki-intl-case-0622-zonedParts": {
+    "value": null
+  },
+  "toki-intl-case-0623-utcOffsetMinutes": {
+    "value": null
+  },
+  "toki-intl-case-0624-formatDate": {
+    "value": null
+  },
+  "toki-intl-case-0625-formatDay": {
+    "value": null
+  },
+  "toki-intl-case-0626-formatDateTime": {
+    "value": null
+  },
+  "toki-intl-case-0627-atLocalTime": {
+    "value": null
+  },
+  "toki-intl-case-0628-quickTimeChoices": {
+    "error": "Unknown time zone: \"+07:00\""
+  },
+  "toki-intl-case-0629-validateDateTime": {
+    "error": "Unknown time zone: \"+07:00\""
+  },
+  "toki-intl-case-0630-validateDateNotPast": {
+    "error": "Unknown time zone: \"+07:00\""
+  },
+  "toki-intl-case-0631-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0632-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0633-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0634-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0635-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0636-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0637-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0638-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0639-isValidTimeZone": {
+    "value": false
+  },
+  "toki-intl-case-0640-isValidTimeZone": {
+    "value": false
+  },
+  "toki-intl-case-0641-isValidTimeZone": {
+    "value": false
+  },
+  "toki-intl-case-0642-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0643-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0644-isValidTimeZone": {
+    "value": true
+  },
+  "toki-intl-case-0645-atLocalTime": {
+    "value": 1781456400000
+  },
+  "toki-intl-case-0646-atLocalTime": {
+    "value": 1781465400000
+  },
+  "toki-intl-case-0647-atLocalTime": {
+    "value": 1781488800000
+  },
+  "toki-intl-case-0648-atLocalTime": {
+    "value": 1781510400000
+  },
+  "toki-intl-case-0649-atLocalTime": {
+    "value": 1781542800000
+  },
+  "toki-intl-case-0650-atLocalTime": {
+    "value": 1781551800000
+  },
+  "toki-intl-case-0651-atLocalTime": {
+    "value": 1781575200000
+  },
+  "toki-intl-case-0652-atLocalTime": {
+    "value": 1781596800000
+  },
+  "toki-intl-case-0653-atLocalTime": {
+    "value": 1781461800000
+  },
+  "toki-intl-case-0654-atLocalTime": {
+    "value": 1781470800000
+  },
+  "toki-intl-case-0655-atLocalTime": {
+    "value": 1781494200000
+  },
+  "toki-intl-case-0656-atLocalTime": {
+    "value": 1781515800000
+  },
+  "toki-intl-case-0657-atLocalTime": {
+    "value": 1781548200000
+  },
+  "toki-intl-case-0658-atLocalTime": {
+    "value": 1781557200000
+  },
+  "toki-intl-case-0659-atLocalTime": {
+    "value": 1781580600000
+  },
+  "toki-intl-case-0660-atLocalTime": {
+    "value": 1781602200000
+  },
+  "toki-intl-case-0661-atLocalTime": {
+    "value": 1781460900000
+  },
+  "toki-intl-case-0662-atLocalTime": {
+    "value": 1781469900000
+  },
+  "toki-intl-case-0663-atLocalTime": {
+    "value": 1781493300000
+  },
+  "toki-intl-case-0664-atLocalTime": {
+    "value": 1781514900000
+  },
+  "toki-intl-case-0665-atLocalTime": {
+    "value": 1781547300000
+  },
+  "toki-intl-case-0666-atLocalTime": {
+    "value": 1781556300000
+  },
+  "toki-intl-case-0667-atLocalTime": {
+    "value": 1781579700000
+  },
+  "toki-intl-case-0668-atLocalTime": {
+    "value": 1781601300000
+  },
+  "toki-intl-case-0669-atLocalTime": {
+    "value": 1781478000000
+  },
+  "toki-intl-case-0670-atLocalTime": {
+    "value": 1781487000000
+  },
+  "toki-intl-case-0671-atLocalTime": {
+    "value": 1781510400000
+  },
+  "toki-intl-case-0672-atLocalTime": {
+    "value": 1781532000000
+  },
+  "toki-intl-case-0673-atLocalTime": {
+    "value": 1781564400000
+  },
+  "toki-intl-case-0674-atLocalTime": {
+    "value": 1781573400000
+  },
+  "toki-intl-case-0675-atLocalTime": {
+    "value": 1781596800000
+  },
+  "toki-intl-case-0676-atLocalTime": {
+    "value": 1781618400000
+  },
+  "toki-intl-case-0677-atLocalTime": {
+    "value": 1774742400000
+  },
+  "toki-intl-case-0678-atLocalTime": {
+    "value": 1774747800000
+  },
+  "toki-intl-case-0679-atLocalTime": {
+    "value": 1774771200000
+  },
+  "toki-intl-case-0680-atLocalTime": {
+    "value": 1774792800000
+  },
+  "toki-intl-case-0681-atLocalTime": {
+    "value": 1774825200000
+  },
+  "toki-intl-case-0682-atLocalTime": {
+    "value": 1774834200000
+  },
+  "toki-intl-case-0683-atLocalTime": {
+    "value": 1774857600000
+  },
+  "toki-intl-case-0684-atLocalTime": {
+    "value": 1774879200000
+  },
+  "toki-intl-case-0685-atLocalTime": {
+    "value": 1792882800000
+  },
+  "toki-intl-case-0686-atLocalTime": {
+    "value": 1792895400000
+  },
+  "toki-intl-case-0687-atLocalTime": {
+    "value": 1792918800000
+  },
+  "toki-intl-case-0688-atLocalTime": {
+    "value": 1792940400000
+  },
+  "toki-intl-case-0689-atLocalTime": {
+    "value": 1792972800000
+  },
+  "toki-intl-case-0690-atLocalTime": {
+    "value": 1792981800000
+  },
+  "toki-intl-case-0691-atLocalTime": {
+    "value": 1793005200000
+  },
+  "toki-intl-case-0692-atLocalTime": {
+    "value": 1793026800000
+  },
+  "toki-intl-case-0693-atLocalTime": {
+    "value": 1781496000000
+  },
+  "toki-intl-case-0694-atLocalTime": {
+    "value": 1781505000000
+  },
+  "toki-intl-case-0695-atLocalTime": {
+    "value": 1781528400000
+  },
+  "toki-intl-case-0696-atLocalTime": {
+    "value": 1781550000000
+  },
+  "toki-intl-case-0697-atLocalTime": {
+    "value": 1781582400000
+  },
+  "toki-intl-case-0698-atLocalTime": {
+    "value": 1781591400000
+  },
+  "toki-intl-case-0699-atLocalTime": {
+    "value": 1781614800000
+  },
+  "toki-intl-case-0700-atLocalTime": {
+    "value": 1781636400000
+  },
+  "toki-intl-case-0701-atLocalTime": {
+    "value": 1772946000000
+  },
+  "toki-intl-case-0702-atLocalTime": {
+    "value": 1772953200000
+  },
+  "toki-intl-case-0703-atLocalTime": {
+    "value": 1772974800000
+  },
+  "toki-intl-case-0704-atLocalTime": {
+    "value": 1772996400000
+  },
+  "toki-intl-case-0705-atLocalTime": {
+    "value": 1773028800000
+  },
+  "toki-intl-case-0706-atLocalTime": {
+    "value": 1773037800000
+  },
+  "toki-intl-case-0707-atLocalTime": {
+    "value": 1773061200000
+  },
+  "toki-intl-case-0708-atLocalTime": {
+    "value": 1773082800000
+  },
+  "toki-intl-case-0709-atLocalTime": {
+    "value": 1793505600000
+  },
+  "toki-intl-case-0710-atLocalTime": {
+    "value": 1793518200000
+  },
+  "toki-intl-case-0711-atLocalTime": {
+    "value": 1793541600000
+  },
+  "toki-intl-case-0712-atLocalTime": {
+    "value": 1793563200000
+  },
+  "toki-intl-case-0713-atLocalTime": {
+    "value": 1793595600000
+  },
+  "toki-intl-case-0714-atLocalTime": {
+    "value": 1793604600000
+  },
+  "toki-intl-case-0715-atLocalTime": {
+    "value": 1793628000000
+  },
+  "toki-intl-case-0716-atLocalTime": {
+    "value": 1793649600000
+  },
+  "toki-intl-case-0717-atLocalTime": {
+    "value": 1781443800000
+  },
+  "toki-intl-case-0718-atLocalTime": {
+    "value": 1781452800000
+  },
+  "toki-intl-case-0719-atLocalTime": {
+    "value": 1781476200000
+  },
+  "toki-intl-case-0720-atLocalTime": {
+    "value": 1781497800000
+  },
+  "toki-intl-case-0721-atLocalTime": {
+    "value": 1781530200000
+  },
+  "toki-intl-case-0722-atLocalTime": {
+    "value": 1781539200000
+  },
+  "toki-intl-case-0723-atLocalTime": {
+    "value": 1781562600000
+  },
+  "toki-intl-case-0724-atLocalTime": {
+    "value": 1781584200000
+  },
+  "toki-intl-case-0725-atLocalTime": {
+    "value": 1775307600000
+  },
+  "toki-intl-case-0726-atLocalTime": {
+    "value": 1775318400000
+  },
+  "toki-intl-case-0727-atLocalTime": {
+    "value": 1775341800000
+  },
+  "toki-intl-case-0728-atLocalTime": {
+    "value": 1775363400000
+  },
+  "toki-intl-case-0729-atLocalTime": {
+    "value": 1775395800000
+  },
+  "toki-intl-case-0730-atLocalTime": {
+    "value": 1775404800000
+  },
+  "toki-intl-case-0731-atLocalTime": {
+    "value": 1775428200000
+  },
+  "toki-intl-case-0732-atLocalTime": {
+    "value": 1775449800000
+  },
+  "toki-intl-case-0733-atLocalTime": {
+    "value": 1791034200000
+  },
+  "toki-intl-case-0734-atLocalTime": {
+    "value": 1791041400000
+  },
+  "toki-intl-case-0735-atLocalTime": {
+    "value": 1791064800000
+  },
+  "toki-intl-case-0736-atLocalTime": {
+    "value": 1791086400000
+  },
+  "toki-intl-case-0737-atLocalTime": {
+    "value": 1791118800000
+  },
+  "toki-intl-case-0738-atLocalTime": {
+    "value": 1791127800000
+  },
+  "toki-intl-case-0739-atLocalTime": {
+    "value": 1791151200000
+  },
+  "toki-intl-case-0740-atLocalTime": {
+    "value": 1791172800000
+  },
+  "toki-intl-case-0741-atLocalTime": {
+    "value": 1781522100000
+  },
+  "toki-intl-case-0742-atLocalTime": {
+    "value": 1781531100000
+  },
+  "toki-intl-case-0743-atLocalTime": {
+    "value": 1781554500000
+  },
+  "toki-intl-case-0744-atLocalTime": {
+    "value": 1781576100000
+  },
+  "toki-intl-case-0745-atLocalTime": {
+    "value": 1781608500000
+  },
+  "toki-intl-case-0746-atLocalTime": {
+    "value": 1781617500000
+  },
+  "toki-intl-case-0747-atLocalTime": {
+    "value": 1781640900000
+  },
+  "toki-intl-case-0748-atLocalTime": {
+    "value": 1781662500000
+  },
+  "toki-intl-case-0749-atLocalTime": {
+    "value": 1775297700000
+  },
+  "toki-intl-case-0750-atLocalTime": {
+    "value": 1775306700000
+  },
+  "toki-intl-case-0751-atLocalTime": {
+    "value": 1775333700000
+  },
+  "toki-intl-case-0752-atLocalTime": {
+    "value": 1775355300000
+  },
+  "toki-intl-case-0753-atLocalTime": {
+    "value": 1775387700000
+  },
+  "toki-intl-case-0754-atLocalTime": {
+    "value": 1775396700000
+  },
+  "toki-intl-case-0755-atLocalTime": {
+    "value": 1775420100000
+  },
+  "toki-intl-case-0756-atLocalTime": {
+    "value": 1775441700000
+  },
+  "toki-intl-case-0757-atLocalTime": {
+    "value": 1790421300000
+  },
+  "toki-intl-case-0758-atLocalTime": {
+    "value": 1790430300000
+  },
+  "toki-intl-case-0759-atLocalTime": {
+    "value": 1790450100000
+  },
+  "toki-intl-case-0760-atLocalTime": {
+    "value": 1790471700000
+  },
+  "toki-intl-case-0761-atLocalTime": {
+    "value": 1790504100000
+  },
+  "toki-intl-case-0762-atLocalTime": {
+    "value": 1790513100000
+  },
+  "toki-intl-case-0763-atLocalTime": {
+    "value": 1790536500000
+  },
+  "toki-intl-case-0764-atLocalTime": {
+    "value": 1790558100000
+  },
+  "toki-intl-case-0765-atLocalTime": {
+    "value": 1781481600000
+  },
+  "toki-intl-case-0766-atLocalTime": {
+    "value": 1781490600000
+  },
+  "toki-intl-case-0767-atLocalTime": {
+    "value": 1781514000000
+  },
+  "toki-intl-case-0768-atLocalTime": {
+    "value": 1781535600000
+  },
+  "toki-intl-case-0769-atLocalTime": {
+    "value": 1781568000000
+  },
+  "toki-intl-case-0770-atLocalTime": {
+    "value": 1781577000000
+  },
+  "toki-intl-case-0771-atLocalTime": {
+    "value": 1781600400000
+  },
+  "toki-intl-case-0772-atLocalTime": {
+    "value": 1781622000000
+  },
+  "toki-intl-case-0773-atLocalTime": {
+    "value": null
+  },
+  "toki-intl-case-0774-atLocalTime": {
+    "value": null
+  },
+  "toki-intl-case-0775-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781492400000
+      },
+      {
+        "id": "today1500",
+        "at": 1781510400000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781575200000
+      }
+    ]
+  },
+  "toki-intl-case-0776-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781557200000
+      },
+      {
+        "id": "today1500",
+        "at": 1781596800000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781661600000
+      }
+    ]
+  },
+  "toki-intl-case-0777-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781492400000
+      },
+      {
+        "id": "today1500",
+        "at": 1781515800000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781580600000
+      }
+    ]
+  },
+  "toki-intl-case-0778-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781557200000
+      },
+      {
+        "id": "today1500",
+        "at": 1781602200000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781667000000
+      }
+    ]
+  },
+  "toki-intl-case-0779-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781492400000
+      },
+      {
+        "id": "today1500",
+        "at": 1781514900000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781579700000
+      }
+    ]
+  },
+  "toki-intl-case-0780-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781557200000
+      },
+      {
+        "id": "today1500",
+        "at": 1781601300000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781666100000
+      }
+    ]
+  },
+  "toki-intl-case-0781-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781492400000
+      },
+      {
+        "id": "today1500",
+        "at": 1781532000000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781596800000
+      }
+    ]
+  },
+  "toki-intl-case-0782-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781557200000
+      },
+      {
+        "id": "in3Hours",
+        "at": 1781564400000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781596800000
+      }
+    ]
+  },
+  "toki-intl-case-0783-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1774749600000
+      },
+      {
+        "id": "today1500",
+        "at": 1774792800000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1774857600000
+      }
+    ]
+  },
+  "toki-intl-case-0784-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1792893600000
+      },
+      {
+        "id": "today1500",
+        "at": 1792940400000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1793005200000
+      }
+    ]
+  },
+  "toki-intl-case-0785-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781492400000
+      },
+      {
+        "id": "in3Hours",
+        "at": 1781499600000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781528400000
+      }
+    ]
+  },
+  "toki-intl-case-0786-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781557200000
+      },
+      {
+        "id": "in3Hours",
+        "at": 1781564400000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781614800000
+      }
+    ]
+  },
+  "toki-intl-case-0787-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1772956800000
+      },
+      {
+        "id": "today1500",
+        "at": 1772996400000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1773061200000
+      }
+    ]
+  },
+  "toki-intl-case-0788-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1793516400000
+      },
+      {
+        "id": "today1500",
+        "at": 1793563200000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1793628000000
+      }
+    ]
+  },
+  "toki-intl-case-0789-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781492400000
+      },
+      {
+        "id": "today1500",
+        "at": 1781497800000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781562600000
+      }
+    ]
+  },
+  "toki-intl-case-0790-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781557200000
+      },
+      {
+        "id": "today1500",
+        "at": 1781584200000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781649000000
+      }
+    ]
+  },
+  "toki-intl-case-0791-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1775318400000
+      },
+      {
+        "id": "today1500",
+        "at": 1775363400000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1775428200000
+      }
+    ]
+  },
+  "toki-intl-case-0792-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1791045000000
+      },
+      {
+        "id": "today1500",
+        "at": 1791086400000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1791151200000
+      }
+    ]
+  },
+  "toki-intl-case-0793-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781492400000
+      },
+      {
+        "id": "today1500",
+        "at": 1781489700000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781554500000
+      }
+    ]
+  },
+  "toki-intl-case-0794-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781557200000
+      },
+      {
+        "id": "today1500",
+        "at": 1781576100000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781640900000
+      }
+    ]
+  },
+  "toki-intl-case-0795-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1775314800000
+      },
+      {
+        "id": "today1500",
+        "at": 1775355300000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1775420100000
+      }
+    ]
+  },
+  "toki-intl-case-0796-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1790434800000
+      },
+      {
+        "id": "today1500",
+        "at": 1790471700000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1790536500000
+      }
+    ]
+  },
+  "toki-intl-case-0797-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781492400000
+      },
+      {
+        "id": "today1500",
+        "at": 1781535600000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781600400000
+      }
+    ]
+  },
+  "toki-intl-case-0798-quickTimeChoices": {
+    "value": [
+      {
+        "id": "in1Hour",
+        "at": 1781557200000
+      },
+      {
+        "id": "in3Hours",
+        "at": 1781564400000
+      },
+      {
+        "id": "tomorrow0900",
+        "at": 1781600400000
+      }
+    ]
+  },
+  "toki-intl-case-0799-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "invalid",
+      "field": "time"
+    }
+  },
+  "toki-intl-case-0800-validateDateNotPast": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0801-validateDateTime": {
+    "value": {
+      "ok": true,
+      "at": 1792888200000
+    }
+  },
+  "toki-intl-case-0802-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2026-10-25"
+    }
+  },
+  "toki-intl-case-0803-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "invalid",
+      "field": "time"
+    }
+  },
+  "toki-intl-case-0804-validateDateNotPast": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0805-validateDateTime": {
+    "value": {
+      "ok": true,
+      "at": 1793511000000
+    }
+  },
+  "toki-intl-case-0806-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2026-11-01"
+    }
+  },
+  "toki-intl-case-0807-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "invalid",
+      "field": "time"
+    }
+  },
+  "toki-intl-case-0808-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2026-10-04"
+    }
+  },
+  "toki-intl-case-0809-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0810-validateDateNotPast": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0811-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "invalid",
+      "field": "time"
+    }
+  },
+  "toki-intl-case-0812-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2026-09-27"
+    }
+  },
+  "toki-intl-case-0813-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0814-validateDateNotPast": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0815-validateDateTime": {
+    "value": {
+      "ok": true,
+      "at": 1796090400000
+    }
+  },
+  "toki-intl-case-0816-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2026-12-01"
+    }
+  },
+  "toki-intl-case-0817-validateDateTime": {
+    "value": {
+      "ok": true,
+      "at": 1796094900000
+    }
+  },
+  "toki-intl-case-0818-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2026-12-01"
+    }
+  },
+  "toki-intl-case-0819-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0820-validateDateNotPast": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0821-validateDateTime": {
+    "value": {
+      "ok": true,
+      "at": 1835481540000
+    }
+  },
+  "toki-intl-case-0822-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2028-02-29"
+    }
+  },
+  "toki-intl-case-0823-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "invalid",
+      "field": "date"
+    }
+  },
+  "toki-intl-case-0824-validateDateNotPast": {
+    "value": {
+      "ok": false,
+      "reason": "invalid"
+    }
+  },
+  "toki-intl-case-0825-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "invalid",
+      "field": "time"
+    }
+  },
+  "toki-intl-case-0826-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2027-01-01"
+    }
+  },
+  "toki-intl-case-0827-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "required",
+      "field": "date"
+    }
+  },
+  "toki-intl-case-0828-validateDateTime": {
+    "value": {
+      "ok": false,
+      "reason": "required",
+      "field": "time"
+    }
+  },
+  "toki-intl-case-0829-validateDateNotPast": {
+    "value": {
+      "ok": false,
+      "reason": "required"
+    }
+  },
+  "toki-intl-case-0830-validateDateNotPast": {
+    "value": {
+      "ok": true,
+      "date": "2026-06-15"
+    }
+  },
+  "toki-intl-case-0831-validateDateNotPast": {
+    "value": {
+      "ok": false,
+      "reason": "past"
+    }
+  },
+  "toki-intl-case-0832-formatNumber": {
+    "value": "0"
+  },
+  "toki-intl-case-0833-formatNumber": {
+    "value": "999"
+  },
+  "toki-intl-case-0834-formatNumber": {
+    "value": "1,000"
+  },
+  "toki-intl-case-0835-formatNumber": {
+    "value": "1,234,567"
+  },
+  "toki-intl-case-0836-formatNumber": {
+    "value": "-42"
+  },
+  "toki-intl-case-0837-formatNumber": {
+    "value": "3.5"
+  },
+  "toki-intl-case-0838-formatNumber": {
+    "value": "0"
+  },
+  "toki-intl-case-0839-formatNumber": {
+    "value": "999"
+  },
+  "toki-intl-case-0840-formatNumber": {
+    "value": "1.000"
+  },
+  "toki-intl-case-0841-formatNumber": {
+    "value": "1.234.567"
+  },
+  "toki-intl-case-0842-formatNumber": {
+    "value": "-42"
+  },
+  "toki-intl-case-0843-formatNumber": {
+    "value": "3,5"
+  },
+  "toki-intl-case-0844-collatorCompare": {
+    "value": -1
+  },
+  "toki-intl-case-0845-collatorCompare": {
+    "value": 1
+  },
+  "toki-intl-case-0846-collatorCompare": {
+    "value": 1
+  }
+}
