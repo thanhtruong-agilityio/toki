@@ -2,7 +2,7 @@
 Ticket: TOKI-153
 Spec: docs/specs/2026-11-30-mobile-boundary-rules-design.md
 Version: c70134a (the merge commit of PR #531)
-Environment: rows T1 to T13, T15 and T17 ran in a clone of the repository at the Version (Linux, Node 22, pnpm 12.21.0, `pnpm install --frozen-lockfile`), lint rows through `ESLint.lintText` with the real `eslint.config.js`; T14 and the type check half of T17 read the CI jobs of the merge commit; T16 reads `git diff`
+Environment: rows T1 to T13, T15 and T17 ran in a clone of the repository at the Version (Linux, Node 22, pnpm 12.21.0, `pnpm install --frozen-lockfile`), lint rows through `ESLint.lintText` with the real `eslint.config.js`; T14 reads the CI jobs of the merge commit and the type check half of T17 ran on the Mac; T16 reads `git diff`
 
 Role: Dev is Huy Nguyen with Claude. QA is Huy Nguyen. Claude drafted the rows; the QA approved all 17 in chat on 2026-12-02 before any row was run. Claude ran every row for the QA.
 
@@ -35,4 +35,4 @@ The output of each row is in `docs/qa/TOKI-153.evidence.txt`, under the heading 
 ## Result notes
 - T2: Fail on 2026-12-02. Four of the five forms are reported as expected. The fifth, `../../src/../web/x` (a climb through another folder first), is also reported, while the row and spec R2 say it is not caught and is left to review. The code is stricter than the spec: the relative form of `eslint.config.js` (`relativeWebRegex`, `^\.{1,2}/(.*/)?web(/|$)`) matches a `web` segment after any path, and its comment says so. Nothing is missing from the boundary; the spec sentence and the row are out of date. The fix is a spec change, not a code change: R2 and its design line say the form is also caught, and T2 is run again.
 - T16: the diff has one numbered item added and the heading line `Three rules, enforced by lint` changed to `Four rules`, which the added item needs; the three existing items are unchanged word for word.
-- T17: `pnpm typecheck` fails locally only in `apps/server`, which #531 does not touch (the sandbox install lacks the `@fastify/websocket` type augmentation); the other eight packages pass, and the CI `type check` job on the Version is success. `pnpm format:check` exits 0.
+- T17: `pnpm typecheck` exits 0 on the Mac for every package at the Version; on the Linux sandbox only `apps/server` fails (the sandbox install lacks the `@fastify/websocket` type augmentation; #531 does not touch it), and the CI `type check` job on the Version is success. `pnpm format:check` exits 0.

@@ -1,6 +1,6 @@
 # Evidence for docs/qa/TOKI-153.md
 
-Version: c70134a (the merge commit of PR #531). Base: 85d112d (main before the merge). Run on 2026-12-02 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat. Rows T1 to T13, T15 and T17: a clone checked out at the Version, `pnpm install --frozen-lockfile`; each lint row passes a made-up file text to `ESLint.lintText` with a path under the package named in brackets, using the real `eslint.config.js` (no file is written to the tree). The script is a scratch file outside the repository. T14 and the type check half of T17 read the CI jobs of the merge commit.
+Version: c70134a (the merge commit of PR #531). Base: 85d112d (main before the merge). Run on 2026-12-02 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat. Rows T1 to T13, T15 and T17: a clone checked out at the Version, `pnpm install --frozen-lockfile`; each lint row passes a made-up file text to `ESLint.lintText` with a path under the package named in brackets, using the real `eslint.config.js` (no file is written to the tree). The script is a scratch file outside the repository. T14 reads the CI jobs of the merge commit; the type check half of T17 ran on the Mac.
 
 ## T1
 - import "react-dom" [apps/mobile/src/qa-case.ts]
@@ -347,18 +347,9 @@ index 521fb09..3b6968b 100644
  
 
 ## T17
---- pnpm -r --no-bail typecheck (every package, so one failure does not stop the others)
-packages/tokens typecheck: Done
-packages/i18n typecheck: Done
-packages/platform typecheck: Done
-packages/shared typecheck: Done
-apps/mobile typecheck: Done
-packages/ui-web typecheck: Done
-packages/client-core typecheck: Done
-apps/web typecheck: Done
-apps/server typecheck: Failed
---- apps/server, local: tsc cannot see the `wsHandler` route option that @fastify/websocket adds (src/modules/realtime/handshake.ts, tests/realtime/library.test.ts). PR #531 changes no file of apps/server; the cloud sandbox install is what lacks the type augmentation.
---- the CI job `type check` on the Version, c70134a91b2cb77229384c640f8cf3e5977c96fb: success (listed under T14)
+--- pnpm typecheck, on the Mac, after pnpm install --frozen-lockfile at the Version c70134a:
+$ corepack pnpm typecheck    every package ends "typecheck: Done"    exit 0
+(On the Linux sandbox, apps/server alone fails, because the sandbox install lacks the type augmentation of @fastify/websocket; #531 changes no file of apps/server. The CI job `type check` on the Version is also success, listed under T14.)
 --- pnpm format:check (the scratch folder is outside the repository)
 $ prettier --check .
 Checking formatting...
