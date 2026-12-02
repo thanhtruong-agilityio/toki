@@ -1,6 +1,6 @@
 # Evidence for docs/qa/TOKI-151.md
 
-Version: 1a1df8a (the merge commit of PR #534). Base: c70134a (main before the merge). Run on 2026-12-02 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat. Rows T1 to T6: the cases read through `tsx` from `apps/mobile/src/dev/intl-cases.ts` at the Version. T7 to T9, T12, T18 to T20: a clone checked out at the Version, `pnpm install --frozen-lockfile`, Node 22.23.5 (ICU 78.3, time zone data 2026e). T10 and T11: the run on the Android emulator of 2026-12-01 (see the rows). T13, T14: `docs/mobile-intl-check.md` and `git diff` at the Version.
+Version: 1a1df8a (the merge commit of PR #534). Base: c70134a (main before the merge). Run on 2026-12-02 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat. Rows T1 to T6: the cases read through `tsx` from `apps/mobile/src/dev/intl-cases.ts` at the Version. T7 to T9, T12, T18 to T20: a clone checked out at the Version, `pnpm install --frozen-lockfile`, Node 22.23.5 (ICU 78.3, time zone data 2026e). T10 and T11: the run on the Android emulator of 2026-12-02 at the Version; the typecheck of T19 on the Mac. T13, T14: `docs/mobile-intl-check.md` and `git diff` at the Version.
 
 ## T1
 cases: 846  ids starting with toki-intl-case: 846
@@ -133,13 +133,15 @@ $ node --test apps/mobile/scripts/intl-expected.test.mjs
 # fail 0
 
 ## T10
-Manual run on the Android emulator, 2026-12-01, at commit d3fdacf (docs/mobile-intl-check.md, Run table): route toki://dev/intl-check on development build dev.toki.mobile.
-On-screen summary: "846 cases, 846 match, 0 differ", the three record-only cases listed apart (docs/mobile-intl-check.md, Result).
-The app code of the route is the same at the Version. $ git diff --stat d3fdacf 1a1df8a -- apps/mobile/src apps/mobile/app.config.ts packages:
-(empty above: no file of the app source, its route or any package changed between the run and the Version; the later changes are in apps/mobile/scripts, package.json, tsconfig and vitest.config.ts)
+Manual run on the Android emulator, 2026-12-02, at the Version 1a1df8a (worktree `git rev-parse --short HEAD` = 1a1df8a, Metro from the worktree: "Android Bundled 1200ms ... 1453 modules"). Emulator `toki_pixel`, API level 36, development build `dev.toki.mobile`, route opened with `adb shell am start -a android.intent.action.VIEW -d "toki://dev/intl-check" dev.toki.mobile`.
+On-screen summary: "846 cases, 846 match, 0 differ"; under "Record only (not counted)":
+toki-intl-case-0844-collatorCompare {"value":-1}
+toki-intl-case-0845-collatorCompare {"value":1}
+toki-intl-case-0846-collatorCompare {"value":1}
+(The earlier run of 2026-12-01 at d3fdacf gave the same summary; see T13.)
 
 ## T11
-Console line of the same run (Metro log and logcat, tag ReactNativeJS), from docs/mobile-intl-check.md:
+Console line of the run of 2026-12-02 at 1a1df8a (logcat, tag ReactNativeJS):
 {"intlCheck":{"platform":"android","osVersion":36,"hermes":"260318099.0.5","cases":846,"failing":[],"recordOnly":{"toki-intl-case-0844-collatorCompare":{"value":-1},"toki-intl-case-0845-collatorCompare":{"value":1},"toki-intl-case-0846-collatorCompare":{"value":1}}}}
 
 ## T12
@@ -250,17 +252,9 @@ $ pnpm format:check
 Checking formatting...
 All matched files use Prettier code style!
 exit 0
-$ pnpm -r --no-bail typecheck
-packages/tokens typecheck: Done
-packages/i18n typecheck: Done
-packages/platform typecheck: Done
-packages/shared typecheck: Done
-apps/mobile typecheck: Done
-packages/client-core typecheck: Done
-packages/ui-web typecheck: Done
-apps/server typecheck: Failed
-apps/web typecheck: Done
---- apps/server, local only: tsc cannot see the wsHandler route option of @fastify/websocket (same as for TOKI-153); this ticket changes no file of apps/server. CI job 'type check' on 1a1df8a:
+$ corepack pnpm typecheck   (Mac, worktree at 1a1df8a, after pnpm install --frozen-lockfile)
+every package ends "typecheck: Done"; apps/mobile runs `tsc --noEmit && tsc --noEmit -p scripts`    exit 0
+(On the Linux sandbox, apps/server alone fails, because the sandbox install lacks the type augmentation of @fastify/websocket; the Mac install does not.)
   type check: success
   bundle size: success
   ui parity: success
