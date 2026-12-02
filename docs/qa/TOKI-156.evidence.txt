@@ -1,0 +1,354 @@
+# Evidence for docs/qa/TOKI-156.md
+
+Version: 727c468 (the merge commit of PR #535). Base: 1a1df8a (main before the merge). Run on 2026-12-02 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat. Rows T1 to T7: the engineer's Mac mini (macOS, GNU bash 3.2.57, the bash of the scripts), a worktree at the Version. T8 to T12, T15, T16: a clone checked out at the Version on Linux (Node 22, pnpm 12.21.0). T13: `docs/mobile-local-server.md` at the Version.
+
+The test script `scripts/local-run.test.sh` prints a line only for a failing check and the total at the end, so a passing run shows no per-case line. The checks of each requirement are the `156 Rn` labels in the script at the Version, listed under each row; every one passed because the run reports 0 failed.
+
+## T1
+$ bash scripts/local-run.test.sh        (Mac, worktree at 727c468)
+all 322 checks passed          exit 0
+Labels of R1 in the script:
+805:if wait_text "$C/out" "Every device on this network" 15; then pass; else flunk "156 R1 --lan: the run did not finish starting"; fi
+806:expect_equal "156 R1 the server gets SERVER_HOST=0.0.0.0" "SERVER_HOST=0.0.0.0" "$(cat "$C/dev.env" 2>/dev/null)"
+807:expect_same_file "156 R1 .env is unchanged" "$C/.env" "$C/.env.before"
+808:expect_out "156 R1 still prints the web address" "http://localhost:5173"
+Mutation: in scripts/start-local.sh, line 223, the --lan branch, `SERVER_HOST=0.0.0.0 pnpm dev &` became `pnpm dev &`:
+$ diff of the edit
+-  SERVER_HOST=0.0.0.0 pnpm dev &
++  pnpm dev &
+$ bash scripts/local-run.test.sh        exit 1
+1 of 322 checks failed
+FAIL: 156 R1 the server gets SERVER_HOST=0.0.0.0: expected 'SERVER_HOST=0.0.0.0', got 'SERVER_HOST=unset'
+(the other R1 checks passed; the file was restored and `git status --short` is empty)
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R1:
+ok   156 R1 the server gets SERVER_HOST=0.0.0.0
+ok   156 R1 .env is unchanged
+ok   156 R1 still prints the web address
+
+## T2
+Same run: all 322 checks passed, exit 0 (322 checks; 169 of them do not carry a `156 ` label, so they are the earlier cases, and none failed). Labels of R2:
+821:if wait_text "$C/out" "Toki is running." 15; then pass; else flunk "156 R2 no option: the run did not finish starting"; fi
+823:expect_equal "156 R2 the server gets no SERVER_HOST" "SERVER_HOST=unset" "$(cat "$C/dev.env" 2>/dev/null)"
+824:expect_no_out "156 R2 no emulator address" "10.0.2.2"
+825:expect_no_out "156 R2 no warning" "Every device on this network"
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R2:
+ok   156 R2 the server gets no SERVER_HOST
+ok   156 R2 no emulator address
+ok   156 R2 no warning
+
+## T3
+Same run, 0 failed. Labels and sources of R3 (the loop runs once per source; link-local en0 is its own case):
+833:  if wait_text "$C/out" "Every device on this network" 15; then pass; else flunk "156 R3 $1: the run did not finish starting"; fi
+834:  expect_out "156 R3 $1 address" "http://$3:3000"
+835:  expect_out "156 R3 $1 source" "from $4"
+# R3: one case per source.
+lan_case() { # label extra-env expected-address expected-source
+  new_case
+  write_env
+  start_bg "$2" start-local.sh --lan
+  if wait_text "$C/out" "Every device on this network" 15; then pass; else flunk "156 R3 $1: the run did not finish starting"; fi
+  expect_out "156 R3 $1 address" "http://$3:3000"
+  expect_out "156 R3 $1 source" "from $4"
+  stop_bg
+}
+lan_case "TOKI_LAN_HOST" "TOKI_LAN_HOST=10.0.0.7 FAKE_IPCONFIG_EN0=192.168.1.21" 10.0.0.7 TOKI_LAN_HOST
+lan_case "en0" "FAKE_IPCONFIG_EN0=192.168.1.21 FAKE_IPCONFIG_EN1=192.168.1.22" 192.168.1.21 en0
+lan_case "en1" "FAKE_IPCONFIG_EN1=192.168.1.22" 192.168.1.22 en1
+lan_case "link-local en0 is skipped" "FAKE_IPCONFIG_EN0=169.254.3.4 FAKE_IPCONFIG_EN1=10.1.2.3" 10.1.2.3 en1
+lan_case "hostname -I" "FAKE_HOSTNAME_I=fe80::1,127.0.0.1,172.20.1.5,192.168.1.30" 172.20.1.5 "hostname -I"
+
+# R4: no address, or a TOKI_LAN_HOST that is not an IPv4 address of the
+# network: one sentence with the hint, nothing started, exit 1.
+new_case
+write_env
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R3:
+ok   156 R3 TOKI_LAN_HOST address
+ok   156 R3 TOKI_LAN_HOST source
+ok   156 R3 en0 address
+ok   156 R3 en0 source
+ok   156 R3 en1 address
+ok   156 R3 en1 source
+ok   156 R3 link-local en0 is skipped address
+ok   156 R3 link-local en0 is skipped source
+ok   156 R3 hostname -I address
+ok   156 R3 hostname -I source
+
+## T4
+Same run, 0 failed. Labels of R4:
+849:expect_rc "156 R4 no address" 1
+850:expect_out "156 R4 no address names TOKI_LAN_HOST" "TOKI_LAN_HOST"
+851:expect_no_call "156 R4 no address starts nothing" "pnpm dev:up"
+852:expect_no_call "156 R4 no address starts no docker" "docker compose"
+857:  expect_rc "156 R4 TOKI_LAN_HOST=$bad" 1
+858:  expect_out "156 R4 TOKI_LAN_HOST=$bad says what to set" "TOKI_LAN_HOST"
+859:  expect_no_call "156 R4 TOKI_LAN_HOST=$bad starts nothing" "pnpm dev:up"
+for bad in not-an-ip 127.0.0.1 169.254.1.1 999.1.1.1 1.2.3 1.2.3.4.5 0.0.0.0; do
+  new_case
+  write_env
+  run "TOKI_LAN_HOST=$bad FAKE_IPCONFIG_EN0=192.168.1.21" start-local.sh --lan
+  expect_rc "156 R4 TOKI_LAN_HOST=$bad" 1
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R4:
+ok   156 R4 no address (exit code)
+ok   156 R4 no address
+ok   156 R4 no address names TOKI_LAN_HOST
+ok   156 R4 no address starts nothing
+ok   156 R4 no address starts no docker
+ok   156 R4 TOKI_LAN_HOST=not-an-ip (exit code)
+ok   156 R4 TOKI_LAN_HOST=not-an-ip
+ok   156 R4 TOKI_LAN_HOST=not-an-ip says what to set
+ok   156 R4 TOKI_LAN_HOST=not-an-ip starts nothing
+ok   156 R4 TOKI_LAN_HOST=127.0.0.1 (exit code)
+ok   156 R4 TOKI_LAN_HOST=127.0.0.1
+ok   156 R4 TOKI_LAN_HOST=127.0.0.1 says what to set
+ok   156 R4 TOKI_LAN_HOST=127.0.0.1 starts nothing
+ok   156 R4 TOKI_LAN_HOST=169.254.1.1 (exit code)
+ok   156 R4 TOKI_LAN_HOST=169.254.1.1
+ok   156 R4 TOKI_LAN_HOST=169.254.1.1 says what to set
+ok   156 R4 TOKI_LAN_HOST=169.254.1.1 starts nothing
+ok   156 R4 TOKI_LAN_HOST=999.1.1.1 (exit code)
+ok   156 R4 TOKI_LAN_HOST=999.1.1.1
+ok   156 R4 TOKI_LAN_HOST=999.1.1.1 says what to set
+ok   156 R4 TOKI_LAN_HOST=999.1.1.1 starts nothing
+ok   156 R4 TOKI_LAN_HOST=1.2.3 (exit code)
+ok   156 R4 TOKI_LAN_HOST=1.2.3
+ok   156 R4 TOKI_LAN_HOST=1.2.3 says what to set
+ok   156 R4 TOKI_LAN_HOST=1.2.3 starts nothing
+ok   156 R4 TOKI_LAN_HOST=1.2.3.4.5 (exit code)
+ok   156 R4 TOKI_LAN_HOST=1.2.3.4.5
+ok   156 R4 TOKI_LAN_HOST=1.2.3.4.5 says what to set
+ok   156 R4 TOKI_LAN_HOST=1.2.3.4.5 starts nothing
+ok   156 R4 TOKI_LAN_HOST=0.0.0.0 (exit code)
+ok   156 R4 TOKI_LAN_HOST=0.0.0.0
+ok   156 R4 TOKI_LAN_HOST=0.0.0.0 says what to set
+ok   156 R4 TOKI_LAN_HOST=0.0.0.0 starts nothing
+
+## T5
+Same run, 0 failed. Labels of R5:
+809:expect_out "156 R5 the address for a phone" "http://192.168.1.20:3000"
+810:expect_out "156 R5 where the address came from" "TOKI_LAN_HOST"
+811:expect_out "156 R5 the address for the emulator" "http://10.0.2.2:3000"
+812:expect_out "156 R5 the warning" "Every device on this network can reach the server until you press Ctrl+C"
+813:expect_no_out "156 R5 the default port prints no port hint" "EXPO_PUBLIC_TOKI_SERVER_PORT"
+867:if wait_text "$C/out" "Every device on this network" 15; then pass; else flunk "156 R5 port: the run did not finish starting"; fi
+868:expect_out "156 R5 the phone address has the port of .env" "http://192.168.1.20:4100"
+869:expect_out "156 R5 the emulator address has the port of .env" "http://10.0.2.2:4100"
+870:expect_out "156 R5 a port other than 3000 names EXPO_PUBLIC_TOKI_SERVER_PORT" "EXPO_PUBLIC_TOKI_SERVER_PORT=4100"
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R5:
+ok   156 R5 the address for a phone
+ok   156 R5 where the address came from
+ok   156 R5 the address for the emulator
+ok   156 R5 the warning
+ok   156 R5 the default port prints no port hint
+ok   156 R5 the phone address has the port of .env
+ok   156 R5 the emulator address has the port of .env
+ok   156 R5 a port other than 3000 names EXPO_PUBLIC_TOKI_SERVER_PORT
+
+## T6
+Same run, 0 failed. Labels of R6:
+879:  expect_rc "156 R6 $option" 2
+880:  expect_out "156 R6 $option prints the usage" "Usage: pnpm start:local [--lan]"
+881:  expect_no_call "156 R6 $option starts no docker" "docker"
+882:  expect_no_call "156 R6 $option starts nothing" "pnpm"
+$ pnpm start:local --nope          Usage: pnpm start:local [--lan]    exit 2
+$ pnpm start:local --lan --nope    Usage: pnpm start:local [--lan]    exit 2
+$ pnpm start:local -lan            Usage: pnpm start:local [--lan]    exit 2
+(Mac, worktree at 727c468, no .env there; the usage text came before the .env check)
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R6:
+ok   156 R6 --nope (exit code)
+ok   156 R6 --nope
+ok   156 R6 --nope prints the usage
+ok   156 R6 --nope starts no docker
+ok   156 R6 --nope starts nothing
+ok   156 R6 --lan --nope (exit code)
+ok   156 R6 --lan --nope
+ok   156 R6 --lan --nope prints the usage
+ok   156 R6 --lan --nope starts no docker
+ok   156 R6 --lan --nope starts nothing
+ok   156 R6 -lan (exit code)
+ok   156 R6 -lan
+ok   156 R6 -lan prints the usage
+ok   156 R6 -lan starts no docker
+ok   156 R6 -lan starts nothing
+
+## T7
+Same run, 0 failed. Labels of R7:
+889:expect_rc_nonzero "156 R7 production in the shell"
+890:expect_no_call "156 R7 production starts nothing" "pnpm dev:up"
+895:expect_rc_nonzero "156 R7 production in .env"
+896:expect_no_call "156 R7 production in .env starts nothing" "pnpm dev:up"
+900:expect_no_out "156 R7 --lan under xtrace prints no value" "$MARK"
+901:expect_call "156 R7 --lan under xtrace still runs" "pnpm dev:up"
+907:expect_rc_nonzero "156 R7 a foreign listener on the server port"
+908:expect_out "156 R7 a foreign listener names the port" "3000"
+909:expect_no_call "156 R7 a foreign listener starts nothing" "pnpm dev:up"
+
+Per-check output of the same test, on the Mac, from a scratch copy `scripts/local-run.verbose.sh` whose only change is that each expect_* check prints `ok   <label>` or `FAIL <label>` (exit 0; 283 `ok` lines, 0 `FAIL` lines; `expect_rc` prints twice, and the 18 checks that wait for the run to start print nothing, so the count is below 322). The lines of R7:
+ok   156 R7 production in the shell
+ok   156 R7 production starts nothing
+ok   156 R7 production in .env
+ok   156 R7 production in .env starts nothing
+ok   156 R7 --lan under xtrace prints no value
+ok   156 R7 --lan under xtrace still runs
+ok   156 R7 a foreign listener on the server port
+ok   156 R7 a foreign listener names the port
+ok   156 R7 a foreign listener starts nothing
+
+## T8
+$ pnpm exec vitest run --root apps/mobile tests/dev --reporter=verbose
+ RUN  v5.1.0 /home/user/toki/apps/mobile
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > takes the host of 10.0.2.2:8081 and port 3000 (R8) 2ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > takes the host of 192.168.1.20:8081 and port 3000 (R8) 0ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > takes the host of localhost:8081 and port 3000 (R8) 0ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > takes the port from EXPO_PUBLIC_TOKI_SERVER_PORT (R8) 0ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > ignores a port that is not a number (R8) 0ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > reads a host with a path, a scheme or brackets (R8) 0ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > returns null when Metro gave no host (R8) 0ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > lets EXPO_PUBLIC_TOKI_SERVER_URL replace the whole address (R9) 0ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > drops a trailing slash of EXPO_PUBLIC_TOKI_SERVER_URL (R9) 0ms
+ ✓ tests/dev/server-url.test.ts > buildServerUrl > returns null in a release build, whatever the variables say (R10) 0ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  07:49:31
+   Duration  134ms (transform 59%, import 22%, tests 12%, worker 8%)
+exit 0
+$ grep -n "^import\|from \"" apps/mobile/src/dev/server-url.ts
+(no output above after the grep: no import)
+$ git diff --stat 1a1df8a 727c468 -- apps/mobile/package.json apps/mobile/vitest.config.ts
+(empty above: no Vitest config and no test script added by this ticket)
+
+## T9
+The EXPO_PUBLIC_TOKI_SERVER_URL cases of the run in T8 (R9): 'lets EXPO_PUBLIC_TOKI_SERVER_URL replace the whole address' and 'drops a trailing slash of EXPO_PUBLIC_TOKI_SERVER_URL', both passed.
+
+## T10
+The release-build case of the run in T8 (R10): 'returns null in a release build, whatever the variables say', passed.
+
+## T11
+$ npx expo export --platform ios|android (release) and with --dev (control); grep -rao 'Calling /healthz' on each output folder (EXPO_OFFLINE=1)
+exp-ios  'Calling /healthz': 0 hits
+exp-android  'Calling /healthz': 0 hits
+exp-dev-ios  'Calling /healthz': 1 hits
+exp-dev-android  'Calling /healthz': 1 hits
+$ cat apps/mobile/src/app/dev/server-check.tsx
+import { Redirect } from "expo-router";
+
+// The route of the server check (TOKI-156, R11). Expo Router registers every
+// file under src/app, so this file stays; the screen is reached only inside
+// `if (__DEV__)`, which Metro replaces with `false` in a release bundle and
+// then drops, so a release holds no text of the screen.
+export default function ServerCheckRoute() {
+  if (__DEV__) {
+    const { ServerCheckScreen } =
+      require("../../dev/server-check-screen") as typeof import("../../dev/server-check-screen");
+    return <ServerCheckScreen />;
+  }
+  return <Redirect href="/" />;
+}
+
+## T12
+$ npx expo prebuild -p android --no-install   (in apps/mobile of the clone; the generated android folder is gitignored and deleted afterwards)
+$ grep -rn usesCleartextTraffic android/app/src
+android/app/src/debug/AndroidManifest.xml:6:    <application android:usesCleartextTraffic="true" tools:targetApi="28" tools:ignore="GoogleAppIndexingWarning" tools:replace="android:usesCleartextTraffic" />
+android/app/src/debugOptimized/AndroidManifest.xml:6:    <application android:usesCleartextTraffic="true" tools:targetApi="28" tools:ignore="GoogleAppIndexingWarning" tools:replace="android:usesCleartextTraffic" />
+main manifest hits: 0
+
+## T13
+[Android emulator]
+
+The route `/dev/server-check` shows `ok`: the development build on the emulator reached `/healthz` of the local server by the LAN address.
+
+| | |
+| :-- | :-- |
+| Date | 2026-12-01 |
+| Commit | `a3b875f` (tip of `feat/toki-156-mobile-local-server`) |
+| Emulator | `toki_pixel`, Android 16, API level 36 (`system-images;android-36;default;arm64-v8a`) |
+| Server | `pnpm start:local --lan` on the same computer; the services were already up |
+| Host Metro gave (`hostUri`) | `192.168.0.9` (the computer's LAN address, port 8081) |
+| Address shown | `http://192.168.0.9:3000` |
+| Result shown | `ok (593 ms)` |
+| Route | `toki://dev/server-check`, opened with `adb shell am start -a android.intent.action.VIEW -d "toki://dev/server-check" dev.toki.mobile` |
+
+Lines that `pnpm start:local --lan` printed after "Toki is running." (R5):
+
+```
+  Web app:      http://localhost:5173
+  Mail catcher: http://localhost:8025
+Sign in with the email in FIRST_ADMIN_EMAIL (in .env). The sign-in code arrives in the mail catcher.
+  Server for a phone on the same Wi-Fi: http://192.168.0.9:3000 (address from en1; set TOKI_LAN_HOST to use another one)
+  Server for the Android emulator:      http://10.0.2.2:3000
+Every device on this network can reach the server until you press Ctrl+C.
+```
+
+`/healthz` also answered 200 from the computer itself, on `localhost` and on `192.168.0.9`. `adb reverse` was not needed.
+
+[Android phone]
+not run: no Android phone at hand (R14, under Not covered in the record)
+
+## T15
+$ git diff 1a1df8a 727c468 -- README.md
+--- a/README.md
++++ b/README.md
++   To try the phone app against this server, run `pnpm start:local --lan` instead. The server then listens on every interface for that run only, so every device on the network can reach it until `Ctrl+C`, and the command prints two more addresses: `http://<LAN address>:3000` for a phone on the same Wi-Fi (the line says where the address came from; set `TOKI_LAN_HOST` to use another one) and `http
++
+
+$ git diff 1a1df8a 727c468 -- CLAUDE.md
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+-| `pnpm start:local` | Start the services, apply the migrations, run the server and the web app, and print the address |
++| `pnpm start:local [--lan]` | Start the services, apply the migrations, run the server and the web app, and print the address. With `--lan` the server listens on every interface for that run, and the command also prints the address for a phone on the same Wi-Fi and `http://10.0.2.2:<SERVER_PORT>` for the Android emulator (`TOKI_LAN_HOST` replaces the found address; a `SERVER_PORT` other than 300
+
+$ git diff 1a1df8a 727c468 -- .claude/rules/mobile.md
+--- a/.claude/rules/mobile.md
++++ b/.claude/rules/mobile.md
++- `pnpm start:local --lan` (from the repository root) makes the local server reachable from the Android emulator and from a phone on the same Wi-Fi: the server listens on every interface for that run only, and the command prints `http://<LAN address>:3000` (with where the address came from; `TOKI_LAN_HOST` replaces it) and `http://10.0.2.2:<SERVER_PORT>` for the emulator (with a `SERVER_PORT` oth
++  Source: `docs/specs/2026-11-30-mobile-local-server-design.md`, R1, R3, R5, R8 to R11 and concern 1; `scripts/start-local.sh`.
+--- R15 counts (grep -c) at the Version:
+README.md: --lan 1, 10.0.2.2 1, dev/server-check 1
+CLAUDE.md: --lan 1, 10.0.2.2 1, dev/server-check 1
+.claude/rules/mobile.md: --lan 1, 10.0.2.2 1, dev/server-check 1
+
+## T16
+$ pnpm lint
+$ eslint . --max-warnings 0
+exit 0
+$ pnpm format:check
+Checking formatting...
+All matched files use Prettier code style!
+exit 0
+$ corepack pnpm typecheck > /tmp/qa-tc-727c468.txt 2>&1; echo exit $?     (Mac, worktree at 727c468, after pnpm install --frozen-lockfile; the whole output, 20 lines)
+$ pnpm -r run typecheck && tsc --noEmit
+Scope: 9 of 10 workspace projects
+packages/i18n typecheck$ tsc --noEmit
+packages/shared typecheck$ tsc --noEmit
+packages/tokens typecheck$ tsc --noEmit
+packages/platform typecheck$ tsc --noEmit
+packages/tokens typecheck: Done
+packages/i18n typecheck: Done
+packages/platform typecheck: Done
+packages/shared typecheck: Done
+apps/mobile typecheck$ tsc --noEmit && tsc --noEmit -p scripts
+packages/ui-web typecheck$ tsc --noEmit
+packages/client-core typecheck$ tsc --noEmit
+apps/mobile typecheck: Done
+packages/client-core typecheck: Done
+apps/server typecheck$ tsc --noEmit
+packages/ui-web typecheck: Done
+apps/web typecheck$ tsc --noEmit
+apps/web typecheck: Done
+apps/server typecheck: Done
+exit 0
+(On the Linux sandbox only, apps/server fails with wsHandler and implicit-any errors, because that install lacks the type augmentation of @fastify/websocket; this ticket changes no file of apps/server. The Linux run is not the result of the row.)
+--- CI jobs on 727c468 (merge commit of #535), by gh api commits/<sha>/check-runs:
+  ui parity: success
+  tests: success
+  lint: success
+  i18n: success
+  build: success
+  end-to-end: success
+  bundle size: success
+  type check: success
