@@ -1,0 +1,209 @@
+# Evidence for docs/qa/TOKI-152.md
+
+Version: 85d112d (the merge commit of PR #532). Base: 60ff27e (main before the merge). Run on 2026-12-02 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat. Files read with git show at the Version; R21 in a checkout at the Version.
+
+## T1
+7:## Adding a value
+11:## Inventory
+68:## External values
+82:## How mobile secrets are kept
+
+## T2
+25:| Name | Purpose | Read by | First needed by | Secret | Kept in | Replaceable | Owner |
+--
+32:| Name | Purpose | Read by | First needed by | Secret | Kept in | Replaceable | Owner |
+--
+41:| Name | Purpose | Read by | First needed by | Secret | Kept in | Replaceable | Owner |
+--
+52:| Name | Purpose | Read by | First needed by | Secret | Kept in | Replaceable | Owner |
+--
+63:| Name | Purpose | Read by | First needed by | Secret | Kept in | Replaceable | Owner |
+--
+72:| Value needed | Owner | Status | Needed before |
+
+## T3
+ iOS bundle identifier 
+ Android package name 
+ Apple Developer Program account 
+ Google Play Console account 
+ `APPLE_TEAM_ID` 
+ `IOS_DIST_CERT_P12_BASE64` 
+ `IOS_DIST_CERT_PASSWORD` 
+ `IOS_PROVISIONING_PROFILE_BASE64` 
+ `ANDROID_UPLOAD_KEYSTORE_BASE64` 
+ `ANDROID_UPLOAD_KEYSTORE_PASSWORD` 
+ `ANDROID_UPLOAD_KEY_ALIAS` 
+ `ANDROID_UPLOAD_KEY_PASSWORD` 
+ APNs authentication key 
+ Firebase project and its Android app config 
+
+## T4
+      2 a person
+      4 the Android build job
+      2 the app config
+      4 the iOS build job
+      2 the server (push ticket)
+
+## T5
+      9 MOB-06
+      3 the first store upload
+      2 the push ticket
+
+## T6
+      2 `app.config.ts`
+      7 `mobile-signing`
+      1 a GitHub repository variable
+      2 the team's password manager
+      2 the team's password manager until then
+
+## T7
+iOS bundle identifier => no, once published
+Android package name => no, once published
+Apple Developer Program account => yes, by transferring the app to another account
+Google Play Console account => yes, by transferring the app to another account
+`APPLE_TEAM_ID` => with the account
+`IOS_DIST_CERT_P12_BASE64` => yes: revoke it and issue a new one
+`IOS_DIST_CERT_PASSWORD` => yes: with the certificate
+`IOS_PROVISIONING_PROFILE_BASE64` => yes: regenerate it in the Apple account
+`ANDROID_UPLOAD_KEYSTORE_BASE64` => yes, through a Play App Signing upload key reset
+`ANDROID_UPLOAD_KEYSTORE_PASSWORD` => yes: with the keystore
+`ANDROID_UPLOAD_KEY_ALIAS` => yes: with the keystore
+`ANDROID_UPLOAD_KEY_PASSWORD` => yes: with the keystore
+APNs authentication key => yes: revoke it and create a new one
+Firebase project and its Android app config => yes: create a new service account or project key
+
+## T8
+27:| iOS bundle identifier | Identifies the app in the App Store. Placeholder `dev.toki.mobile` until the final id is chosen | the app config | the first store upload | no | `app.config.ts` | no, once published | Huy Nguyen (product owner) |
+28:| Android package name | Identifies the app in Google Play. Placeholder `dev.toki.mobile` until the final name is chosen | the app config | the first store upload | no | `app.config.ts` | no, once published | Huy Nguyen (product owner) |
+74:| Final iOS bundle identifier and Android package name, under a reverse domain the publisher owns | Huy Nguyen (product owner) | open | the first store upload |
+
+## T9
+34:| Apple Developer Program account | Issues the iOS certificate and profile and publishes to the App Store. An organization account | a person | MOB-06 | yes (sign-in) | the team's password manager | yes, by transferring the app to another account | Huy Nguyen (product owner) |
+35:| Google Play Console account | Publishes to Google Play. An organization account | a person | the first store upload | yes (sign-in) | the team's password manager | yes, by transferring the app to another account | Huy Nguyen (product owner) |
+43:| `APPLE_TEAM_ID` | Team of the Apple Developer Program account | the iOS build job | MOB-06 | no | a GitHub repository variable | with the account | Huy Nguyen (product owner) |
+
+## T10
+43:| `APPLE_TEAM_ID` | Team of the Apple Developer Program account | the iOS build job | MOB-06 | no | a GitHub repository variable | with the account | Huy Nguyen (product owner) |
+44:| `IOS_DIST_CERT_P12_BASE64` | Distribution certificate with its private key, as base64 text | the iOS build job | MOB-06 | yes | `mobile-signing` | yes: revoke it and issue a new one | Huy Nguyen (product owner) |
+45:| `IOS_DIST_CERT_PASSWORD` | Password of that certificate file | the iOS build job | MOB-06 | yes | `mobile-signing` | yes: with the certificate | Huy Nguyen (product owner) |
+46:| `IOS_PROVISIONING_PROFILE_BASE64` | Provisioning profile of the app, as base64 text | the iOS build job | MOB-06 | yes | `mobile-signing` | yes: regenerate it in the Apple account | Huy Nguyen (product owner) |
+
+## T11
+54:| `ANDROID_UPLOAD_KEYSTORE_BASE64` | Upload keystore, as base64 text | the Android build job | MOB-06 | yes | `mobile-signing` | yes, through a Play App Signing upload key reset | Huy Nguyen (product owner) |
+55:| `ANDROID_UPLOAD_KEYSTORE_PASSWORD` | Password of the keystore | the Android build job | MOB-06 | yes | `mobile-signing` | yes: with the keystore | Huy Nguyen (product owner) |
+56:| `ANDROID_UPLOAD_KEY_ALIAS` | Alias of the upload key in the keystore | the Android build job | MOB-06 | yes | `mobile-signing` | yes: with the keystore | Huy Nguyen (product owner) |
+57:| `ANDROID_UPLOAD_KEY_PASSWORD` | Password of the upload key | the Android build job | MOB-06 | yes | `mobile-signing` | yes: with the keystore | Huy Nguyen (product owner) |
+
+## T12
+50:The key in CI is an upload key. Google holds the app signing key through Play App Signing, so a lost upload key is reset by Google and does not end the app's listing.
+54:| `ANDROID_UPLOAD_KEYSTORE_BASE64` | Upload keystore, as base64 text | the Android build job | MOB-06 | yes | `mobile-signing` | yes, through a Play App Signing upload key reset | Huy Nguyen (product owner) |
+56:| `ANDROID_UPLOAD_KEY_ALIAS` | Alias of the upload key in the keystore | the Android build job | MOB-06 | yes | `mobile-signing` | yes: with the keystore | Huy Nguyen (product owner) |
+57:| `ANDROID_UPLOAD_KEY_PASSWORD` | Password of the upload key | the Android build job | MOB-06 | yes | `mobile-signing` | yes: with the keystore | Huy Nguyen (product owner) |
+78:| Android upload keystore | Huy Nguyen (product owner) | open | MOB-06 |
+
+## T13
+### Push
+
+These have no variable name yet: the push ticket decides the names and adds the server variables to `docs/environment-config.md`. It also decides whether the Android build reads the Firebase app config, and adds its place then.
+
+| Name | Purpose | Read by | First needed by | Secret | Kept in | Replaceable | Owner |
+| :-- | :-- | :-- | :-- | :-- | :-- | :-- | :-- |
+| APNs authentication key | Lets the server send push to iOS | the server (push ticket) | the push ticket | yes | the team's password manager until then | yes: revoke it and create a new one | Huy Nguyen (product owner) |
+| Firebase project and its Android app config | Lets the server send push to Android. The app config is not secret; the service account is | the server (push ticket) | the push ticket | the app config no; the service account yes | the team's password manager until then | yes: create a new service account or project key | Huy Nguyen (product owner) |
+
+## External values
+
+## T14
+## External values
+
+Values that someone must supply before they can be used.
+
+| Value needed | Owner | Status | Needed before |
+| :-- | :-- | :-- | :-- |
+| Final iOS bundle identifier and Android package name, under a reverse domain the publisher owns | Huy Nguyen (product owner) | open | the first store upload |
+| Apple Developer Program organization account (needs a D-U-N-S number) | Huy Nguyen (product owner) | open | MOB-06 |
+| Google Play Console organization account | Huy Nguyen (product owner) | open | the first store upload |
+| iOS distribution certificate and provisioning profile | Huy Nguyen (product owner) | open | MOB-06 |
+| Android upload keystore | Huy Nguyen (product owner) | open | MOB-06 |
+| Push credentials: the APNs authentication key and the Firebase project | Huy Nguyen (product owner) | open | the push ticket |
+| Backup holder of the keystore and the other secrets in the password manager (one person, named by the product owner) | Huy Nguyen (product owner) | open | MOB-06 |
+
+## How mobile secrets are kept
+
+## T15
+ Huy Nguyen (product owner) | open 
+ Huy Nguyen (product owner) | open 
+ Huy Nguyen (product owner) | open 
+ Huy Nguyen (product owner) | open 
+ Huy Nguyen (product owner) | open 
+ Huy Nguyen (product owner) | open 
+ Huy Nguyen (product owner) | open 
+
+## T16
+- Every secret that a CI build job reads is kept in the GitHub environment `mobile-signing`. MOB-06 limits that environment to the default branch and names it only in the jobs that sign a build, so a pull request build cannot read it.
+- The account sign-ins and the push credentials, which no CI job reads yet, are kept in the team's password manager.
+
+## T17
+- Each file secret (certificate, profile, keystore) is stored in `mobile-signing` as base64 text. The original file and its password are also kept in the team's password manager, readable only by the product owner and one backup holder whom the product owner names in the external values list.
+- No secret is written in a committed file, a ticket, a pull request, a log or a chat.
+
+## T18
+## Adding a value
+
+The ticket that needs a new mobile value adds its row to the inventory below, and to the external values list when someone must supply it, in its own pull request, as `docs/environment-config.md` does for variables. The push ticket also adds the server variables for sending push to `docs/environment-config.md`.
+
+## Inventory
+
+## T19
+diff --git a/docs/environment-config.md b/docs/environment-config.md
+index 9a16024..255fec4 100644
+--- a/docs/environment-config.md
++++ b/docs/environment-config.md
+@@ -2,6 +2,8 @@
+ 
+ The complete list of the configuration values Toki needs in phase 1, the values that must come from outside, and the rules for keeping secrets. The matching file with the development values is [`.env.example`](../.env.example) at the repository root. Spec: [`docs/specs/2026-11-12-environment-config-design.md`](specs/2026-11-12-environment-config-design.md) (TOKI-096).
+ 
++The values of the phone app (store identifiers, developer accounts, signing and push credentials) are in [`docs/mobile-config.md`](mobile-config.md).
++
+ Two environments are covered: development and production. The test database connection (`TEST_DATABASE_URL`) is listed because tests read it; its value in CI is written in the CI workflow, not here.
+ 
+ ## Adding a variable
+
+## T20
+131:+| R20 | 3 | `git diff main \| grep -nE 'BEGIN\|-----\|[A-Za-z0-9+]{40,}={0,2}\|@[a-z0-9-]+\.'`, every match reviewed |
+(matches listed above; exit 0)
+
+## T21
+Scope: all 10 workspace projects
+✓ Lockfile passes supply-chain policies (verified 1d ago)
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Agent skills awaiting approval: @tanstack/react-router.
+Run "pnpm approve" to review them.
+
+devDependencies:
++ @axe-core/playwright 4.14.0
++ @eslint/js 10.0.1
++ @playwright/test 1.65.1
++ @types/node 22.20.5
++ @types/pngjs 6.0.5
++ @typescript/native <- typescript 7.0.2
++ eslint 10.15.0
++ eslint-config-prettier 10.1.8
++ globals 17.14.0
++ pixelmatch 8.0.0
++ pngjs 7.0.0
++ prettier 3.10.1
++ typescript <- @typescript/typescript6 6.0.2
++ typescript-eslint 8.72.2
++ vitest 5.1.0
+
+Done in 9.2s using pnpm v12.21.0
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+exit 0
+
+## T22
+
+The distribution certificate and the provisioning profile expire one year after they are created. The product owner renews them and updates the secrets in `mobile-signing` before that date.
