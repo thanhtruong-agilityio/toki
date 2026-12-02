@@ -3,6 +3,6 @@
   "compilerOptions": {
     "types": ["node"]
   },
-  "include": ["./*.ts", "../src/dev/*.ts", "../src/dev/*.json"],
+  "include": ["./*.ts"],
   "exclude": ["../ios", "../android", "../node_modules"]
 }

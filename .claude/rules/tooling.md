@@ -21,8 +21,8 @@ Each statement is followed by its source. All of them are rules of this project.
   Source: `scripts/smoke.test.sh`.
 - `pnpm env:pull` writes the root `.env` from the Doppler project `toki`, config `dev`. It writes through a temporary file, asks before it replaces a `.env` that differs, and prints variable names only, never a value. Never paste a value from the `.env` into a tool.
   Source: `scripts/env-pull.sh`.
-- `pnpm start:local` checks Node 22, pnpm and Docker, pulls the `.env` when it is missing, starts the services, applies the migrations, starts the server and the web app, and stays in the foreground until Ctrl+C. It never runs a reset and never stops the services. It stops and names the process when port 3000 or 5173 is held by a process that is not its own.
-  Source: `scripts/start-local.sh`.
+- `pnpm start:local` checks Node 22, pnpm and Docker, pulls the `.env` when it is missing, starts the services, applies the migrations, starts the server and the web app, and stays in the foreground until Ctrl+C. It never runs a reset and never stops the services. It stops and names the process when port 3000 or 5173 is held by a process that is not its own. `pnpm start:local --lan` also starts the server on every interface for that run only (`SERVER_HOST=0.0.0.0` in the server's environment, `.env` unchanged) and prints the LAN address (`TOKI_LAN_HOST`, else `en0`, `en1` or `hostname -I`) and the Android emulator address `10.0.2.2`; no LAN address, or a `TOKI_LAN_HOST` that is not an IPv4 address of the network, exits 1; an unknown option exits 2.
+  Source: `scripts/start-local.sh`, `scripts/lib.sh` (`lan_address`); `docs/specs/2026-11-30-mobile-local-server-design.md`, R1 to R7.
 - `bash scripts/local-run.test.sh` tests `env:pull` and `start:local` with fake tools; it touches neither Docker, the network nor a real `.env`. Run it whenever one of those two scripts, or the helpers they use in `scripts/lib.sh`, changes.
   Source: `scripts/local-run.test.sh`.
 

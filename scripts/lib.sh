@@ -305,3 +305,64 @@ kill_tree() {
   for pid in $pids; do kill -0 "$pid" 2>/dev/null && kill -9 "$pid" 2>/dev/null; done
   return 0
 }
+
+# is_lan_ipv4 TEXT: succeeds for a dotted IPv4 address (four numbers from 0 to
+# 255) that is not a loopback (127.x), link-local (169.254.x) or "this
+# network" (0.x) address.
+is_lan_ipv4() {
+  local text="$1" part oct_count=0 first="" second=""
+  case "$text" in *[!0-9.]* | '' | .* | *. | *..*) return 1 ;; esac
+  local old_ifs="$IFS"
+  IFS=.
+  # shellcheck disable=SC2086
+  set -- $text
+  IFS="$old_ifs"
+  [ "$#" -eq 4 ] || return 1
+  for part in "$@"; do
+    [ "${#part}" -le 3 ] || return 1
+    [ "$part" -le 255 ] || return 1
+    oct_count=$((oct_count + 1))
+    [ "$oct_count" -eq 1 ] && first="$part"
+    [ "$oct_count" -eq 2 ] && second="$part"
+  done
+  [ "$first" -eq 0 ] && return 1
+  [ "$first" -eq 127 ] && return 1
+  [ "$first" -eq 169 ] && [ "$second" -eq 254 ] && return 1
+  return 0
+}
+
+# lan_address: prints "<address> <source>" for the address a phone on the same
+# network reaches this computer at, and succeeds. Fails (prints nothing) when
+# there is none. The source is TOKI_LAN_HOST, en0, en1 or `hostname -I`.
+# TOKI_LAN_HOST, when it is set and not empty, is the only candidate: a value
+# that is not a LAN address is not replaced by a guess. Otherwise macOS
+# answers `ipconfig getifaddr` for en0, then en1; Linux answers `hostname -I`
+# (a best guess: with Docker or a VPN the first address can be a bridge or a
+# tunnel). The tool that is not there, or does not know the option, is
+# skipped.
+lan_address() {
+  local candidate iface
+  if [ -n "${TOKI_LAN_HOST:-}" ]; then
+    is_lan_ipv4 "$TOKI_LAN_HOST" || return 1
+    printf '%s TOKI_LAN_HOST\n' "$TOKI_LAN_HOST"
+    return 0
+  fi
+  if command -v ipconfig >/dev/null 2>&1; then
+    for iface in en0 en1; do
+      candidate="$(ipconfig getifaddr "$iface" 2>/dev/null | head -n 1)"
+      if is_lan_ipv4 "$candidate"; then
+        printf '%s %s\n' "$candidate" "$iface"
+        return 0
+      fi
+    done
+  fi
+  if command -v hostname >/dev/null 2>&1; then
+    for candidate in $(hostname -I 2>/dev/null); do
+      if is_lan_ipv4 "$candidate"; then
+        printf '%s hostname -I\n' "$candidate"
+        return 0
+      fi
+    done
+  fi
+  return 1
+}
