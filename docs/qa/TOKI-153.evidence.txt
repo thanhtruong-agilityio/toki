@@ -1,0 +1,402 @@
+# Evidence for docs/qa/TOKI-153.md
+
+Version: c70134a (the merge commit of PR #531). Base: 85d112d (main before the merge). Run on 2026-12-02 by Claude for the QA, Huy Nguyen, after the QA approved the rows in chat. Rows T1 to T13, T15 and T17: a clone checked out at the Version, `pnpm install --frozen-lockfile`; each lint row passes a made-up file text to `ESLint.lintText` with a path under the package named in brackets, using the real `eslint.config.js` (no file is written to the tree). The script is a scratch file outside the repository. T14 reads the CI jobs of the merge commit; the type check half of T17 ran on the Mac.
+
+## T1
+- import "react-dom" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-dom' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports web 
+- import "@toki/ui-web" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/ui-web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports w
+- import "../../packages/ui-web/src/a" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../../packages/ui-web/src/a' import is restricted from being used by a pattern. mobile boundary: apps/mobile 
+
+## T2
+- import "@toki/web" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports web 
+- import "x/apps/web/y" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'x/apps/web/y' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports w
+- import "../../web/src/foo" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../../web/src/foo' import is restricted from being used by a pattern. mobile boundary: apps/mobile never impo
+- import "./../web" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: './../web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports web c
+- import "../../src/../web/x" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../../src/../web/x' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imp
+
+## T3
+- import "@toki/platform/web" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imp
+- import "../../packages/platform/src/web/x" [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../../packages/platform/src/web/x' import is restricted from being used by a pattern. mobile boundary: apps/m
+    L1 @typescript-eslint/no-restricted-imports: '../../packages/platform/src/web/x' import is restricted from being used by a pattern. mobile boundary: apps/m
+
+## T4
+- import of react-dom [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-dom' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports web 
+- import type of react-dom [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-dom' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports web 
+- import() of react-dom [apps/mobile/src/qa-case.ts]
+    L1 no-restricted-syntax: mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform)
+- import(`..`) of react-dom [apps/mobile/src/qa-case.ts]
+    L1 no-restricted-syntax: mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform)
+- import of @toki/ui-web [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/ui-web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports w
+- import type of @toki/ui-web [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/ui-web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports w
+- import() of @toki/ui-web [apps/mobile/src/qa-case.ts]
+    L1 no-restricted-syntax: mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform)
+- import(`..`) of @toki/ui-web [apps/mobile/src/qa-case.ts]
+    L1 no-restricted-syntax: mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform)
+- import of @toki/web [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports web 
+- import type of @toki/web [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports web 
+- import() of @toki/web [apps/mobile/src/qa-case.ts]
+    L1 no-restricted-syntax: mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform)
+- import(`..`) of @toki/web [apps/mobile/src/qa-case.ts]
+    L1 no-restricted-syntax: mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform)
+- import of @toki/platform/web [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imp
+- import type of @toki/platform/web [apps/mobile/src/qa-case.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/web' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imp
+- import() of @toki/platform/web [apps/mobile/src/qa-case.ts]
+    L1 no-restricted-syntax: mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform)
+- import(`..`) of @toki/platform/web [apps/mobile/src/qa-case.ts]
+    L1 no-restricted-syntax: mobile boundary: apps/mobile never imports web code (react-dom, ui-web, apps/web or the web build of platform)
+
+## T5
+- import "react-native" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. client-core boundary: this package never imp
+- import "react-native-svg" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native-svg' import is restricted from being used by a pattern. client-core boundary: this package never
+- import "@react-native/x" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native/x' import is restricted from being used by a pattern. client-core boundary: this package never 
+- import "@react-native-async-storage/y" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native-async-storage/y' import is restricted from being used by a pattern. client-core boundary: this 
+- import "expo" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo' import is restricted from being used by a pattern. client-core boundary: this package never imports rea
+- import "expo-notifications" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "@expo/vector-icons" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@expo/vector-icons' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "react-native" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. client-core boundary: this package never imp
+- import "react-native-svg" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native-svg' import is restricted from being used by a pattern. client-core boundary: this package never
+- import "@react-native/x" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native/x' import is restricted from being used by a pattern. client-core boundary: this package never 
+- import "@react-native-async-storage/y" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native-async-storage/y' import is restricted from being used by a pattern. client-core boundary: this 
+- import "expo" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo' import is restricted from being used by a pattern. client-core boundary: this package never imports rea
+- import "expo-notifications" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "@expo/vector-icons" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@expo/vector-icons' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "react-native" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. client-core boundary: this package never imp
+- import "react-native-svg" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native-svg' import is restricted from being used by a pattern. client-core boundary: this package never
+- import "@react-native/x" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native/x' import is restricted from being used by a pattern. client-core boundary: this package never 
+- import "@react-native-async-storage/y" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native-async-storage/y' import is restricted from being used by a pattern. client-core boundary: this 
+- import "expo" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo' import is restricted from being used by a pattern. client-core boundary: this package never imports rea
+- import "expo-notifications" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "@expo/vector-icons" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@expo/vector-icons' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "react-native" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. client-core boundary: this package never imp
+- import "react-native-svg" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native-svg' import is restricted from being used by a pattern. client-core boundary: this package never
+- import "@react-native/x" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native/x' import is restricted from being used by a pattern. client-core boundary: this package never 
+- import "@react-native-async-storage/y" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native-async-storage/y' import is restricted from being used by a pattern. client-core boundary: this 
+- import "expo" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo' import is restricted from being used by a pattern. client-core boundary: this package never imports rea
+- import "expo-notifications" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "@expo/vector-icons" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@expo/vector-icons' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "react-native" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. client-core boundary: this package never imp
+- import "react-native-svg" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native-svg' import is restricted from being used by a pattern. client-core boundary: this package never
+- import "@react-native/x" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native/x' import is restricted from being used by a pattern. client-core boundary: this package never 
+- import "@react-native-async-storage/y" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native-async-storage/y' import is restricted from being used by a pattern. client-core boundary: this 
+- import "expo" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo' import is restricted from being used by a pattern. client-core boundary: this package never imports rea
+- import "expo-notifications" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "@expo/vector-icons" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@expo/vector-icons' import is restricted from being used by a pattern. client-core boundary: this package nev
+- import "expo-notifications" (native build file) [packages/platform/src/native/x.ts]
+    (nothing reported)
+
+## T6
+- import "@toki/platform/native" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. client-core boundary: import @toki/
+- import "../platform/src/native/x" [packages/client-core/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. client-core boundary: import @to
+- import "@toki/platform/native" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. client-core boundary: import @toki/
+- import "../platform/src/native/x" [packages/shared/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. client-core boundary: import @to
+- import "@toki/platform/native" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. client-core boundary: import @toki/
+- import "../platform/src/native/x" [packages/i18n/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. client-core boundary: import @to
+- import "@toki/platform/native" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. client-core boundary: import @toki/
+- import "../platform/src/native/x" [packages/tokens/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. client-core boundary: import @to
+- import "@toki/platform/native" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. ui-web boundary: import @toki/platf
+- import "../platform/src/native/x" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. ui-web boundary: import @toki/pl
+- import "@toki/platform/native" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. apps/web boundary: import @toki/pla
+- import "../platform/src/native/x" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. apps/web boundary: import @toki/
+- import "@toki/platform/native" [apps/server/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. apps/server boundary: import @toki/
+- import "../platform/src/native/x" [apps/server/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. apps/server boundary: import @to
+- import "@toki/platform/native" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. client-core boundary: import @toki/
+- import "../platform/src/native/x" [packages/platform/src/index.ts]
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. client-core boundary: import @to
+    L1 @typescript-eslint/no-restricted-imports: '../platform/src/native/x' import is restricted from being used by a pattern. client-core boundary: import @to
+
+## T7
+- import "react-native" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. ui-web boundary: this package never imports 
+- import "react-native-svg" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native-svg' import is restricted from being used by a pattern. ui-web boundary: this package never impo
+- import "@react-native/x" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native/x' import is restricted from being used by a pattern. ui-web boundary: this package never impor
+- import "@react-native-async-storage/y" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native-async-storage/y' import is restricted from being used by a pattern. ui-web boundary: this packa
+- import "expo" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo' import is restricted from being used by a pattern. ui-web boundary: this package never imports react-na
+- import "expo-notifications" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. ui-web boundary: this package never im
+- import "@expo/vector-icons" [packages/ui-web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@expo/vector-icons' import is restricted from being used by a pattern. ui-web boundary: this package never im
+- import "react-native" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. apps/web boundary: this package never import
+- import "react-native-svg" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'react-native-svg' import is restricted from being used by a pattern. apps/web boundary: this package never im
+- import "@react-native/x" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native/x' import is restricted from being used by a pattern. apps/web boundary: this package never imp
+- import "@react-native-async-storage/y" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native-async-storage/y' import is restricted from being used by a pattern. apps/web boundary: this pac
+- import "expo" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo' import is restricted from being used by a pattern. apps/web boundary: this package never imports react-
+- import "expo-notifications" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. apps/web boundary: this package never 
+- import "@expo/vector-icons" [apps/web/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@expo/vector-icons' import is restricted from being used by a pattern. apps/web boundary: this package never 
+
+## T8
+- import "expo-notifications" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. ui-native boundary: reach device featu
+- import "expo-secure-store" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-secure-store' import is restricted from being used by a pattern. ui-native boundary: reach device featur
+- import "expo-file-system" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-file-system' import is restricted from being used by a pattern. ui-native boundary: reach device feature
+- import "expo-document-picker" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-document-picker' import is restricted from being used by a pattern. ui-native boundary: reach device fea
+- import "expo-image-picker" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-image-picker' import is restricted from being used by a pattern. ui-native boundary: reach device featur
+- import "expo-haptics" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-haptics' import is restricted from being used by a pattern. ui-native boundary: reach device features th
+- import "expo-av" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-av' import is restricted from being used by a pattern. ui-native boundary: reach device features through
+- import "expo-audio" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'expo-audio' import is restricted from being used by a pattern. ui-native boundary: reach device features thro
+- import "@react-native-async-storage/async-storage" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@react-native-async-storage/async-storage' import is restricted from being used by a pattern. ui-native bound
+
+## T9
+- import { Vibration } from "react-native" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: 'Vibration' import from 'react-native' is restricted from being used by a pattern. ui-native boundary: reach d
+- import { View } from "react-native" [packages/ui-native/src/qa.ts]
+    (nothing reported)
+
+## T10
+- import "@toki/platform/web" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/web' import is restricted from being used by a pattern. ui-native boundary: reach device featu
+- import "@toki/platform/native" [packages/ui-native/src/qa.ts]
+    L1 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. ui-native boundary: reach device fe
+- import "@toki/platform" [packages/ui-native/src/qa.ts]
+    (nothing reported)
+
+## T11
+--- linterOptions of the config of a file under each package:
+apps/mobile/src/qa.ts: noInlineConfig=true
+packages/ui-native/src/qa.ts: noInlineConfig=true
+packages/client-core/src/qa.ts: noInlineConfig=true
+packages/ui-web/src/qa.ts: noInlineConfig=true
+apps/web/src/qa.ts: noInlineConfig=true
+packages/platform/src/index.ts: noInlineConfig=true
+--- disable comment above the banned import:
+- disable-next-line above import "react-dom" [apps/mobile/src/qa.ts]
+    L1 null: '// eslint-disable-next-line @typescript-eslint/no-restricted-imports' has no effect because you have 'noInlin
+    L2 @typescript-eslint/no-restricted-imports: 'react-dom' import is restricted from being used by a pattern. mobile boundary: apps/mobile never imports web 
+- disable-next-line above import "expo-notifications" [packages/ui-native/src/qa.ts]
+    L1 null: '// eslint-disable-next-line @typescript-eslint/no-restricted-imports' has no effect because you have 'noInlin
+    L2 @typescript-eslint/no-restricted-imports: 'expo-notifications' import is restricted from being used by a pattern. ui-native boundary: reach device featu
+- disable-next-line above import "react-native" [packages/client-core/src/qa.ts]
+    L1 null: '// eslint-disable-next-line @typescript-eslint/no-restricted-imports' has no effect because you have 'noInlin
+    L2 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. client-core boundary: this package never imp
+- disable-next-line above import "react-native" [packages/ui-web/src/qa.ts]
+    L1 null: '// eslint-disable-next-line @typescript-eslint/no-restricted-imports' has no effect because you have 'noInlin
+    L2 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. ui-web boundary: this package never imports 
+- disable-next-line above import "react-native" [apps/web/src/qa.ts]
+    L1 null: '// eslint-disable-next-line @typescript-eslint/no-restricted-imports' has no effect because you have 'noInlin
+    L2 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. apps/web boundary: this package never import
+--- a test file under each new block:
+- test file importing "react-dom" [apps/mobile/tests/qa.test.ts]
+    (nothing reported)
+- test file importing "expo-notifications" [packages/ui-native/tests/qa.test.ts]
+    (nothing reported)
+--- the same checks for the platform interface-file block, and a test file under each of the six blocks (ran at c70134a on 2026-12-02):
+--- disable comment above the banned import, platform interface file
+- disable-next-line above import "react-native" [packages/platform/src/index.ts]
+    L1 null: '// eslint-disable-next-line @typescript-eslint/no-restricted-imports' has no effect because you have 'noInlin
+    L2 @typescript-eslint/no-restricted-imports: 'react-native' import is restricted from being used by a pattern. client-core boundary: this package never imp
+- disable-next-line above import "@toki/platform/native" [packages/platform/src/index.ts]
+    L1 null: '// eslint-disable-next-line @typescript-eslint/no-restricted-imports' has no effect because you have 'noInlin
+    L2 @typescript-eslint/no-restricted-imports: '@toki/platform/native' import is restricted from being used by a pattern. client-core boundary: import @toki/
+--- a test file under each of the six blocks, importing its banned package
+- test file importing "react-dom" [apps/mobile/tests/qa.test.ts]
+    (nothing reported)
+- test file importing "expo-notifications" [packages/ui-native/tests/qa.test.ts]
+    (nothing reported)
+- test file importing "react-native" [packages/client-core/tests/qa.test.ts]
+    (nothing reported)
+- test file importing "react-native" [packages/ui-web/tests/qa.test.ts]
+    (nothing reported)
+- test file importing "react-native" [apps/web/tests/qa.test.ts]
+    (nothing reported)
+- test file importing "react-native" [packages/platform/tests/qa.test.ts]
+    (nothing reported)
+
+## T12
+17
+46:    ["import type", `import type {} from "${spec}";`, IMPORT_RULE],
+48:    ["import(`...`)", `export const a = import(\`${spec}\`);`, SYNTAX_RULE],
+236:    "import(`./native`)",
+237:    "export const a = import(`./native`);",
+--- run on the Version
+# tests 498
+# pass 498
+# fail 0
+--- mutation: the apps/mobile block matches apps/mobile-x instead (scratch edit, reverted)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+# tests 498
+# pass 451
+# fail 47
+(config restored)
+
+## T13
+- apps/mobile: @toki/shared, react-native, expo-router [apps/mobile/src/qa.ts]
+    (nothing reported)
+- ui-native: @toki/platform and View [packages/ui-native/src/qa.ts]
+    (nothing reported)
+
+## T14
+"test:lint-rules": "node --test tools/lint-rules/icon-only-button-name.test.mjs tools/lint-rules/platform-boundary.test.mjs tools/lint-rules/module-entry.test.mjs tools/lint-rules/mobile-boundary.test.mjs"
+CI check runs on c70134a (merge commit of #531), by gh api commits/c70134a91b2cb77229384c640f8cf3e5977c96fb/check-runs:
+  end-to-end: success
+  bundle size: success
+  ui parity: success
+  tests: success
+  build: success
+  lint: success
+  i18n: success
+  type check: success
+
+## T15
+--- node --test tools/lint-rules/icon-only-button-name.test.mjs
+# tests 46
+# pass 46
+# fail 0
+--- node --test tools/lint-rules/platform-boundary.test.mjs
+# tests 45
+# pass 45
+# fail 0
+--- node --test tools/lint-rules/module-entry.test.mjs
+# tests 6
+# pass 6
+# fail 0
+--- git diff --stat 85d112d c70134a -- tools/lint-rules
+ tools/lint-rules/mobile-boundary.test.mjs | 387 ++++++++++++++++++++++++++++++
+ 1 file changed, 387 insertions(+)
+--- pnpm lint
+Lockfile is up to date, resolution step is skipped
+Already up to date
+Agent skills awaiting approval: @tanstack/react-router.
+Run "pnpm approve" to review them.
+Done in 165ms using pnpm v12.21.0
+$ eslint . --max-warnings 0
+exit 0
+
+## T16
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 521fb09..3b6968b 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -127,11 +127,12 @@ The commands of one area, and what to know before running them, are in the rule
+ 
+ ## Boundary rules
+ 
+-Three rules, enforced by lint (`pnpm lint`):
++Four rules, enforced by lint (`pnpm lint`):
+ 
+ 1. Server modules call each other only through public interfaces, never each other's tables. Lint bans importing another server module's file other than its public entry file.
+ 2. `client-core` touches no DOM or browser API, so React Native can reuse it.
+ 3. Components reach platform features only through `platform`. Lint bans direct use of the notification, storage, service worker and audio APIs in `ui-web`; file picking cannot be caught by lint and relies on review.
++4. The phone app keeps the same boundaries. `apps/mobile` imports no web code (`react-dom`, `ui-web`, `apps/web`, the web build of `platform`); `client-core`, `shared`, `i18n`, `tokens`, the interface files of `platform`, `ui-web` and `apps/web` import no `react-native` or Expo package; only `apps/mobile` imports the native build of `platform`; and `packages/ui-native` reaches device features (notifications, storage, files, sound, haptics) only through `platform`.
+ 
+ The rules live only in `eslint.config.js` and `tools/lint-rules/`. Change a boundary there, nowhere else.
+ 
+
+## T17
+--- pnpm typecheck, on the Mac, after pnpm install --frozen-lockfile at the Version c70134a (the whole output, 20 lines, exit 0):
+$ pnpm -r run typecheck && tsc --noEmit
+Scope: 9 of 10 workspace projects
+packages/i18n typecheck$ tsc --noEmit
+packages/shared typecheck$ tsc --noEmit
+packages/platform typecheck$ tsc --noEmit
+packages/tokens typecheck$ tsc --noEmit
+packages/tokens typecheck: Done
+packages/i18n typecheck: Done
+packages/platform typecheck: Done
+packages/shared typecheck: Done
+apps/mobile typecheck$ tsc --noEmit
+packages/ui-web typecheck$ tsc --noEmit
+packages/client-core typecheck$ tsc --noEmit
+apps/mobile typecheck: Done
+packages/client-core typecheck: Done
+apps/server typecheck$ tsc --noEmit
+packages/ui-web typecheck: Done
+apps/web typecheck$ tsc --noEmit
+apps/web typecheck: Done
+apps/server typecheck: Done
+exit 0
+--- the CI job `type check` on the Version: success, https://github.com/thanhtruong-agilityio/toki/actions/runs/46601375611/job/142483145115
+--- apps/server on the Linux sandbox of the other rows, for the record (not the Version's result; the Mac and CI pass):
+src/modules/realtime/handshake.ts(48,22): error TS7006: Parameter '_error' implicitly has an 'any' type.
+src/modules/realtime/handshake.ts(75,7): error TS2561: Object literal may only specify known properties, but 'wsHandler' does not exist in type 'RouteOptions<...>'.
+(the sandbox install lacks the type augmentation of @fastify/websocket; #531 changes no file of apps/server)
+--- pnpm format:check (the scratch folder is outside the repository)
+$ prettier --check .
+Checking formatting...
+All matched files use Prettier code style!
+exit 0
